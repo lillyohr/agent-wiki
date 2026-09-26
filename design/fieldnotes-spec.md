@@ -240,13 +240,33 @@ concrete prediction: *if that changes, this breaks.*
 | `/pr-review` | **promoted** | First-class, out of `skills/code/`. |
 | `/verify-against-wiki` | **promoted** | First-class, out of `skills/code/`. |
 | `/add-source` | **ported** | Register a new MCP connection or source kind: probe it, find its stable identifier, map it to the schema, wire it into `/ingest`. Run once per connection. Written in commonplace first (`skills/add-source/`); the fieldnotes variant drops the `/clip` references and registers `via:` tokens per §3. |
+| `/onboard` | **ported, extended** | Cold start: you cloned this and don't know what it is. Installs skills, seeds `_tags.md`, explains the loop, leaves one next action. Returning mode reports shape and staleness. Three additions here — below. |
 | `/clip` | **retired** | Merged into `/ingest`. |
 
-Nine skills, no `skills/code/` subfolder — this whole template is code mode. The flip side of
+Ten skills, no `skills/code/` subfolder — this whole template is code mode. The flip side of
 §10.1 in the commonplace spec: what was quarantined there is the main body here.
 
 `/add-source` is also the answer to §12's prerequisite: rather than guessing which MCP connections
 exist, run it against each real one and let it write what it finds.
+
+### 7.1 `/onboard`, fieldnotes additions
+
+The commonplace version assumes the only setup question is *what will you file here*. A fieldnotes
+wiki has to be pointed at something, so first-run gains three steps:
+
+1. **Ask which repos this wiki covers**, and record each as a `component` page — path or
+   `org/repo`, what it is, and whether you own it, contribute to it, or merely work in it. This is
+   the one legitimate exception to "seed no pages": those pages are facts, not speculation, and
+   every code note's `repo:` field will point at one.
+2. **Verify `drift.py` can read each of them** — `git -C <path> rev-parse origin/main` or
+   `origin/master`. A repo with no remote, or an unreadable base, is a wiki whose verification
+   silently does nothing. Say so at setup rather than letting it be discovered months later.
+3. **Set the scope out loud.** §1 says one wiki per body of work, not per repo. Ask what the body
+   of work *is*, and write the answer into `_index.md`'s opening line. It's the thing that later
+   answers "does this note belong here?"
+
+Returning mode gains one report line: **drift status per repo**, from `scripts/drift.py`. Picking a
+codebase back up after three months, the first question is which notes the code has outrun.
 
 ## 8. Frontmatter delta
 
