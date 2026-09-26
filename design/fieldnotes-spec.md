@@ -1,5 +1,9 @@
 # fieldnotes — code-first fork spec
 
+> **Design document for a fork not yet built.** Describes fieldnotes as planned on 2026-09-26.
+> Nothing here is implemented. The operating schema of whatever gets built will be that repo's own
+> `AGENTS.md`; this file is the reasoning that led to it, not a description of anything that exists.
+
 **Name: `fieldnotes`.** A field notebook is what you keep while working inside a system you didn't
 design: observations recorded as you go, provisional, yours. Sibling practice to a commonplace book
 — one synthesizes ideas, the other observes in the field. The original template was already

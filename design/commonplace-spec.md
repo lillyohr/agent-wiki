@@ -1,5 +1,11 @@
 # commonplace — rewrite spec
 
+> **Historical design document.** Describes the design as planned on 2026-09-26, and the reasoning
+> behind it. `AGENTS.md` is the operating schema — where the two disagree, **`AGENTS.md` wins** and
+> this file is out of date. Kept because rules age badly and reasons age well: the schema says what
+> to do, this says why, which is what stops a future reader "simplifying" a rule that exists for a
+> reason.
+
 Target state for converting this repo from a work-repo wiki template into an agent-first personal
 commonplace book. Written to be reviewed before implementation, then deleted (or folded into
 `AGENTS.md`) once the rewrite lands.
