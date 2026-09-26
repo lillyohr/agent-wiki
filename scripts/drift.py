@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Map drift: which notes' cited code changed since the commit they were verified against.
+"""Code drift: which notes' cited code changed since the commit they were verified against.
+
+Every page that cites code declares its own checkout in frontmatter — `repo: <path or org/repo>` —
+so one wiki can span several repos, which is what makes one-wiki-per-body-of-work possible.
+Pages without a `repo` are skipped.
 
 Usage: drift.py [slug ...]        # no slugs = full sweep, prints only non-fresh notes
-Env:   CODE_REPO  (default ~/repos/your-code-repo — set this to your actual checkout)
-       DRIFT_BASE (default origin/master) — never fetched here; run `git fetch` yourself.
-       DRIFT_EXTS (default below) — regex alternation of file extensions to treat as code,
-                  e.g. "py|ts|tsx|go|rs|hs"
+Env:   DRIFT_BASE (default: origin/main, falling back to origin/master) — never fetched here;
+                  run `git fetch` yourself first.
+       DRIFT_ROOT (default ~/repos) — where a bare `repo: org/name` is looked up.
+       DRIFT_EXTS — regex alternation of file extensions to treat as code, e.g. "py|ts|go|rs".
 
 Per citation: fresh (file unchanged), moved (file changed, cited lines untouched),
 touched (a changed hunk overlaps the cited lines, or file changed and no lines were cited).
 Symbols named in backticks that existed at the note's commit but not at base are `symbol-gone`.
-Advisory only: always exits 0 unless the repo/base can't be read.
+Exits 2 if any declared repo is unreadable: a wiki whose verification silently does nothing is
+worse than one with none, so failures here are loud.
 """
 import os
 import re
@@ -19,9 +24,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-WIKI = Path(__file__).resolve().parent.parent / "wiki"
-REPO = Path(os.environ.get("CODE_REPO", "~/repos/your-code-repo")).expanduser()
-BASE = os.environ.get("DRIFT_BASE", "origin/master")
+WIKI = Path(__file__).resolve().parent.parent / "agent-wiki"
+BASE = os.environ.get("DRIFT_BASE", "")
+REPO_ROOT = Path(os.environ.get("DRIFT_ROOT", "~/repos")).expanduser()
 EXTS = os.environ.get(
     "DRIFT_EXTS",
     r"(?:py|js|jsx|ts|tsx|go|rb|rs|java|kt|c|cc|cpp|h|hpp|cs|php|swift|scala|hs|sql|"
@@ -39,11 +44,15 @@ RANK = {"fresh": 0, "unverifiable": 0, "moved": 1, "touched": 2}
 MAX_HUNK_LINES = 30
 
 
-def git(*args, check=True):
-    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True)
-    if check and r.returncode != 0:
-        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
-    return r.stdout
+def resolve_repo(declared):
+    """`repo:` may be an absolute/~ path or a bare `org/name` looked up under DRIFT_ROOT."""
+    p = Path(declared).expanduser()
+    if p.is_absolute() or p.exists():
+        return p
+    for candidate in (REPO_ROOT / declared, REPO_ROOT / Path(declared).name):
+        if candidate.exists():
+            return candidate
+    return REPO_ROOT / Path(declared).name
 
 
 def parse_ranges(spec):
@@ -93,30 +102,48 @@ def extract(text):
 
 
 class Repo:
-    def __init__(self):
+    """One checkout. A wiki may span several repos; each page names its own."""
+
+    def __init__(self, declared):
+        self.declared = declared
+        self.path = resolve_repo(declared)
         self._trees, self._changes, self._full, self._blobs = {}, {}, {}, {}
+        self.base = BASE or self._default_base()
+
+    def git(self, *args, check=True):
+        r = subprocess.run(["git", "-C", str(self.path), *args], capture_output=True, text=True)
+        if check and r.returncode != 0:
+            raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
+        return r.stdout
+
+    def _default_base(self):
+        for ref in ("origin/main", "origin/master"):
+            if self.git("rev-parse", "--verify", "-q", ref, check=False).strip():
+                return ref
+        return "origin/main"
 
     def blob(self, sha, path):
         if (sha, path) not in self._blobs:
-            r = subprocess.run(["git", "-C", str(REPO), "show", f"{sha}:{path}"], capture_output=True, text=True)
-            self._blobs[(sha, path)] = r.stdout if r.returncode == 0 else None
+            out = self.git("show", f"{sha}:{path}", check=False)
+            self._blobs[(sha, path)] = out or None
         return self._blobs[(sha, path)]
 
     def full(self, sha):
         if sha not in self._full:
-            self._full[sha] = git("rev-parse", "--verify", "-q", f"{sha}^{{commit}}", check=False).strip() or None
+            self._full[sha] = self.git(
+                "rev-parse", "--verify", "-q", f"{sha}^{{commit}}", check=False).strip() or None
         return self._full[sha]
 
     def tree(self, sha):
         if sha not in self._trees:
-            self._trees[sha] = git("ls-tree", "-r", "--name-only", sha).splitlines()
+            self._trees[sha] = self.git("ls-tree", "-r", "--name-only", sha).splitlines()
         return self._trees[sha]
 
     def changes(self, sha):
-        """old path -> (status, new path) for everything that differs between sha and BASE."""
+        """old path -> (status, new path) for everything that differs between sha and base."""
         if sha not in self._changes:
             out = {}
-            for line in git("diff", "--name-status", "-M", sha, BASE).splitlines():
+            for line in self.git("diff", "--name-status", "-M", sha, self.base).splitlines():
                 parts = line.split("\t")
                 st = parts[0][0]
                 out[parts[1]] = (st, parts[2] if st in "RC" and len(parts) > 2 else parts[1])
@@ -124,7 +151,7 @@ class Repo:
         return self._changes[sha]
 
     def hunks(self, sha, old, new):
-        diff = git("diff", "-w", "-U0", "-M", sha, BASE, "--", old, new)
+        diff = self.git("diff", "-w", "-U0", "-M", sha, self.base, "--", old, new)
         hunks, cur = [], None
         for line in diff.splitlines():
             m = re.match(r"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@", line)
@@ -187,13 +214,14 @@ def check_cite(repo, sha, path, ranges):
 
 
 def gone_symbols(repo, cites, symbols):
-    """Symbols present in a cited file at its commit but absent from that file (post-rename) at BASE."""
+    """Symbols present in a cited file at its commit but absent from it (post-rename) at base."""
     gone = []
     for sym in sorted(symbols):
         pat = re.compile(r"(?<![\w'])" + re.escape(sym) + r"(?![\w'])")
         before = [(sha, p) for sha, p in cites if pat.search(repo.blob(sha, p) or "")]
-        if before and not any(pat.search(repo.blob(BASE, repo.changes(sha).get(p, (None, p))[1]) or "")
-                              for sha, p in before):
+        if before and not any(
+                pat.search(repo.blob(repo.base, repo.changes(sha).get(p, (None, p))[1]) or "")
+                for sha, p in before):
             gone.append(sym)
     return gone
 
@@ -205,20 +233,51 @@ def is_symbol(tok):
 
 
 def main(argv):
-    try:
-        base_age = git("log", "-1", "--format=%h (%cr)", BASE).strip()
-    except RuntimeError as e:
-        print(f"cannot read {BASE} in {REPO}: {e}", file=sys.stderr)
-        return 2
-    slugs = [a[:-3] if a.endswith(".md") else a for a in argv]
-    files = [WIKI / f"{s}.md" for s in slugs] if slugs else sorted(WIKI.glob("*.md"))
-    missing = [f.name for f in files if not f.exists()]
-    if missing:
-        print(f"no such note: {', '.join(missing)}", file=sys.stderr)
-        return 2
+    slugs = {a[:-3] if a.endswith(".md") else a for a in argv}
+    by_repo, skipped = defaultdict(list), []
+    for path in sorted(WIKI.rglob("*.md")):
+        if path.name.startswith("_") or (slugs and path.stem not in slugs):
+            continue
+        fm = frontmatter(path.read_text())
+        if fm.get("repo"):
+            by_repo[fm["repo"]].append(path)
+        elif slugs:
+            skipped.append(path.stem)
 
-    repo = Repo()
-    print(f"base {BASE} = {base_age} in {REPO}  (not fetched by this script)\n")
+    if skipped:
+        print(f"not code notes (no `repo:`): {', '.join(skipped)}", file=sys.stderr)
+    if slugs:
+        found = {p.stem for ps in by_repo.values() for p in ps} | set(skipped)
+        for missing in sorted(slugs - found):
+            print(f"no such note: {missing}", file=sys.stderr)
+    if not by_repo:
+        print("no code notes to check.")
+        return 0
+
+    counts, readable, unreadable = defaultdict(int), 0, []
+    for declared, files in sorted(by_repo.items()):
+        repo = Repo(declared)
+        try:
+            base_age = repo.git("log", "-1", "--format=%h (%cr)", repo.base).strip()
+        except RuntimeError as e:
+            print(f"== {declared}: cannot read {repo.base} in {repo.path}: {e}\n", file=sys.stderr)
+            unreadable.append(declared)
+            continue
+        readable += 1
+        print(f"── {declared} @ {repo.path}\n   base {repo.base} = {base_age} "
+              f"(not fetched by this script)\n")
+        run_repo(repo, files, slugs, counts)
+
+    print("summary: " + ", ".join(f"{k} {counts[k]}"
+                                  for k in ("touched", "moved", "fresh", "unverifiable")))
+    if unreadable:
+        print(f"\nUNREADABLE: {', '.join(unreadable)} — verification is not running for "
+              f"{'these repos' if len(unreadable) > 1 else 'this repo'}.", file=sys.stderr)
+        return 2
+    return 0 if readable else 2
+
+
+def run_repo(repo, files, slugs, counts):
     results = []
     for f in files:
         text = f.read_text()
@@ -263,9 +322,7 @@ def main(argv):
         gone = gone_symbols(repo, {(sha, path) for sha, path, _, _ in cites}, syms)
         results.append([f.stem, fm, worst, lines, notes_out, note_sha, gone])
 
-    counts = defaultdict(int)
-    for res in results:
-        slug, fm, worst, lines, notes_out, sha, gone = res
+    for slug, fm, worst, lines, notes_out, sha, gone in results:
         if gone:
             lines.append(f"  symbol-gone {', '.join(gone)}")
             worst = "touched"
@@ -276,8 +333,6 @@ def main(argv):
             for line in lines + [f"  note     {n}" for n in notes_out]:
                 print(line)
             print()
-    print("summary: " + ", ".join(f"{k} {counts[k]}" for k in ("touched", "moved", "fresh", "unverifiable")))
-    return 0
 
 
 if __name__ == "__main__":

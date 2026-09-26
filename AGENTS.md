@@ -1,228 +1,320 @@
-# Agent conventions for this wiki
+# fieldnotes — agent conventions
 
-LLM-first knowledge base, written for agents to read. The reader's job, not a subject-matter
-boundary, defines scope — everything the job leans on (domain mechanisms, local dev environment,
-testing, language/framework conventions) belongs here whenever it's load-bearing for the work.
-Add a hub for a new topic the same way you'd add one for a new domain area — hubs are entry
-points into part of the knowledge, not the edge of it. The user's personal notes live in a
-separate folder. Don't write personal or narrative notes here.
+A field notebook for a codebase: what you learn working inside a system, recorded so the next
+session starts ahead. Written for agents to read.
 
-Structure follows [evergreen notes](https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX):
-atomic, concept-oriented, densely linked. Notes are organized by their links, not by folders.
+**One wiki per body of work, not per repo.** A single service or project; or, in a monorepo or a
+microservice fleet, one area of work that may span several repos. Scope by durable ownership —
+what you keep coming back to — not by current assignment. Within that scope, the *work* defines
+what belongs: domain mechanisms, dev environment, testing, language conventions, all of it,
+whenever it's load-bearing.
 
-## Framing: map and territory
+This file is the schema. It is the only file in this repo a human writes; you and the user
+co-evolve it. Everything else is agent-authored.
 
-This wiki is the **map**; the code (`<CODE_REPO>`) is the **territory**. When they disagree, the
-territory wins and the map gets redrawn. The vocabulary:
+**This file is authoritative.** `README.md` is orientation for a human arriving cold. It is not
+normative — where it disagrees with this file, this file is right.
 
-| Term | Meaning |
-| --- | --- |
-| **chart** | put knowledge onto the map (`/chart`) |
-| **survey** | do a task in the territory using the map, then chart what it taught (`/survey <task>`) |
-| **drift** | the territory changed since a note was verified (`scripts/drift.py`) |
-| **blank region** | a link to a note not written yet: unexplored map, allowed |
-| **field sketch** | a draft in `wiki/inbox/`, not yet verified |
-| **atlas page** | a `type: hub` note |
+## What not to write
+
+The characteristic death of a code wiki is auto-generated architecture documentation nobody reads:
+a stale, lower-fidelity restatement of code that was already readable. Resist it.
+
+**If a reader could get it faster by reading the code, don't write it.**
+
+This wiki earns its place on what the code cannot tell you:
+
+- why something is the way it is, and what was tried before
+- where the code contradicts its own documentation
+- gotchas that cost someone a day
+- what broke last time, and what the fix actually was
+- the contracts between components that no single file states
+
+Start empty. Don't pre-build a hub structure before there are notes to put in it.
+
+## Write it for one reader
+
+This wiki has exactly one reader: the person whose it is. Nothing here is a team artifact and
+nothing is shared — `/writeup` exists for when something has to reach other people.
+
+That is a feature, and it should be used. Record the things a shared wiki can't hold: what you
+still don't understand, the thing you forget every single time, a blunt assessment of code you
+have to work with, a dead end you'd be embarrassed to explain. This is some of the highest-value
+content in a personal work wiki, and it is exactly what gets sanitized out the moment anyone else
+might read it.
+
+## Invariants
+
+These are load-bearing. Everything after them is detail.
+
+1. **The only file the human writes is this one.** Their interface to the repo is conversation and
+   `AGENTS.md`. Never ask them to edit a page.
+2. **Nothing enters the wiki unless it's load-bearing for the work.** Interesting is not the bar;
+   *you would otherwise re-derive it* is the bar.
+3. **The code is the source of truth.** Where the wiki and the code disagree, the code wins and the
+   page gets rewritten. Never the reverse.
+4. **Never hand-edit a page to patch a wrong claim.** Fix it at its source: re-read the code, re-read
+   the document, or fix this file — then re-file. Editing the output instead of the input is how a
+   wiki and its provenance silently diverge.
+5. **Every page has provenance** — a non-empty `repo`, `sources`, or `derivedFrom`. Enforced by
+   `scripts/lint.py`.
+6. **A document read is a document recorded.** Every document you read gets a `source` page, even
+   when it taught you nothing (§ Sources). That is how you avoid reading it again in four months.
+7. **An LLM conversation is never a source.** It can generate claims and questions; it cannot ground
+   them. A claim out of one gets real provenance, or is filed `status: draft` or as a `question`
+   note.
+8. **`user-docs/` is derived and regenerable.** Only `/writeup` writes there. Nothing in
+   `agent-wiki/` may cite it. Enforced by lint.
+9. **Pages are rewritten as understanding changes, not appended to.** `_log.md` is the only
+   append-only file here.
+10. **This wiki is its own repo, outside the codebase it describes.** Your notes don't belong in
+    someone else's project history.
 
 ## Layout
 
 ```
-wiki/
-├── _index.md         # entry point: hubs, how to search
-├── _work-log.md      # newest-first table of work done: the dated snapshot record
-├── _doc-changelog.md # newest-first table of which notes were added/edited and why
-├── inbox/            # field sketches: half-formed notes not yet atomic or verified
-└── <slug>.md         # every other note, flat
-scripts/lint.py     # structural lint, offline; 0 errors required before committing
-scripts/drift.py    # which notes' cited code changed since they were verified
-skills/             # /chart, /survey, /pr-review, /verify-against-wiki, /prune-wiki — symlink into ~/.claude/skills/
-_templates/note.md  # frontmatter + skeleton for a new note
+agent-wiki/
+├── _index.md              # entry point: hubs, open questions, how to search
+├── _log.md                # append-only, one entry per operation
+├── _tags.md               # the controlled tag vocabulary
+├── sources/               # type: source — one page per document read
+├── components/            # type: component — services, modules, dependencies, teams
+├── notes/                 # concept | mechanism | insight | reference | question | procedure
+└── hubs/                  # type: hub — topic entry points
+user-docs/                 # agent-authored, human-read, regenerable. Only /writeup writes here.
+scripts/lint.py            # structural lint, offline; 0 errors before committing
+scripts/drift.py           # which pages cite code that has changed
+skills/                    # one directory per skill; `ls skills/` is the list
+_templates/                # note, source, component, hub
 ```
 
-- **Flat.** No topic folders. Relationships live in links, tags, and hub notes.
-- **Filenames are claims or concepts in kebab-case**, e.g. `deploy-retries-are-not-idempotent.md`
-  or `queue-worker-lock-is-per-partition.md`. An agent should be able to decide whether to open a
-  file from its name alone. Prefix with the subsystem or domain when it scopes the claim.
-- **Find notes** with `ls wiki/`, `grep -l "tags:.*<tag>" wiki/*.md`, or by following links from
-  a hub. Find backlinks with `grep -l "](./<slug>.md)" wiki/*.md`. Backlinks are not stored in
-  frontmatter because a hand-maintained list goes stale.
+**There is no raw layer.** Code is already immutable, addressable and diffable by commit;
+documents live in the systems that own them. Nothing is copied locally. See § Sources for what
+that costs and how it's paid.
 
-## Note types (`type:` in frontmatter)
+**Type folders are not topic folders.** Nothing is filed by subject. A page's subjects live in its
+tags and in the hubs that link it, so one page can belong to many topics.
 
-| type | What it is | Example |
+**Filenames are claims or names in kebab-case** — `settle-is-not-idempotent-under-retry.md`,
+`payments-api.md`. You should be able to decide whether to open a file from its name alone.
+
+**Finding things:** `agent-wiki/_index.md` first, then `_tags.md`, then
+`grep -rl "tags:.*<tag>" agent-wiki/`. Backlinks: `grep -rl "](.*/<slug>.md)" agent-wiki/`.
+Backlinks are never stored in frontmatter — a hand-maintained list goes stale.
+
+## Types
+
+| type | Folder | What it is |
 | --- | --- | --- |
-| `concept` | an idea that's true regardless of which feature or domain it shows up in | `retries-must-be-idempotent` |
-| `mechanism` | how a specific subsystem works | `webhooks-arrive-out-of-order` |
-| `insight` | a discovered gotcha, gap, or pattern worth remembering | `fixture-factory-shares-mutable-state` |
-| `reference` | a lookup table or file map | `service-file-map` |
-| `question` | an open investigation, usually one per ticket: scope, status, proposed tickets, links to its findings | `checkout-latency-investigation` |
-| `hub` | a structure note: curated links into a topic, with one line on why each matters | `testing` |
+| `source` | `sources/` | one page per document read: excerpts, claims, what it yielded |
+| `component` | `components/` | a service, module, external dependency, or team |
+| `concept` | `notes/` | an idea true regardless of where it shows up |
+| `mechanism` | `notes/` | how a specific system works |
+| `insight` | `notes/` | a non-obvious claim, gotcha, or falsification |
+| `procedure` | `notes/` | how to do X: deploy, test against staging, reproduce, roll back |
+| `reference` | `notes/` | a lookup table or file map |
+| `question` | `notes/` | one per ticket or investigation; carries its own `## Work log` |
+| `hub` | `hubs/` | curated entry point into a topic, one line per link on why it matters |
 
-## Writing a note
+A ruled-out hypothesis is an `insight`, not discarded narrative. "The retry path was not the
+cause" is durable — it saves re-testing.
 
-- **Atomic, but granularity is a judgment call, not a fixed rule.** One idea per note — if a note
-  needs two titles, split it. But don't over-fragment: if two notes are only meaningful read
-  together (neither stands alone as a citable claim), merge them. Too broad and a new idea nested
-  inside a note goes unnoticed, muddying what it's linked for; too fragmented and you fragment the
-  link network, making connections harder to see.
-- **Title states the claim** as a sentence ("A command is a request to record a fact, not a
-  function call"), not a topic ("Commands").
-- **Direct answer first.** The first 1–3 sentences state the claim so an agent can stop there.
-- **Self-contained.** An agent landing cold from grep must understand the note without reading
-  others. Link to a concept instead of re-explaining it. Link inline, where the dependency is
-  ("breaks because [the lock is per partition](./queue-worker-lock-is-per-partition.md)").
-- **End with `## Related`**: `[slug](./slug.md) — why to follow it`, one line each.
-- **Before writing, grep for existing coverage** of the same concept. Extend a note only when it's
-  the same claim; a related-but-distinct claim that stands alone gets a new note, linked both ways
-  instead of duplicated. This kind of wiki can easily end up with three copies of the same primer
-  if you skip this step.
-- **Size.** Past ~200 lines, check whether the note holds two ideas. Hubs and references can be
-  longer.
-
-### Where new knowledge goes
-
-- A new fact or gotcha → its own `insight` note, even if it's short. Then link it from the notes
-  or hub it relates to. There are no append-only `quirks.md`/`glossary.md` logs, and a term's
-  definition is a note too.
-- Something half-understood or unverified → `wiki/inbox/`. Promote it to `wiki/` once it's atomic
-  and checked against code.
-- New ticket-driven research → a `question` note for the ticket, plus atomic `insight`/`mechanism`
-  notes for each finding. Keep status, scope, plan, and proposed tickets in the question note and
-  findings in their own notes. Every question note ends its body with a `## Work log`
-  (`- YYYY-MM-DD — did X — outcome`, one line per milestone or dead end), just above `## Related`.
-- After adding a note: link it from at least one hub or related note, so no note is orphaned.
-- "The testing doc", "the deploy notes": a doc named by topic means that topic's hub. New
-  knowledge on the topic becomes an atomic note linked from that hub. What was done goes in
-  `_work-log.md`. If no hub exists for a topic, create one and link it from `_index.md`.
-
-## When a ticket ships
-
-1. Rewrite each finding still true after the fix as present-tense fact. Keep durable insights and
-   drop the "proposed fix" parts.
-2. Delete findings that the fix made obsolete. Git holds the history.
-3. Delete the `question` note, or cut it to durable content and retype it as `hub` if the topic
-   stays active.
-4. Add a row to `wiki/_work-log.md`.
-
-Notes evolve. They are rewritten as understanding changes, not appended to. The work log and doc
-changelog are the wiki's only chronological records.
-
-## Work log
-
-`wiki/_work-log.md` is a newest-first table: `Ticket / topic | Date | Tags | Notes`. Add a row when
-you open an investigation, ship a ticket, or make a structural change to the wiki. Use the ticket
-ID when there is one, or a short topic name when there isn't. `Notes` links to the notes the work
-produced. The work log answers "what was worked on when" at the task/ticket level. Notes answer
-"what is true now".
-
-## Doc changelog
-
-`wiki/_doc-changelog.md` is a newest-first table: `Date | Note(s) | Why`, one row per charting pass
-(not per task). Where the work log groups by ticket/topic and can span many notes, the doc
-changelog groups by what happened to the map itself: which notes were added, extended, or redrawn
-(contradicted and rewritten), and the one-line reason. Use it to answer "what changed in the map
-recently" without reading commit history. Within a row's `Note(s)` cell, group notes by how they
-changed — `New:`, `Extended:`, `Redrawn:`, `Deleted:` — so a pass touching notes in different ways
-doesn't collapse into one ambiguous value. Add a row alongside every work-log entry that touches
-notes; a pass that only adds one note can combine both into a single terse doc-changelog row.
+**No `decision` type.** An architecture decision is a `concept` or `mechanism` page stating what is
+true now; git holds what it used to say. One history mechanism, not two.
 
 ## Frontmatter
 
 ```yaml
 ---
-title: <claim as a sentence>
-description: <what question this answers, so an agent can decide whether to read it>
-type: concept | mechanism | insight | reference | question | hub
-team: <your team or project name>
-verifiedOn: YYYY-MM-DD   # last date the content was confirmed against source code
-updatedOn: YYYY-MM-DD    # last date this file was edited, for any reason
-sourceCommit: abc1234    # commit that bare `File.ext:line` refs resolve against (omit if none)
-tags: [<domain-or-topic>, <type>, <ticket>, <topics...>]
+title:        # notes: the claim as a sentence. components/sources: the name.
+description:  # what question this answers, so an agent can decide whether to open it
+type:         # source | component | concept | mechanism | insight | procedure | reference | question | hub
+tags:         # every tag must be registered in _tags.md
+updatedOn:    # bumped on every edit, for any reason
+status:       # settled | draft          (default settled; omit when settled)
+
+# claim-bearing (concept, mechanism, insight, procedure, reference, component):
+volatility:   # timeless | slow | fast
+verifiedOn:   # last date the claim was re-checked against code; omit only if timeless
+              # on a procedure this means the last date it was RUN
+
+# provenance — at least one must be non-empty:
+repo:         # path or org/repo — required on any page citing code
+sourceCommit: # short sha — required whenever bare `file:line` refs appear; needs repo
+sources:      # [../sources/<slug>.md]
+derivedFrom:  # [../notes/<slug>.md]
+
+# type: source only:
+origin:       # URL — Notion, Confluence, Jira, a PR
+fetchedOn:    # the date the content was read
+via:          # mcp:notion | mcp:confluence | mcp:jira | paste | web
+outcome:      # filed | nothing-new | superseded
 ---
 ```
 
-- **Bump `updatedOn` on every edit.** Bump `verifiedOn` only when you actually re-checked the
-  claims against code.
+**Bump `updatedOn` on every edit. Bump `verifiedOn` only when you actually re-checked.** Dates are
+facts, never guesses.
 
-Start from `_templates/note.md`.
+`repo` is per-page, not global — that is what lets one wiki span several repos.
 
-## Drift: verify on read
+`volatility` will mostly be `fast` here, and that's correct. It earns its place for the minority of
+claims that outlive the code: domain invariants, protocol guarantees, "retries must be idempotent."
+Lint warns past 365 days for `slow`, 90 days for `fast`.
 
-Verify a note when you are about to rely on it, not on a schedule.
+## Sources
 
-- `scripts/drift.py <slug>...` checks each cited file between the note's commit and
-  `origin/master` (it never fetches; `git fetch` first if `origin/master` is old):
-  - `fresh`: the file is unchanged. `moved`: the file changed, but the cited lines didn't.
-  - `touched`: a change overlaps the cited lines, the file changed and the note cited no lines, or
-    a backticked symbol vanished from the cited file (`symbol-gone`).
-- After confirming a `touched` note, whether it's still true or you redrew it: re-pin its commits
-  and line ranges to `origin/master` and bump `verifiedOn`. A false alarm then costs attention
-  once.
-- `scripts/drift.py` with no arguments is the full sweep. It lists every drifted note and edits
-  nothing. Run it before starting work in a domain.
-- Drift can't see claims that cite no lines ("no terminal states anywhere"). `verifiedOn` age is
-  the signal there. Verify such a claim in code before acting on it.
+There is no local copy of anything. For code that costs nothing — `repo` + `sourceCommit` is a
+stronger upstream than a frozen copy, and `drift.py` reads it. For documents it costs something
+real, and this is how it's paid:
 
-## Tags
+- **Quote, don't summarize.** With no local copy, a summary can't be re-derived if the upstream is
+  edited or deleted. Source pages carry verbatim excerpts of the passages the claims rest on —
+  enough to tell whether the live document still says the same thing. Source pages are exempt from
+  the line limit for this reason.
+- **`fetchedOn` is what ages.** A document read eight months ago is not evidence about what that
+  page says today. Lint warns past 180 days.
+- **Every document read gets a page** (invariant 6), with `outcome`:
+  - `filed` — it produced claims. Excerpts required.
+  - `nothing-new` — already covered. Five lines, must name the pages that cover it. No excerpts.
+  - `superseded` — the document is out of date relative to the code. The most useful of the three:
+    record which claim is wrong and which page states what's actually true.
+- **Code never gets a source page.** `repo` + `sourceCommit` is its provenance. Otherwise you'd
+  write one per file you read.
 
-Lowercase kebab-case. Every note has its type and a domain or topic tag when applicable, plus the
-ticket ID when relevant (`#PROJ-1621`). Not every note is domain-specific — a general
-engineering-environment or tooling note just skips domain tags. Add rail/topic tags freely. Tags
-are the cross-cutting search: an agent whose task doesn't map to one hub should find everything
-relevant by tag.
+## Where things go
+
+A conversation is already a processed artifact — co-authored, responsive to your question, arriving
+half-digested. Most of it belongs nowhere.
+
+| Part | Destination |
+| --- | --- |
+| A claim about the code | `notes/` with `repo` + `sourceCommit` |
+| A claim from a document | `notes/` with `sources:`, and the source page it came from |
+| Why the user was asking | `_log.md`, the `Wanted:` line |
+| A hypothesis ruled out | `notes/` — a falsification is durable |
+| How you got there, in order | `_log.md`, or nowhere |
+
+**A PR or a debugging session is never a source.** The code is already the source of truth;
+recording the conversation preserves a derivative of something that exists in better form.
+
+### Filing
+
+Canonical. `/survey`, `/ingest`, `/ask` and `/prune` run it; none of them restate it.
+
+1. **Name the claims.** One line each, atomic, present tense.
+2. **Find the neighbours.** `_index.md`, `_tags.md`, then `grep -ril "<keyword>" agent-wiki/`. Read
+   every page covering the same concept, component, or code path. Done when each claim is marked as
+   *extending*, *contradicting*, or *leaving untouched* specific pages.
+3. **Contradiction pass — do not skip.** Name every existing page each claim makes false, and every
+   place the repo's own docs disagree with the repo's code. Nothing contradicted → say so in one
+   line.
+4. **Redraw, then add.** Contradicted page → rewrite its title, direct answer and body to what is
+   true now. Extended page → fold the claim in. New idea → a new page from `_templates/`. Code
+   citations get `repo` + a commit-pinned URL or `sourceCommit`.
+5. **Cross-component pass.** When a claim states what one component assumes, expects, or relies on
+   from another, link the page describing the other side. No such page → that's a wanted note worth
+   writing. State what transfers, falsifiably: *if that changes, this breaks.*
+6. **Update the neighbourhood.** Reciprocal `## Related` links. Re-read each neighbour's `title` and
+   `description`. Link every new page from a hub. Bump `updatedOn`; bump `verifiedOn` only where
+   you re-checked.
+7. **Log it.** One `_log.md` entry. Open `question` note → also a line in its `## Work log`.
+8. **Lint.** `scripts/lint.py`, 0 errors.
+9. **Report.** Every file changed, one bullet, redrawn pages first.
+
+### Tags
+
+`_tags.md` is a controlled vocabulary; lint errors on anything unregistered. A monorepo drifts
+`auth` / `authn` / `auth-service` as readily as unrelated domains do. Adding a tag is deliberate —
+propose it rather than coining it silently.
+
+### The log
+
+Append-only, newest at the bottom, one entry per operation:
+
+```markdown
+## [2026-09-26] survey | PROJ-1621 double-credit on retry
+Wanted: ship the fix; third report of the same symptom
+Ticket: PROJ-1621
+New: settle-is-not-idempotent-under-retry.md
+Redrawn: refund-flow.md — the guard is per-request, not per-account
+```
+
+Keep the `## [` prefix exact so `grep "^## \[" _log.md | tail -5` works.
+
+## Verification
+
+Verify a claim when you are about to rely on it, not on a schedule. Here a stale claim means a
+broken deploy, so this is not optional.
+
+- **`drift.py` is the primary tool.** Run it on the pages you plan to act on before acting.
+  `fresh`/`moved` → rely on it. `touched`/`symbol-gone` → check the code, then either re-pin and
+  bump `verifiedOn`, or redraw.
+- **The contradiction pass** (filing step 3) catches the rest, including docs that disagree with
+  code.
+- **`fetchedOn` and `verifiedOn` age**, reported by lint as warnings. A warning means "check before
+  relying," not "there is a task queue."
+- **A `procedure` is verified by running it.** Verified by reading is unverified.
+- Claims citing no lines ("there are no terminal states anywhere") are invisible to drift. Check
+  those in code directly before acting on them.
+
+## Writing a page
+
+- **Atomic, but granularity is judgment.** One idea per page — if it needs two titles, split it. If
+  two pages are only meaningful read together, merge them.
+- **Title states the claim** as a sentence ("Settle is not idempotent under retry"), not a topic
+  ("Settlement"). Components and sources are named, not claimed.
+- **Direct answer first.** The first 1–3 sentences state the claim so a reader can stop there.
+- **Self-contained.** Someone landing cold from grep must understand it without opening anything
+  else. Link concepts inline where the dependency is.
+- **End with `## Related`** — `[slug](../notes/slug.md) — why to follow it`.
+- **Grep before writing.** Extend a page only when it's the same claim.
+- **Size.** Past ~200 lines, check whether it holds two ideas. Hubs, references, questions and
+  sources can be longer.
 
 ## Linking
 
-- **Between notes:** relative `[text](./slug.md)`, not `[[wikilinks]]`. These render in Obsidian
-  and on GitHub. A link to a note that doesn't exist yet is a blank region: allowed, and listed by
-  `lint.py`. Write the note when the topic next comes up.
-- **To code:** a commit-pinned GitHub URL, `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`.
-  Never use a repo-relative path. Bare `path/File.ext:line` shorthand is allowed only when
-  `sourceCommit` is set. Write the full repo path: `drift.py` can't track an ambiguous basename
-  like `Handler.hs:287`.
+- **Between pages:** relative markdown, `[text](../notes/slug.md)`. Never `[[wikilinks]]`. Links
+  stay inside `agent-wiki/`.
+- **A link to a page that doesn't exist yet is a wanted note.** Allowed, listed by lint, and it
+  marks ground worth covering.
+- **To code:** a commit-pinned URL,
+  `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`. Bare `path/File.ext:line` is
+  allowed only when `repo` and `sourceCommit` are set. Write the full repo path — `drift.py` cannot
+  track a bare basename.
+
+## When a ticket ships
+
+1. Rewrite each finding still true after the fix as a present-tense fact. Keep the durable
+   insights; drop the "proposed fix" parts.
+2. Delete findings the fix made obsolete. Git holds the history.
+3. Delete the `question` note, or cut it to durable content and retype it as `hub` if the topic
+   stays active.
+4. Add a `_log.md` entry.
 
 ## Style
 
-Write findings as `file:line — claim. consequence.` Bullets are preferred over prose. Cut hedging
-("it's worth noting", "might potentially", "could be an issue"): state the claim or leave it out.
-Cite `file:line`; don't paste the code block. State what's true now, not how you found it —
-diagnosis steps ("checked X, ruled out Y, found Z") belong in `_work-log.md`, not the note. Keep
-ticket IDs out of the claim's prose — `tags` and `sourceCommit` already carry that provenance;
-write the claim as a present-tense fact, not an event.
+Bullets over prose. Every sentence states a claim. Cut hedging — "it's worth noting", "might
+potentially": state it or leave it out. State what is true now, not how you found it; diagnosis
+belongs in `_log.md`.
 
-> Bad: "It's also worth noting that the `updateUser` function could potentially run into issues
-> if the `id` parameter happens to be undefined, which might not be handled correctly."
+> Bad: "It's also worth noting that the `updateUser` function could potentially run into issues if
+> the `id` parameter happens to be undefined, which might not be handled correctly."
 >
-> Good:
-> - auth.ts:42 — `updateUser` doesn't guard against `id` being undefined; crashes on the
->   anonymous-user path.
+> Good: `auth.ts:42` — `updateUser` doesn't guard against `id` being undefined; crashes on the
+> anonymous-user path.
 
 > Bad: "While investigating PROJ-1234 we found that after checking the retry logic and ruling out
 > the queue, the real cause turned out to be that `settle` runs twice."
 >
-> Good:
-> - `settle` isn't idempotent: paymentprocessing/Settle.hs:88 runs the debit twice under retry.
+> Good: `settle` isn't idempotent — `payments/Settle.hs:88` runs the debit twice under retry.
+
+If a claim is unverified, say *unverified* and what would settle it.
 
 ## Reporting back
 
-After any change to this wiki, always report the files changed plus a 1–2 line summary of what
-changed, in the same style:
+After any change, report the files changed plus a 1–2 line summary, redrawn pages first.
 
-> Bad: "I went ahead and made some updates to a few of the notes to reflect the new findings about
-> the refund flow, and also cleaned up some links that seemed a bit off."
->
 > Good:
-> - `refund-double-credit.md` — added fix shape (`everReachedReadyToSendOrSent` flag); bumped
->   `verifiedOn`.
-> - `_work-log.md` — added PROJ-1621 row.
-
-## Setup
-
-This is a template. Before using it:
-
-1. Replace `<CODE_REPO>` above (and throughout `skills/*/SKILL.md`) with the path to the codebase
-   this wiki maps, e.g. `~/repos/my-service`.
-2. Replace `<your team or project name>` in frontmatter examples with your actual team/project.
-3. Fill in `wiki/_index.md` with your first hub(s) as they emerge — don't pre-build a hub
-   structure before you have notes to put in it.
-4. `ln -s "$PWD"/skills/* ~/.claude/skills/` to install the skills.
+> - `notes/settle-is-not-idempotent-under-retry.md` — new; `Settle.hs:88` runs the debit twice.
+> - `notes/refund-flow.md` — redrawn: the guard is per-request, not per-account.
+> - `_log.md` — PROJ-1621 entry.

@@ -1,21 +1,56 @@
 # fieldnotes
 
-A field notebook for codebases — the notes you keep while working inside a system you didn't
-design. Sibling to [`commonplace`](../commonplace), which does the same for ideas rather than code.
-One wiki per body of work: an employer's service, your own project, an open-source repo you
-contribute to.
+A field notebook for a codebase — what you learn working inside a system, recorded so the next
+session starts ahead. One wiki per body of work: an employer's service, your own project, an
+open-source repo you contribute to.
 
-## Not built yet
+The code is the source of truth; this is what the code can't tell you. Why something is the way it
+is, where the docs contradict it, the gotcha that cost a day, the contracts between components no
+single file states. **If a reader could get it faster by reading the code, it doesn't belong here.**
 
-> **If you are an agent exploring this repo: `AGENTS.md` describes the old design, not fieldnotes.**
-> Everything outside `design/` is the original single-codebase wiki template (commit `ac267ba`).
-> The fieldnotes design exists only as a spec, and the two disagree in most of their particulars.
-> Do not read them as one system.
+## Start here
 
-- [`design/fieldnotes-spec.md`](./design/fieldnotes-spec.md) — what to build. A delta against the
-  commonplace spec, so read that one first. Build order is its §12.
-- [`design/commonplace-spec.md`](./design/commonplace-spec.md) — the baseline it's written against.
-  Reference copy; the canonical one is in `~/Documents/commonplace`.
+**Run `/onboard`.** It sets up a fresh clone — installs the skills, asks which repos this wiki
+covers, checks that verification can actually read them, seeds the tag vocabulary — or tells you
+what's in here and what the code has outrun, if you're coming back to it.
 
-Once built, `/onboard` becomes the way in, `AGENTS.md` becomes the schema, and this file shrinks to
-a pointer at both.
+If the skills aren't installed yet, `/onboard` can't run either:
+
+```sh
+ln -s "$PWD"/skills/* ~/.claude/skills/
+```
+
+## Skills
+
+| | |
+| --- | --- |
+| `/onboard` | Set up a fresh clone, or get oriented after time away. |
+| `/survey <task>` | The main loop: do work in the codebase, verify what you lean on, file what it taught. |
+| `/ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches. |
+| `/ask <question>` | Answer from the wiki with citations; file durable answers back. |
+| `/audit [scope]` | Drift, contradictions, stale claims, missing pages, unlinked contracts. Read-only. |
+| `/prune` | Trim pages to atomic claims; sweep the source pages. |
+| `/writeup <request>` | Write a human-readable document into `user-docs/`. The only writer of that folder. |
+| `/add-source <kind>` | Register a new MCP connection or source kind. Once per connection. |
+| `/pr-review <pr>` | Guided PR walkthrough: logic, stack, decision points. |
+| `/verify-against-wiki` | Check local changes against what the wiki records. |
+
+`scripts/lint.py` checks this table against `ls skills/` — it has drifted before.
+
+## Layout
+
+```
+agent-wiki/     agent-owned pages: sources, components, notes, hubs
+user-docs/      agent-written, human-read, regenerable
+AGENTS.md       the schema — the only file I write
+```
+
+There is no raw layer. Code lives in its repos, documents live in the systems that own them, and
+nothing is copied here — so source pages quote rather than summarize, and every document read gets
+a page even when it taught nothing.
+
+This wiki has one reader, which is what lets it hold "I still don't understand why this works."
+`/writeup` exists for anything that has to reach other people.
+
+> [`AGENTS.md`](./AGENTS.md) is the schema and the source of truth. This README is orientation only
+> — where the two disagree, `AGENTS.md` is right.
