@@ -323,28 +323,15 @@ you have to work with, a note that says *I still don't understand why this works
 should invite that explicitly. It is some of the highest-value content in a personal work wiki and
 it is precisely what gets sanitized out of a shared one.
 
-**Sensitivity is per-wiki, declared in `AGENTS.md`.** Not every fieldnotes wiki holds secrets, so
-the rules can't be blanket. One line at the top of the schema:
+**The wiki is its own git repo, outside the codebase it describes.** Not a secrecy rule — hygiene.
+Your notes don't belong in someone else's project history, and wiki churn shouldn't show up in the
+codebase's log. Where you push it is your business; no skill asks, and none adds caveats about it.
 
-```yaml
-sensitivity: employer | personal | open-source
-```
-
-| | Rules |
-| --- | --- |
-| `employer` | Own git repo, **outside the work repo's tree** so it can never be committed there by accident. Private remote or local-only, never public. `/writeup` is the only export path — a document you generate, read, and send. |
-| `personal` | Your call. Still its own repo, so wiki churn doesn't pollute the project's history. |
-| `open-source` | No secrets, so publishing is technically possible — **and I'd still keep it private.** See below. |
-
-**Why keep even an open-source wiki private.** The upside in the paragraph above only survives if
-there is exactly one reader. The moment a wiki is published, "I still don't understand why this
-works" and "this module is a mess and here's why" stop getting written — you start writing for an
-audience, and the most useful content is the first thing sanitized out. Publish a `/writeup`
-instead; keep the notes for yourself.
-
-**In every case the wiki is its own git repo, outside the codebase it describes.** That holds for
-all three sensitivities, for different reasons: accidental disclosure for `employer`, and keeping
-your notes out of someone else's project history for the other two.
+**One consequence worth protecting deliberately.** The upside above only survives while there is
+exactly one reader. Publish a wiki and "I still don't understand why this works" stops getting
+written — you start writing for an audience, and the most useful content is the first thing
+sanitized out. If something needs to go to other people, `/writeup` generates it; the notes stay
+notes.
 
 ## 12. Build order
 
