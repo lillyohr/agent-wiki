@@ -10,15 +10,20 @@ single file states. **If a reader could get it faster by reading the code, it do
 
 ## Start here
 
-**Run `/onboard`.** It sets up a fresh clone — installs the skills, asks which repos this wiki
-covers, checks that verification can actually read them, seeds the tag vocabulary — or tells you
-what's in here and what the code has outrun, if you're coming back to it.
+**Run `/fieldnotes:onboard`.** It sets up a fresh clone — asks which repos this wiki covers,
+checks that verification can actually read them, seeds the tag vocabulary — or tells you what's
+in here and what the code has outrun, if you're coming back to it.
 
-If the skills aren't installed yet, `/onboard` can't run either:
+The skills are installed once, as the `fieldnotes` plugin, and work in every fieldnotes wiki.
+They run namespaced (`/fieldnotes:survey`, `/fieldnotes:ingest`, …), so they never clash with
+commonplace's skills of the same names. If the plugin isn't installed yet:
 
 ```sh
-ln -s "$PWD"/skills/* ~/.claude/skills/
+claude plugin marketplace add "$HOME/Documents/fieldnotes copy"
+claude plugin install fieldnotes@fieldnotes-local
 ```
+
+Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with commonplace's.
 
 ## Skills
 

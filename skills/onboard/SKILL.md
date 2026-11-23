@@ -37,14 +37,15 @@ folders mean, not that skills need installing.
    has at least one commit. Anything broken → fix or report it before continuing, since every other
    step assumes these work.
 
-3. **Install the skills.** The thing a new arrival will not know to do, and nothing works without
-   it. Check `ls -l ~/.claude/skills/` for links into this repo. Missing → show the command and ask
-   before running it:
+3. **Check the skills are installed.** They ship as the `fieldnotes` plugin, installed once for
+   every fieldnotes wiki and invoked namespaced (`/fieldnotes:survey`). Check `claude plugin list`
+   for `fieldnotes@fieldnotes-local`. Missing → show these commands and ask before running them:
    ```sh
-   ln -s "$PWD"/skills/* ~/.claude/skills/
+   claude plugin marketplace add "$HOME/Documents/fieldnotes copy"
+   claude plugin install fieldnotes@fieldnotes-local
    ```
-   Then verify each resolves to a `SKILL.md`. Warn about name collisions with skills already
-   installed — a duplicate name silently shadows one of them.
+   Never symlink `skills/*` into `~/.claude/skills/`: commonplace ships skills with the same names,
+   and a duplicate name silently shadows one of them.
 
 4. **Explain the loop, concretely.** Not the full schema — `AGENTS.md` is there for that, and they
    don't need it yet. Just:

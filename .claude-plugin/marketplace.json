@@ -1,0 +1,13 @@
+{
+  "name": "fieldnotes-local",
+  "owner": {
+    "name": "local"
+  },
+  "plugins": [
+    {
+      "name": "fieldnotes",
+      "source": "./",
+      "description": "Skills for a fieldnotes code-first wiki: /fieldnotes:survey, :ingest, :ask, :audit and more"
+    }
+  ]
+}
