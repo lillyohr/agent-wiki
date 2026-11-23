@@ -261,7 +261,7 @@ def main():
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")
-        if lines > MAX_LINES and ntype not in {"hub", "reference", "question"}:
+        if lines > MAX_LINES and ntype not in {"hub", "reference", "question", "source"}:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
     # a documented component nothing references is either unused or unintegrated
