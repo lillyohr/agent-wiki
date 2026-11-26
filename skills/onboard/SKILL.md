@@ -15,7 +15,7 @@ Two jobs, and which one you're doing is determined by what's already here:
 - **Populated wiki** — someone is returning, possibly after months. Tell them what's in it, what's
   gone stale, and what's worth doing next.
 
-Detect by counting real pages: `ls agent-wiki/notes agent-wiki/sources agent-wiki/components
+Detect by counting real pages: `ls agent-wiki/notes agent-wiki/components
 agent-wiki/hubs`. Only the three `_`-prefixed meta files and `.gitkeep`s → first run.
 
 **Output is chat-only in returning mode.** First-run mode writes, but only the things listed in
@@ -41,7 +41,7 @@ folders mean, not that skills need installing.
    every fieldnotes wiki and invoked namespaced (`/fieldnotes:survey`). Check `claude plugin list`
    for `fieldnotes@fieldnotes-local`. Missing → show these commands and ask before running them:
    ```sh
-   claude plugin marketplace add "$HOME/Documents/fieldnotes copy"
+   claude plugin marketplace add "$HOME/Documents/fieldnotes"
    claude plugin install fieldnotes@fieldnotes-local
    ```
    Never symlink `skills/*` into `~/.claude/skills/`: commonplace ships skills with the same names,
