@@ -8,6 +8,18 @@ The code is the source of truth; this is what the code can't tell you. Why somet
 is, where the docs contradict it, the gotcha that cost a day, the contracts between components no
 single file states. **If a reader could get it faster by reading the code, it doesn't belong here.**
 
+## Start a new wiki
+
+This repo is the template. Never write notes in it. Make a new wiki from it:
+
+```sh
+~/Documents/fieldnotes/scripts/new-wiki.sh payments    # -> ~/Documents/payments-fieldnotes
+```
+
+That clones it, calls the template remote `template` (later template fixes arrive with
+`git pull template main`), and checks that lint passes. Then open Claude in the new folder and run
+`/fieldnotes:onboard`.
+
 ## Start here
 
 **Run `/fieldnotes:onboard`.** It sets up a fresh clone — asks which repos this wiki covers,
@@ -19,7 +31,7 @@ They run namespaced (`/fieldnotes:survey`, `/fieldnotes:ingest`, …), so they n
 commonplace's skills of the same names. If the plugin isn't installed yet:
 
 ```sh
-claude plugin marketplace add "$HOME/Documents/fieldnotes copy"
+claude plugin marketplace add "$HOME/Documents/fieldnotes"
 claude plugin install fieldnotes@fieldnotes-local
 ```
 
