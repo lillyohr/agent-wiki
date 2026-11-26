@@ -1,7 +1,7 @@
 #!/bin/sh
 # Start a new fieldnotes wiki from this template.
 #
-#   scripts/new-wiki.sh <name>        -> ~/Documents/<name>-fieldnotes
+#   scripts/new-wiki.sh <name>        -> ~/Documents/fieldnotes-<name>
 #   scripts/new-wiki.sh <path>        -> exactly that path (anything containing a /)
 #
 # Clones the template, names the template remote `template` (so `git pull template main`
@@ -16,7 +16,7 @@ fi
 template="$(cd "$(dirname "$0")/.." && pwd)"
 case "$1" in
   */*) dest="$1" ;;
-  *)   dest="$HOME/Documents/$1-fieldnotes" ;;
+  *)   dest="$HOME/Documents/fieldnotes-$1" ;;
 esac
 
 if [ -e "$dest" ]; then

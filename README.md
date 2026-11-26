@@ -13,7 +13,7 @@ single file states. **If a reader could get it faster by reading the code, it do
 This repo is the template. Never write notes in it. Make a new wiki from it:
 
 ```sh
-~/Documents/fieldnotes/scripts/new-wiki.sh payments    # -> ~/Documents/payments-fieldnotes
+~/Documents/fieldnotes/scripts/new-wiki.sh payments    # -> ~/Documents/fieldnotes-payments
 ```
 
 That clones it, calls the template remote `template` (later template fixes arrive with
