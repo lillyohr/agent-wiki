@@ -26,6 +26,8 @@ fi
 
 git clone --quiet --origin template "$template" "$dest"
 cd "$dest"
+# template updates arrive by merge: wiki history and template history diverge by design
+git config pull.rebase false
 python3 scripts/lint.py >/dev/null
 
 echo "New wiki: $dest"
