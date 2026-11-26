@@ -88,8 +88,8 @@ folders mean, not that skills need installing.
      wikis rot, and the schema says so for a reason.
 
 10. **Check for connected sources.** List the MCP servers available. Any that could supply
-   documents — Notion, Confluence, Drive, Gmail — get named, with a pointer to `/add-source` to
-   register each properly. None → say so; `/ingest` handles URLs and pasted text without any of them.
+   documents — Notion, Confluence, Drive, Gmail — get named, so `/ingest` knows what it can reach.
+   None → say so; `/ingest` handles URLs and pasted text without any of them.
 
 11. **Give them one next action**, not a menu. Almost always: run `/survey` on the next real
    task they have in this codebase, and watch what gets filed. One task end to end teaches more
@@ -116,7 +116,6 @@ They know what this is. They've forgotten what's in it.
      past its `volatility` budget.
    - **Drift** — `scripts/drift.py` per repo. Picking a codebase back up, the first question is
      which pages the code has outrun.
-   - **Stale reads** — source pages past their 180-day `fetchedOn` budget.
    - **Last session** — what the final few log entries did, and what they were `Wanted:` for.
 
 3. **Suggest one to three next actions**, each with why now. Prefer finishing what's in flight over

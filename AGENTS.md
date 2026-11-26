@@ -58,11 +58,14 @@ These are load-bearing. Everything after them is detail.
    wiki and its provenance silently diverge.
 5. **Every page has provenance** — a non-empty `repo`, `sources`, or `derivedFrom`. Enforced by
    `scripts/lint.py`.
-6. **A document read is a document recorded.** Every document you read gets a `source` page, even
-   when it taught you nothing (§ Sources). That is how you avoid reading it again in four months.
+6. **Documents are their own ground truth.** A claim from a document cites the document's URL in
+   `sources`. Nothing is copied here, and there are no source pages (§ Sources). When a document
+   goes out of date, the claims resting on it are redrawn or deleted, and git holds what they used
+   to say.
 7. **An LLM conversation is never a source.** It can generate claims and questions; it cannot ground
    them. A claim out of one gets real provenance, or is filed `status: draft` or as a `question`
-   note.
+   note. The user's own stated decision is different: quote their words in the note and cite
+   `sources: [user:YYYY-MM-DD]`.
 8. **`user-docs/` is derived and regenerable.** Only `/writeup` writes there. Nothing in
    `agent-wiki/` may cite it. Enforced by lint.
 9. **Pages are rewritten as understanding changes, not appended to.** `_log.md` is the only
@@ -77,7 +80,6 @@ agent-wiki/
 ├── _index.md              # entry point: hubs, open questions, how to search
 ├── _log.md                # append-only, one entry per operation
 ├── _tags.md               # the controlled tag vocabulary
-├── sources/               # type: source — one page per document read
 ├── components/            # type: component — services, modules, dependencies, teams
 ├── notes/                 # concept | mechanism | insight | reference | question | procedure
 └── hubs/                  # type: hub — topic entry points
@@ -85,12 +87,11 @@ user-docs/                 # agent-authored, human-read, regenerable. Only /writ
 scripts/lint.py            # structural lint, offline; 0 errors before committing
 scripts/drift.py           # which pages cite code that has changed
 skills/                    # one directory per skill; `ls skills/` is the list
-_templates/                # note, source, component, hub
+_templates/                # note, procedure, component, hub
 ```
 
 **There is no raw layer.** Code is already immutable, addressable and diffable by commit;
-documents live in the systems that own them. Nothing is copied locally. See § Sources for what
-that costs and how it's paid.
+documents live in the systems that own them and are cited by URL. Nothing is copied locally.
 
 **Type folders are not topic folders.** Nothing is filed by subject. A page's subjects live in its
 tags and in the hubs that link it, so one page can belong to many topics.
@@ -106,7 +107,6 @@ Backlinks are never stored in frontmatter — a hand-maintained list goes stale.
 
 | type | Folder | What it is |
 | --- | --- | --- |
-| `source` | `sources/` | one page per document read: excerpts, claims, what it yielded |
 | `component` | `components/` | a service, module, external dependency, or team |
 | `concept` | `notes/` | an idea true regardless of where it shows up |
 | `mechanism` | `notes/` | how a specific system works |
@@ -126,29 +126,23 @@ true now; git holds what it used to say. One history mechanism, not two.
 
 ```yaml
 ---
-title:        # notes: the claim as a sentence. components/sources: the name.
+title:        # notes: the claim as a sentence. components: the name.
 description:  # what question this answers, so an agent can decide whether to open it
-type:         # source | component | concept | mechanism | insight | procedure | reference | question | hub
+type:         # component | concept | mechanism | insight | procedure | reference | question | hub
 tags:         # every tag must be registered in _tags.md
 updatedOn:    # bumped on every edit, for any reason
 status:       # settled | draft          (default settled; omit when settled)
 
 # claim-bearing (concept, mechanism, insight, procedure, reference, component):
 volatility:   # timeless | slow | fast
-verifiedOn:   # last date the claim was re-checked against code; omit only if timeless
+verifiedOn:   # last date the claim was re-checked against code or its document; omit only if timeless
               # on a procedure this means the last date it was RUN
 
 # provenance — at least one must be non-empty:
 repo:         # path or org/repo — required on any page citing code
 sourceCommit: # short sha — required whenever bare `file:line` refs appear; needs repo
-sources:      # [../sources/<slug>.md]
+sources:      # [https://… document URL, user:YYYY-MM-DD]
 derivedFrom:  # [../notes/<slug>.md]
-
-# type: source only:
-origin:       # URL — Notion, Confluence, Jira, a PR
-fetchedOn:    # the date the content was read
-via:          # mcp:notion | mcp:confluence | mcp:jira | paste | web
-outcome:      # filed | nothing-new | superseded
 ---
 ```
 
@@ -163,23 +157,19 @@ Lint warns past 365 days for `slow`, 90 days for `fast`.
 
 ## Sources
 
-There is no local copy of anything. For code that costs nothing — `repo` + `sourceCommit` is a
-stronger upstream than a frozen copy, and `drift.py` reads it. For documents it costs something
-real, and this is how it's paid:
+The upstream is the ground truth, and nothing is copied here.
 
-- **Quote, don't summarize.** With no local copy, a summary can't be re-derived if the upstream is
-  edited or deleted. Source pages carry verbatim excerpts of the passages the claims rest on —
-  enough to tell whether the live document still says the same thing. Source pages are exempt from
-  the line limit for this reason.
-- **`fetchedOn` is what ages.** A document read eight months ago is not evidence about what that
-  page says today. Lint warns past 180 days.
-- **Every document read gets a page** (invariant 6), with `outcome`:
-  - `filed` — it produced claims. Excerpts required.
-  - `nothing-new` — already covered. Five lines, must name the pages that cover it. No excerpts.
-  - `superseded` — the document is out of date relative to the code. The most useful of the three:
-    record which claim is wrong and which page states what's actually true.
-- **Code never gets a source page.** `repo` + `sourceCommit` is its provenance. Otherwise you'd
-  write one per file you read.
+- **Code:** `repo` + `sourceCommit`. `drift.py` reads it.
+- **Documents:** the URL in the note's `sources`. Re-checking a claim means re-reading that document;
+  bump `verifiedOn` when you do.
+- **The user's own decisions:** `user:YYYY-MM-DD` in `sources`, with their words quoted in the note.
+- **A document out of date relative to the code** is worth a line in the note that cites it:
+  "the design doc says X; the code does Y." Where docs contradict code is one of the things this
+  wiki is for.
+- **A document gone or rewritten** → redraw or delete the claims that rested on it. Git holds what
+  they said.
+- **Reads that taught nothing** get one `Read:` line in that operation's `_log.md` entry, so
+  `grep "Read:.*<url>" agent-wiki/_log.md` stops you reading them again.
 
 ## Where things go
 
@@ -189,7 +179,7 @@ half-digested. Most of it belongs nowhere.
 | Part | Destination |
 | --- | --- |
 | A claim about the code | `notes/` with `repo` + `sourceCommit` |
-| A claim from a document | `notes/` with `sources:`, and the source page it came from |
+| A claim from a document | `notes/` with the document's URL in `sources:` |
 | Why the user was asking | `_log.md`, the `Wanted:` line |
 | A hypothesis ruled out | `notes/` — a falsification is durable |
 | How you got there, in order | `_log.md`, or nowhere |
@@ -199,7 +189,7 @@ recording the conversation preserves a derivative of something that exists in be
 
 ### Filing
 
-Canonical. `/survey`, `/ingest`, `/ask` and `/prune` run it; none of them restate it.
+Canonical. `/survey`, `/ingest`, `/ask` and `/audit` run it; none of them restate it.
 
 1. **Name the claims.** One line each, atomic, present tense.
 2. **Find the neighbours.** `_index.md`, `_tags.md`, then `grep -ril "<keyword>" agent-wiki/`. Read
@@ -251,7 +241,7 @@ broken deploy, so this is not optional.
   bump `verifiedOn`, or redraw.
 - **The contradiction pass** (filing step 3) catches the rest, including docs that disagree with
   code.
-- **`fetchedOn` and `verifiedOn` age**, reported by lint as warnings. A warning means "check before
+- **`verifiedOn` ages**, reported by lint as warnings. A warning means "check before
   relying," not "there is a task queue."
 - **A `procedure` is verified by running it.** Verified by reading is unverified.
 - Claims citing no lines ("there are no terminal states anywhere") are invisible to drift. Check

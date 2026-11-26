@@ -45,26 +45,22 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 | `/survey <task>` | The main loop: do work in the codebase, verify what you lean on, file what it taught. |
 | `/ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches. |
 | `/ask <question>` | Answer from the wiki with citations; file durable answers back. |
-| `/audit [scope]` | Drift, contradictions, stale claims, missing pages, unlinked contracts. Read-only. |
-| `/prune` | Trim pages to atomic claims; sweep the source pages. |
+| `/audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what you approve. |
 | `/writeup <request>` | Write a human-readable document into `user-docs/`. The only writer of that folder. |
-| `/add-source <kind>` | Register a new MCP connection or source kind. Once per connection. |
-| `/pr-review <pr>` | Guided PR walkthrough: logic, stack, decision points. |
-| `/verify-against-wiki` | Check local changes against what the wiki records. |
 
 `scripts/lint.py` checks this table against `ls skills/` — it has drifted before.
 
 ## Layout
 
 ```
-agent-wiki/     agent-owned pages: sources, components, notes, hubs
+agent-wiki/     agent-owned pages: components, notes, hubs
 user-docs/      agent-written, human-read, regenerable
 AGENTS.md       the schema — the only file I write
 ```
 
 There is no raw layer. Code lives in its repos, documents live in the systems that own them, and
-nothing is copied here — so source pages quote rather than summarize, and every document read gets
-a page even when it taught nothing.
+nothing is copied here. A note cites the document's URL, and when the document goes out of date the
+note is redrawn or deleted; git holds what it used to say.
 
 This wiki has one reader, which is what lets it hold "I still don't understand why this works."
 `/writeup` exists for anything that has to reach other people.

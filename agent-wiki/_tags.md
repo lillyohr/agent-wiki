@@ -30,7 +30,6 @@ _None yet. Added during `/onboard` from the areas this wiki actually covers._
 - reference
 - question
 - hub
-- source
 - component
 
 ## Meta

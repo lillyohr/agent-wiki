@@ -6,7 +6,7 @@ tags: [<registered tags only — see agent-wiki/_tags.md>]
 updatedOn: YYYY-MM-DD
 volatility: timeless | slow | fast
 verifiedOn: YYYY-MM-DD        # delete only if volatility: timeless
-sources: [../sources/<slug>.md]
+sources: [<document URL>]     # or user:YYYY-MM-DD for the user's own decision
 # derivedFrom: [../notes/<slug>.md]   # for notes synthesized from other notes
 # repo: <path or org/repo>            # code notes only
 # sourceCommit: <short sha>           # code notes only; requires repo

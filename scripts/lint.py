@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "agent-wiki"
 
 FOLDER_TYPES = {
-    "sources": {"source"},
     "components": {"component"},
     "notes": {"concept", "mechanism", "insight", "procedure", "reference", "question"},
     "hubs": {"hub"},
@@ -23,15 +22,13 @@ FOLDER_TYPES = {
 TYPES = {t for ts in FOLDER_TYPES.values() for t in ts}
 # Types carrying a claim that can perish, and so needing volatility/verifiedOn.
 CLAIM_BEARING = {"concept", "mechanism", "insight", "procedure", "reference", "component"}
-# Folders whose pages must resolve to a source, another note, or a repo.
+# Folders whose pages must cite a document, the user, another note, or a repo.
 NEEDS_PROVENANCE = {"notes", "components"}
 
 BASE_KEYS = ["title", "description", "type", "tags", "updatedOn"]
-SOURCE_KEYS = ["origin", "fetchedOn", "via", "outcome"]
-OUTCOMES = {"filed", "nothing-new", "superseded"}
+# Documents are cited by URL; the user's own decisions by date.
+SOURCE_RE = re.compile(r"^(https?://\S+|user:\d{4}-\d{2}-\d{2})$")
 VOLATILITY_BUDGET = {"timeless": None, "slow": 365, "fast": 90}
-# No local copy of a document exists, so what ages is when it was last read.
-FETCHED_BUDGET = 180
 PROCEDURE_BUDGET = 90
 MAX_LINES = 200
 MAX_INDEX_LINES = 300
@@ -141,11 +138,11 @@ def main():
             else:
                 wanted.append(f"{rel} -> {t_rel}")
 
-    # provenance counts as inbound: source pages are reached that way, not by body links
+    # derivedFrom counts as inbound: a page built on another is reached that way too
     for rel, page in pages.items():
         if not page["fm"]:
             continue
-        for ref in as_list(page["fm"].get("sources")) + as_list(page["fm"].get("derivedFrom")):
+        for ref in as_list(page["fm"].get("derivedFrom")):
             t_rel = rel_to_wiki(page["path"], ref)
             if t_rel in inbound and t_rel != rel:
                 inbound[t_rel].add(rel)
@@ -162,8 +159,6 @@ def main():
         claim_bearing = ntype in CLAIM_BEARING and not is_meta
 
         required = list(BASE_KEYS)
-        if ntype == "source":
-            required += SOURCE_KEYS
         if claim_bearing:
             required.append("volatility")
         for key in required:
@@ -191,10 +186,13 @@ def main():
                 errors.append(f"{rel}: question note needs a `## Work log` section")
 
         if folder in NEEDS_PROVENANCE:
-            refs = as_list(fm.get("sources")) + as_list(fm.get("derivedFrom"))
-            if not refs and not fm.get("repo"):
+            cited, derived = as_list(fm.get("sources")), as_list(fm.get("derivedFrom"))
+            if not cited and not derived and not fm.get("repo"):
                 errors.append(f"{rel}: no provenance — needs `sources`, `derivedFrom`, or `repo`")
-            for ref in refs:
+            for ref in cited:
+                if not SOURCE_RE.match(ref):
+                    errors.append(f"{rel}: source `{ref}` must be a URL or `user:YYYY-MM-DD`")
+            for ref in derived:
                 if not (path.parent / ref).resolve().exists():
                     errors.append(f"{rel}: provenance `{ref}` does not exist")
         if fm.get("sourceCommit") and not fm.get("repo"):
@@ -203,30 +201,6 @@ def main():
         # bare file:line only resolves against a pinned commit
         if BARE_REF_RE.search(strip_fences(text)) and not fm.get("sourceCommit"):
             errors.append(f"{rel}: bare `file:line` reference but no `sourceCommit` to resolve it")
-
-        if ntype == "source":
-            outcome = fm.get("outcome", "")
-            if outcome and outcome not in OUTCOMES:
-                errors.append(f"{rel}: unknown outcome `{outcome}` ({' | '.join(sorted(OUTCOMES))})")
-            body_headings = set(headings)
-            # there is no local copy, so a summary can't be re-derived if the upstream changes
-            if outcome == "filed" and "Excerpts" not in body_headings:
-                errors.append(f"{rel}: `outcome: filed` needs an `## Excerpts` section — "
-                              f"no local copy exists, so quotes are the only record")
-            if outcome == "nothing-new" and not [
-                    t for t in LINK_RE.findall(strip_fences(text))
-                    if rel_to_wiki(path, t) in pages]:
-                errors.append(f"{rel}: `outcome: nothing-new` must link the pages that cover it")
-            fetched = parse_date(fm.get("fetchedOn"))
-            if fetched and (TODAY - fetched).days > FETCHED_BUDGET:
-                warnings.append(f"{rel}: source read {(TODAY - fetched).days}d ago — "
-                                f"re-read before relying on it")
-            if fm.get("origin"):
-                twins = [r for r, pg in pages.items()
-                         if r != rel and pg["fm"] and pg["fm"].get("origin") == fm["origin"]]
-                if twins:
-                    errors.append(f"{rel}: same `origin` as {twins[0]} — merge them, "
-                                  f"keeping the later `fetchedOn`")
 
         # a procedure with no success criterion can't be verified by running it
         if ntype == "procedure" and "**Verify:**" not in text:
@@ -253,7 +227,7 @@ def main():
         if fm.get("status") == "draft":
             info.append(f"{rel}: draft")
 
-        if not is_meta and folder != "sources":
+        if not is_meta:
             n = len(inbound[rel])
             if n == 0:
                 errors.append(f"{rel}: orphan — link it from a hub or a related page")
@@ -261,7 +235,7 @@ def main():
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")
-        if lines > MAX_LINES and ntype not in {"hub", "reference", "question", "source"}:
+        if lines > MAX_LINES and ntype not in {"hub", "reference", "question"}:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
     # a documented component nothing references is either unused or unintegrated
