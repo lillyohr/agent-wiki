@@ -27,6 +27,7 @@ git config pull.rebase false
 pre-commit install
 ```
 
+- `<template-url>` can be a URL or a local path to the template, such as `~/Documents/agent-wiki`.
 - `--origin template` names the template's remote `template`. The wiki is your repo, and template
   updates come from `git pull template main`.
 - `pull.rebase false` makes those updates merge into the wiki's history instead of rewriting it.

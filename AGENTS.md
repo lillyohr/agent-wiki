@@ -1,8 +1,8 @@
 # agent-wiki — agent conventions
 
 This wiki records what agents learn while they work on a software project, from planning to code.
-The next session starts with that knowledge. In this file, **the wiki** is this whole repo, and
-**pages** are the files in `wiki/`.
+The next session starts with that knowledge. In this file and in `FILING.md`, **the wiki** is this
+whole repo, **pages** are the files in `wiki/`, and **notes** are the pages in `wiki/notes/`.
 
 **Read `ABOUT.md` first.** It says who the user is, what the wiki covers, and which repos it spans.
 If there's no `ABOUT.md`, suggest that the user run `/wiki:onboard`. Don't create it yourself.
@@ -10,6 +10,9 @@ If there's no `ABOUT.md`, suggest that the user run `/wiki:onboard`. Don't creat
 **Read `FILING.md` before you write or change anything.** It has the rules and steps for writing.
 
 Edit this file or `ABOUT.md` only after the user agrees to the specific change.
+
+`skills/` and `.claude-plugin/` are the source of the wiki plugin. In a wiki, ignore them: the
+installed plugin is what runs.
 
 ## Where to find what
 
@@ -64,7 +67,8 @@ that subsystem's name. Run `ls wiki/notes/` and choose pages by name. Then use:
 
 ## Verification
 
-Check a claim when you're about to rely on it, not on a schedule.
+Check a claim when you're about to rely on it, not on a schedule. drift compares pages with your
+local copy of the code repo's remote, so run `git -C <repo> fetch` first.
 
 - For a claim about code, run `python3 scripts/drift.py <slug>…` before you act on it:
   - `fresh` (the file hasn't changed) or `moved` (the file changed, but not the cited lines): rely

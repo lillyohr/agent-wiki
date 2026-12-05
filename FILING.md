@@ -1,9 +1,8 @@
 # Filing — how to write in this wiki
 
-Read this before you write or change any page, plan, or `ABOUT.md`. In this file, **the wiki** is
-this whole repo, **pages** are the files in `wiki/`, and **notes** are the pages in `wiki/notes/`.
-`_templates/` has the shape of each page, and `_templates/examples/` has finished examples. The top
-of `wiki/_log.md` shows the log format.
+Read this before you write or change any page, plan, or `ABOUT.md`. `AGENTS.md` defines the terms
+used here. `_templates/` has the shape of each page, and `_templates/examples/` has finished
+examples. The top of `wiki/_log.md` shows the log format.
 
 ## Rules
 
