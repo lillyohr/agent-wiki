@@ -2,7 +2,7 @@
 name: ingest
 description: Adds something to the user's wiki — a document (design doc, RFC, postmortem, ticket, PR, Notion or Confluence page, pasted text) or something from the conversation — and files it with its source. Also turns a style guide or a "done right" example into rules. Use when the user says "add this to the wiki", "update the wiki with this", "put this in the wiki", or hands over a document to learn from. Not for looking something up (that's /wiki:ask).
 argument-hint: "<url, file, pasted text, or what to add>"
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/ABOUT.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/drift.py*), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/wiki/**), Grep, Glob, AskUserQuestion
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/drift.py*), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/wiki/**), Grep, Glob, AskUserQuestion
 ---
 # ingest
 

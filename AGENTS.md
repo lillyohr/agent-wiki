@@ -4,12 +4,9 @@ This wiki records what agents learn while they work on a software project, from 
 The next session starts with that knowledge. In this file and in `FILING.md`, **the wiki** is this
 whole repo, **pages** are the files in `wiki/`, and **notes** are the pages in `wiki/notes/`.
 
-**Read `ABOUT.md` first.** It says what the wiki covers and what the user is still learning.
-If there's no `ABOUT.md`, suggest that the user run `/wiki:onboard`. Don't create it yourself.
-
 **Read `FILING.md` before you write or change anything.** It has the rules and steps for writing.
 
-Edit this file or `ABOUT.md` only after the user agrees to the specific change.
+Edit this file only after the user agrees to the specific change.
 
 `skills/` and `.claude-plugin/` are the source of the wiki plugin. In a wiki, ignore them: the
 installed plugin is what runs.
@@ -17,7 +14,6 @@ installed plugin is what runs.
 ## Where to find what
 
 ```
-ABOUT.md       what the wiki covers, what the user is still learning
 FILING.md      how to write and file pages
 wiki/          _index.md (components, hubs, stubs), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work in progress, one dated file each

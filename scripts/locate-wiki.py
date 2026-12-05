@@ -67,8 +67,7 @@ def template_version(root):
 
 def report(root):
     print(root)
-    print(f"Read {root}/AGENTS.md and {root}/ABOUT.md (no ABOUT.md → suggest /wiki:onboard, and carry "
-          f"on). Wiki paths in the skill (wiki/, plans/, FILING.md, _templates/) are relative to "
+    print(f"Read {root}/AGENTS.md. Wiki paths in the skill (wiki/, plans/, FILING.md, _templates/) are relative to "
           f"{root}: run its scripts as `python3 {root}/scripts/<name>.py` and commit with "
           f"`git -C {root}`.")
     if root.resolve() not in [p.resolve() for p in registered()]:

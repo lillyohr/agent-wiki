@@ -9,8 +9,6 @@ updatedOn: 2026-09-26
 
 # Index
 
-What this wiki covers: `ABOUT.md` at the repo root. Read it first.
-
 ## Components
 
 _None yet. One page per service, module, external dependency, or team, in `components/`._

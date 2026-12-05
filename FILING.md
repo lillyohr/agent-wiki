@@ -1,6 +1,6 @@
 # Filing — how to write in this wiki
 
-Read this before you write or change any page, plan, or `ABOUT.md`. `AGENTS.md` defines the terms
+Read this before you write or change any page or plan. `AGENTS.md` defines the terms
 used here. `_templates/` has the shape of each page, and `_templates/examples/` has finished
 examples. The top of `wiki/_log.md` shows the log format.
 
@@ -18,8 +18,7 @@ examples. The top of `wiki/_log.md` shows the log format.
 
 ## What to write, and for whom
 
-- **Write for a new agent with no context.** This applies to pages, plans, `ABOUT.md` and
-  `README.md`. That agent must find a page, judge it from its filename, and stop after the first
+- **Write for a new agent with no context.** This applies to pages, plans and `README.md`. That agent must find a page, judge it from its filename, and stop after the first
   few sentences. Call the user "the user", never "you". The only exception is `user-docs/`, which
   `/wiki:writeup` writes for a person.
 - **Write what the code can't show.** Don't write what an agent can read faster in the code. Write

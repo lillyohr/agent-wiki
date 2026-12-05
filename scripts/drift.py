@@ -37,7 +37,8 @@ EXTS = os.environ.get(
 URL_RE = re.compile(
     r"https://github\.com/[^/\s]+/[^/\s]+/(?:blob|tree)/([0-9a-f]{7,40})/"
     r"([^)\s#>]+)(?:#L(\d+)(?:-L(\d+))?)?")
-BARE_RE = re.compile(r"(?<![\w/.-])((?:[\w-]+|\.\.\.)(?:/(?:[\w.-]+|\.\.\.))*\." + EXTS + r")(?::([\d][\d,\s-]*\d|\d))?")
+# (?!\w) stops a short extension matching the start of a longer one (js in jsx, c in cpp)
+BARE_RE = re.compile(r"(?<![\w/.-])((?:[\w-]+|\.\.\.)(?:/(?:[\w.-]+|\.\.\.))*\." + EXTS + r"(?!\w))(?::([\d][\d,\s-]*\d|\d))?")
 LINES_CELL_RE = re.compile(r"^\*{0,2}[\d][\d,\s-]*\*{0,2}$")
 SYMBOL_RE = re.compile(r"`([A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*)`")
 RANK = {"fresh": 0, "unverifiable": 0, "moved": 1, "touched": 2}

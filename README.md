@@ -35,7 +35,7 @@ pre-commit install
   `git remote add origin <your-private-repo>`. Keep that repo private, because the wiki holds
   candid notes. Without a remote, the wiki stays local.
 
-Then open Claude in the wiki and run `/wiki:onboard`. It writes `ABOUT.md`, adds a page for each repo, and registers the wiki,
+Then open Claude in the wiki and run `/wiki:onboard`. It explains how to use the wiki, adds a page for each repo, and registers the wiki,
 so skills can find it from a code repo. For another wiki, repeat these steps with a new topic.
 
 Don't use GitHub's "Use this template" button. It makes a repo with no shared history, so you can't
@@ -45,7 +45,7 @@ pull template updates.
 
 | Skill | What it does |
 | --- | --- |
-| `/wiki:onboard` | Explains the wiki to the user and writes `ABOUT.md`. Run it once per wiki, or when something changes. |
+| `/wiki:onboard` | Explains how to use the wiki, adds a page for each repo, and registers the wiki. Run it once per wiki, or when its repos change. |
 | `/wiki:work <task>` | Does a task: reads the relevant pages, checks them against the code, does the work, and files what it learned. |
 | `/wiki:ingest <doc or note>` | Adds a document (design doc, ticket, PR, pasted text) or something from the conversation to the wiki, with its source. Also turns a style guide or a "done right" example into rules. |
 | `/wiki:ask <question>` | Answers or explains from the wiki, with citations. Files useful answers back with the user's OK. |
@@ -67,7 +67,6 @@ pull template updates.
 ```
 AGENTS.md    what agents read first: where things are, and how far to trust them
 FILING.md    the rules and steps for writing
-ABOUT.md     what the wiki covers, what the user is still learning (written by /wiki:onboard)
 wiki/        pages written by agents, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; they go out of date
 user-docs/   documents for a person to read, written by /wiki:writeup

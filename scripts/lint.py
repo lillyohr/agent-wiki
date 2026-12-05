@@ -35,7 +35,6 @@ VOLATILITY_BUDGET = {"timeless": None, "slow": 365, "fast": 90}
 PROCEDURE_BUDGET = 90
 MAX_LINES = 200
 MAX_INDEX_LINES = 300
-ABOUT_MAX_LINES = 6
 BARE_REF_RE = re.compile(r"(?<![\w/.-])[\w-]+(?:/[\w.-]+)*\.[a-z]{1,5}:\d+")
 
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
@@ -267,7 +266,6 @@ def main():
     errors += check_readme_skills(ROOT)
     errors += check_skill_frontmatter(ROOT)
     errors += check_plans()
-    errors += check_about()
 
     for label, items in (("ERROR", errors), ("WARN", warnings),
                          ("STUB", stubs), ("INFO", info)):
@@ -277,18 +275,6 @@ def main():
     print(f"\n{len(pages)} pages — {len(errors)} errors, "
           f"{len(warnings)} warnings, {len(stubs)} stubs")
     return 1 if errors else 0
-
-
-def check_about():
-    """ABOUT.md is read first by every agent, so it stays a few lines."""
-    about = ROOT / "ABOUT.md"
-    if not about.exists():
-        return []
-    lines = len(about.read_text().strip().splitlines())
-    if lines > ABOUT_MAX_LINES:
-        return [f"ABOUT.md: {lines} lines, over {ABOUT_MAX_LINES} — keep it to the two bullets in "
-                f"_templates/about.md; repo details belong on component pages"]
-    return []
 
 
 def check_plans():

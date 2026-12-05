@@ -15,7 +15,7 @@ that isn't listed. Note rejected aliases inline (`- auth — not: authn, auth-se
 
 ## Domains
 
-_None yet. Proposed to the user as the first pages are filed, from the areas `ABOUT.md` names._
+_None yet. Proposed to the user as the first pages are filed._
 
 ## Types
 
