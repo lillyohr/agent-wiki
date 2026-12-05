@@ -13,8 +13,8 @@ Lint checks structure. This reads for meaning. Report first; fix only what the u
 
 ## Find
 
-1. **Drift, then lint.** `scripts/drift.py`, grouped by repo; an unreadable repo (exit 2) is the top
-   finding. Then `scripts/lint.py` errors and warnings verbatim.
+1. **Drift, then lint.** `python3 scripts/drift.py`, grouped by repo; an unreadable repo (exit 2) is the top
+   finding. Then `python3 scripts/lint.py` errors and warnings verbatim.
 
 2. **Scope.** A tag or hub → its pages plus direct neighbours. Empty → `_index.md`, every hub, and
    pages touched in the last 20 `_log.md` entries. Say what you didn't cover.
@@ -55,7 +55,7 @@ Omit empty sections, then ask which findings to fix.
 
 ## Fix
 
-- Contradictions and stale claims → re-check the source, then file per `AGENTS.md` Filing.
+- Contradictions and stale claims → re-check the source, then file per `FILING.md`.
 - Trim → keep the claims, replace pasted code with citations. Split → second claim to a new page,
   linked both ways and from a hub.
 - Pruning alone never bumps `verifiedOn`.

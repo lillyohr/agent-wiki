@@ -1,7 +1,7 @@
 ---
 name: writeup
 description: Write a document for a person to read start to finish — an area explained, a decision's background, an onboarding guide — assembled from the wiki into user-docs/. Use when the user says "write this up", "save that explanation", "make a doc on X", or wants something to come back to or hand to someone. The only skill that writes user-docs/.
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
+allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
 ---
 
 # writeup
@@ -11,6 +11,13 @@ The request: $ARGUMENTS
 The wiki is terse and atomic for agents. This assembles part of it into a document a person can
 follow. Documents are derived: the wiki is canonical, and a stale document is regenerated from the
 wiki, never patched.
+
+## Locate the wiki
+
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki` prints the wiki covering the current directory
+(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Read that
+wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
 
 ## Steps
 
@@ -22,15 +29,15 @@ wiki, never patched.
    document rests on.
 
 3. **Check what you'll assert.** Draft, stub, and past-budget claims go under "Not settled", or are
-   flagged inline where they appear. Code claims → `scripts/drift.py <slug>…` first. Don't turn a
+   flagged inline where they appear. Code claims → drift (above) first. Don't turn a
    draft into confident prose.
 
-4. **Write** `user-docs/<slug>.md` from `_templates/writeup.md`. Lead with the one-paragraph
+4. **Write** `<wiki>/user-docs/<slug>.md` from the wiki's `_templates/writeup.md`. Lead with the one-paragraph
    picture; walk through in the order things happen; name real files and functions so the reader
    can follow in the code. Drop empty sections. Questions under "Check your understanding" must be
    answerable from the document plus the code.
 
-5. **Log** `## [date] writeup | <title>` with a `Wanted:` line. Report the path, the pages it drew
+5. **Log** `## [date] writeup | <title>` with a `Wanted:` line, and commit in the wiki. Report the path, the pages it drew
    on, and anything under "Not settled".
 
 ## Rules

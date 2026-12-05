@@ -1,7 +1,8 @@
 ---
 name: check
 description: Check a code change against the wiki — the standards hub (style, testing conventions, checklists), recorded gotchas on the touched code, and the open plan's acceptance criteria. Use when the user says "check this against the wiki", "does this conform", "check my changes with the wiki", or wants a standards pass before opening a PR. Read-only. Not for looking something up (that's /wiki:ask) and not a correctness review (that's /code-review).
-allowed-tools: Read, Bash, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Read, Bash, Grep, Glob, Agent, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+disallowed-tools: Write, Edit, NotebookEdit
 ---
 
 # check
@@ -15,11 +16,11 @@ Read-only: nothing is written anywhere.
 
 ## Locate the wiki
 
-The current directory has `AGENTS.md` and `wiki/_index.md` → that's the wiki; ask which code repo to
-check. Otherwise match `git rev-parse --show-toplevel` (path, `~` expanded) or
-`git remote get-url origin` (`org/repo`) against `repo:` in `~/Documents/*/wiki/components/*.md`.
-One match → use it. Several, or none → ask. Read the wiki's `AGENTS.md` (Standards, Plans, Stubs)
-and `ABOUT.md`, and use absolute paths.
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki` prints the wiki covering the current directory
+(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Run from inside the wiki → ask which code repo to check. Read that
+wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
+Read its `AGENTS.md` sections Standards, Plans and Stubs.
 
 ## Steps
 
@@ -38,7 +39,7 @@ and `ABOUT.md`, and use absolute paths.
    - **Plan:** an open plan (`grep -l "^status: open" plans/*.md`) whose ticket or slug appears in
      the branch name → its `## Done when`. Several or no match → ask. No open plans → skip.
 
-3. **Verify the pages you lean on.** `scripts/drift.py <slug>…`. A `touched`/`symbol-gone` claim
+3. **Verify the pages you lean on** with drift (above) on their slugs. A `touched`/`symbol-gone` claim
    counts only once confirmed in current code; otherwise report it under **Wiki out of date**.
 
 4. **Apply.**

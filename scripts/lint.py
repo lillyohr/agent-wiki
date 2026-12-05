@@ -11,7 +11,17 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+def wiki_root():
+    """`--wiki <path>` runs against another wiki, e.g. from a code repo; default is this one."""
+    if "--wiki" in sys.argv:
+        i = sys.argv.index("--wiki")
+        root = Path(sys.argv[i + 1]).expanduser().resolve()
+        del sys.argv[i:i + 2]
+        return root
+    return Path(__file__).resolve().parent.parent
+
+
+ROOT = wiki_root()
 WIKI = ROOT / "wiki"
 PLANS = ROOT / "plans"
 PLAN_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")
@@ -264,6 +274,7 @@ def main():
 
     errors += check_readme_skills(ROOT)
     errors += check_plans()
+    errors += check_template(pages)
 
     for label, items in (("ERROR", errors), ("WARN", warnings),
                          ("STUB", stubs), ("INFO", info)):
@@ -273,6 +284,20 @@ def main():
     print(f"\n{len(pages)} pages — {len(errors)} errors, "
           f"{len(warnings)} warnings, {len(stubs)} stubs")
     return 1 if errors else 0
+
+
+def check_template(pages):
+    """A TEMPLATE file marks the template repo: it ships structure, never content."""
+    if not (ROOT / "TEMPLATE").exists():
+        return []
+    shipped = {"_index.md", "_log.md", "_tags.md", "hubs/standards.md"}
+    found = [f"wiki/{rel}" for rel in pages if rel not in shipped]
+    found += [p.relative_to(ROOT).as_posix() for d in ("plans", "user-docs")
+              for p in (ROOT / d).glob("*.md")]
+    if (ROOT / "ABOUT.md").exists():
+        found.append("ABOUT.md")
+    return [f"{f}: this is the template (TEMPLATE file) — content belongs in a wiki made with "
+            f"scripts/new-wiki.sh" for f in found]
 
 
 def check_plans():

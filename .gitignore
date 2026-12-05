@@ -20,3 +20,6 @@ __pycache__/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Plugin eval output
+evals/results/

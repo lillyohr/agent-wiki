@@ -3,8 +3,10 @@
     "allow": [
       "Bash(python3 scripts/lint.py)",
       "Bash(python3 scripts/drift.py)",
+      "Bash(python3 scripts/locate-wiki *)",
+      "Bash(python3 scripts/locate-wiki)",
+      "Bash(python3 scripts/lint.py *)",
       "Bash(python3 scripts/drift.py *)",
-      "Bash(scripts/drift.py *)",
       "Bash(git status)",
       "Bash(git status *)",
       "Bash(git diff *)",

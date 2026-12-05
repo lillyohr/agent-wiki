@@ -14,7 +14,7 @@ The task: $ARGUMENTS
    the relevant hubs, and grep by module, symbol and tag.
    Done when you can name the 1–5 pages you'll rely on and the claims you'll act on.
 
-2. **Verify those claims.** `scripts/drift.py <slug>…`
+2. **Verify those claims.** `python3 scripts/drift.py <slug>…`
    - `fresh`/`moved` → rely on it.
    - `touched`/`symbol-gone` → read the hunks and the current code; re-pin and bump `verifiedOn`,
      or mark the claim wrong and rewrite it when you file. Several pages → one read-only subagent
@@ -29,7 +29,7 @@ The task: $ARGUMENTS
    `## Done when` as checks (a command, a test, an observable outcome) plus constraints the
    implementer couldn't infer. A small task → plan in the chat.
 
-4. **File before acting** what step 2 corrected or taught, per `AGENTS.md` Filing. Nothing new →
+4. **File before acting** what step 2 corrected or taught, per `FILING.md`. Nothing new →
    skip.
 
 5. **Do the task.** With a plan, add a `## Work log` line at each milestone and each dead end.

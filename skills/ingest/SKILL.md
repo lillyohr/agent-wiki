@@ -20,7 +20,7 @@ The document: $ARGUMENTS
 3. **Read it all**, in chunks if long. Name anything that didn't survive conversion (tables,
    diagrams) instead of dropping it silently.
 
-4. **File it** per `AGENTS.md` Filing, with the URL in `sources`. Two passes matter most here:
+4. **File it** per `FILING.md`, with the URL in `sources`. Two passes matter most here:
    - **Contradiction:** a document disagreeing with the code is the usual finding. The code wins;
      the page says what the document claims instead.
    - **Cross-component:** design docs often state contracts between components nowhere else. Link

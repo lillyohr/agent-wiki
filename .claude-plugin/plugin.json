@@ -1,5 +1,5 @@
 {
   "name": "wiki",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Skills for an agent-wiki code-first wiki: /wiki:work, :ingest, :ask, :check, :audit, :writeup"
 }

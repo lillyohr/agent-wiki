@@ -5,7 +5,7 @@ Every page that cites code declares its own checkout in frontmatter — `repo: <
 so one wiki can span several repos, which is what makes one-wiki-per-body-of-work possible.
 Pages without a `repo` are skipped.
 
-Usage: drift.py [slug ...]        # no slugs = full sweep, prints only non-fresh notes
+Usage: drift.py [--wiki <path>] [slug ...]   # no slugs = full sweep, prints only non-fresh notes
 Env:   DRIFT_BASE (default: origin/main, falling back to origin/master) — never fetched here;
                   run `git fetch` yourself first.
        DRIFT_ROOT (default ~/repos) — where a bare `repo: org/name` is looked up.
@@ -24,7 +24,17 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-WIKI = Path(__file__).resolve().parent.parent / "wiki"
+def wiki_root():
+    """`--wiki <path>` runs against another wiki, e.g. from a code repo; default is this one."""
+    if "--wiki" in sys.argv:
+        i = sys.argv.index("--wiki")
+        root = Path(sys.argv[i + 1]).expanduser().resolve()
+        del sys.argv[i:i + 2]
+        return root
+    return Path(__file__).resolve().parent.parent
+
+
+WIKI = wiki_root() / "wiki"
 BASE = os.environ.get("DRIFT_BASE", "")
 REPO_ROOT = Path(os.environ.get("DRIFT_ROOT", "~/repos")).expanduser()
 EXTS = os.environ.get(

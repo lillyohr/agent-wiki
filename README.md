@@ -9,7 +9,8 @@ code, the gotcha that cost a day, the contracts between components that no singl
 
 ## Start a new wiki
 
-This repo is the template. Never write notes in it.
+This repo is the template (the `TEMPLATE` file marks it; lint rejects content here). Never write
+notes in it.
 
 ```sh
 ~/Documents/agent-wiki/scripts/new-wiki.sh payments    # -> ~/Documents/agent-wiki-payments
@@ -55,6 +56,8 @@ wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
 user-docs/   documents for a person to read, by /wiki:writeup; regenerable
 AGENTS.md    the conventions; agents change it and ABOUT.md only with the user's OK
+FILING.md    how pages are written and filed
+evals/       trigger tests for the skills: claude plugin eval . (results/ is gitignored)
 ```
 
 Pages are by concept, never by ticket: a ticket's plan and status live in `plans/`, and what the

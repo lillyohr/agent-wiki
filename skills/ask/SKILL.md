@@ -1,7 +1,7 @@
 ---
 name: ask
 description: Answer a question or explain a topic from the user's wiki, with citations, and file durable answers back. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, AskUserQuestion
+allowed-tools: Read, Grep, Glob, WebFetch, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
 ---
 
 # ask
@@ -10,11 +10,10 @@ The question: $ARGUMENTS
 
 ## Locate the wiki
 
-The current directory has `AGENTS.md` and `wiki/_index.md` → that's the wiki. Otherwise, in a code
-repo: match `git rev-parse --show-toplevel` (path, `~` expanded) or `git remote get-url origin`
-(`org/repo`) against `repo:` in `~/Documents/*/wiki/components/*.md`. One match → use it. Several,
-or none → ask which wiki. From outside the wiki, read its `AGENTS.md` and `ABOUT.md` before
-answering, and use absolute paths.
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki` prints the wiki covering the current directory
+(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Read that
+wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
 
 ## Steps
 
@@ -23,7 +22,7 @@ answering, and use absolute paths.
 
 2. **Check what you'll assert.** `status: draft` → say it's unsettled. Stub → the wiki knows the
    question, not the answer. Past its staleness budget → say how old. Cites code →
-   `scripts/drift.py <slug>` first.
+   drift (above) first.
 
 3. **Answer first, then cite** each claim by path (`wiki/notes/<slug>.md`).
    - "Explain" or "help me understand" → prose for the reader `ABOUT.md` describes: full
@@ -32,12 +31,13 @@ answering, and use absolute paths.
    - Not answered → say so first, then offer a web search, a document to `/wiki:ingest`, or a stub
      for the open question. Mark anything that came from you rather than a page.
 
-4. **File it back** if it's a synthesis, comparison, or new connection you'd otherwise re-derive,
-   per `AGENTS.md` Filing, with `derivedFrom:` the pages it came from. A one-page lookup or
-   restatement → don't. Unsure → ask. Anything external gets ingested first, not smuggled in.
+4. **Offer to file it back** if it's a synthesis, comparison, or new connection you'd otherwise
+   re-derive. Never write without the user's OK. On OK: file per the wiki's `FILING.md`, with
+   `derivedFrom:` the pages it came from, then lint and commit in the wiki. A one-page lookup or
+   restatement → don't offer. Anything external gets ingested first, not smuggled in.
 
 5. **The user wants to keep an explanation** → that's `/wiki:writeup`; never write `user-docs/`
    from here.
 
-6. **Log** only when you filed something or found a real gap (`## [date] ask | <question>`,
-   `Wanted:`, `New:`). Lint to 0 errors if you wrote anything.
+6. **Log** only when you filed something (`## [date] ask | <question>`, `Wanted:`, `New:`), as
+   part of the commit in step 4.

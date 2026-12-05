@@ -34,11 +34,12 @@ _None yet. Pages that should exist but aren't written: `grep -rl "^status: stub"
 
 ```sh
 grep -rl "tags:.*<tag>" wiki/          # by tag
+grep -ril "<term>" wiki/               # by keyword
 grep -rl "^type: procedure" wiki/      # by type
 grep -rl "](.*/<slug>.md)" wiki/       # backlinks
 grep "^## \[" wiki/_log.md | tail -5   # recent operations
 ls wiki/components/                    # what's known about what
-scripts/drift.py                             # which pages the code has outrun
+python3 scripts/drift.py               # which pages the code has outrun
 ```
 
 Pages with `status: draft` are unverified, and `status: stub` pages make no claims. Don't treat

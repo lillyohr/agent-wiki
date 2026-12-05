@@ -1,0 +1,2 @@
+This repo is the agent-wiki template, not a wiki. Never add ABOUT.md, pages, plans or documents here.
+Make a wiki with: scripts/new-wiki.sh <name>  (it removes this file in the new wiki).
