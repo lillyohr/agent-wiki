@@ -17,7 +17,7 @@ wiki, never patched.
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
 path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
 `FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
 `python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
 

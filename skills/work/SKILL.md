@@ -14,7 +14,7 @@ The task: $ARGUMENTS
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
 path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
 `FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
 `python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
 
@@ -22,10 +22,15 @@ The task happens in a code repo: the current directory when run from one. Starte
 and the task touches code → ask which repo, then read that repo's own `CLAUDE.md` / `AGENTS.md`
 before working in it.
 
+## Scale to the task
+
+A small task — one change or one question — takes the short path: orient on the pages it touches,
+verify only the claims it acts on, plan in the chat, and file at the end only if something durable
+came up. Multi-step work takes every step below.
+
 ## Steps
 
-1. **Orient.** Read `ABOUT.md` (missing → set it up per `AGENTS.md`, then continue), `_index.md`,
-   the relevant hubs, and grep by module, symbol and tag.
+1. **Orient.** Read `_index.md`, the relevant hubs, and grep by module, symbol and tag.
    Done when you can name the 1–5 pages you'll rely on and the claims you'll act on.
 
 2. **Verify those claims** per `AGENTS.md` Verification. Several `touched` pages → one read-only
@@ -37,8 +42,9 @@ before working in it.
    `## Done when` as checks (a command, a test, an observable outcome) plus constraints the
    implementer couldn't infer. A small task → plan in the chat.
 
-4. **File before acting** what step 2 corrected or taught, per `FILING.md`. Nothing new →
-   skip.
+4. **File before acting** only when step 2 found a page that's wrong: rewrite it now, per
+   `FILING.md`, so the correction survives an interrupted task. Everything else is filed once, in
+   step 6.
 
 5. **Do the task.** With a plan, add a `## Work log` line at each milestone and each dead end.
 

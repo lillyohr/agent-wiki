@@ -1,0 +1,44 @@
+---
+name: onboard
+description: Orient the user to this wiki and write ABOUT.md — who they are, what the wiki covers, its repos. Run when ABOUT.md is missing, or when the user's role or the wiki's scope changes.
+argument-hint: "[what changed, if re-running]"
+disable-model-invocation: true
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
+---
+
+# onboard
+
+$ARGUMENTS
+
+For the user, not for agents: explain how the wiki works, then record who they are. Nothing else.
+
+## Locate the wiki
+
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. No match from a
+code repo → ask the user which wiki this repo belongs to. Every path below is relative to `<wiki>`.
+
+## Steps
+
+1. **Explain the wiki**, in a few short paragraphs, plainly:
+   - Agents write it and read it, so the next session starts ahead. Pages hold what the code can't
+     say: why things are the way they are, gotchas, decisions, contracts between components. One
+     idea per page, organized by concept, never by ticket.
+   - Plans and in-progress work go in `plans/` and go stale; what the work taught goes in `wiki/`.
+   - The skills: `/wiki:work <task>` (the main loop), `/wiki:ingest <doc>`, `/wiki:ask`,
+     `/wiki:check`, `/wiki:writeup`, `/wiki:audit`. "Check the wiki for X" looks something up;
+     "check this against the wiki" reviews a change against the `standards` hub.
+   - Agents change `AGENTS.md` and `ABOUT.md` only with the user's OK.
+   - `wiki/hubs/standards.md` has no rules yet → say so: rules come from the user's corrections
+     during `/wiki:work`, or from `/wiki:ingest` on a style guide or a "done right" example. Don't
+     ask for rules now.
+
+2. **Write `ABOUT.md`** from `_templates/about.md`. Ask only what isn't already known:
+   - who the user is: role, what they know well, what they're still learning, how they like
+     answers;
+   - what this wiki covers, in one sentence;
+   - its repos (path or `org/repo`, and what each is), or "none yet, planning".
+   Show the draft and write it with the user's OK. Add a component page in `wiki/components/` per
+   repo, linked from `_index.md`. Re-running → update only what changed.
+
+3. **Log** `## [date] onboard | <what was set up or changed>`, lint to 0 errors, commit with
+   `git -C <wiki>`.

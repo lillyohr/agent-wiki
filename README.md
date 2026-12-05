@@ -19,13 +19,14 @@ claude plugin install wiki@agent-wiki-local
 ~/Documents/agent-wiki/scripts/new-wiki.sh myproject   # -> ~/Documents/agent-wiki-myproject
 ```
 
-Then run `/wiki:work <task>` in the new folder; the first run sets up `ABOUT.md`. Template updates
+Then run `/wiki:onboard` in the new folder. Template updates
 arrive with `git pull template main`.
 
 ## Skills
 
 | | |
 | --- | --- |
+| `/wiki:onboard` | Explain the wiki to the user and write `ABOUT.md`. Run once per wiki, or when things change. |
 | `/wiki:work <task>` | The main loop: plan or build, verify the pages it relies on, file what it taught. |
 | `/wiki:ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches; extract standards from a guide or a "done right" example. |
 | `/wiki:ask <question>` | Answer or explain from the wiki with citations; file durable answers back. |
@@ -44,14 +45,13 @@ Lint runs on every commit through pre-commit.
 ```
 AGENTS.md    what agents read first: where things are and how far to trust them
 FILING.md    the rules and procedure for writing
-ABOUT.md     who the user is, what this wiki covers, its repos (created on first use)
+ABOUT.md     who the user is, what this wiki covers, its repos (written by /wiki:onboard)
 wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
 user-docs/   documents for a person to read, by /wiki:writeup; regenerable
 skills/      the wiki plugin's skills
 scripts/     lint.py, drift.py, locate-wiki.py, new-wiki.sh
 _templates/  page shapes, with finished examples in examples/
-evals/       trigger tests for the skills: claude plugin eval . (results/ is gitignored)
 ```
 
 Pages are by concept, never by ticket: a ticket's plan and status live in `plans/`, and what the

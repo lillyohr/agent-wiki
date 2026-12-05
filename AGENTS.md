@@ -4,8 +4,7 @@ A wiki for agents working on a software project, from planning through code: wha
 recorded so the next session starts ahead.
 
 **Read `ABOUT.md` first:** who the user is, what this wiki covers, and which repos it spans. No
-`ABOUT.md` yet → ask the user those three things (repos may be "none yet, planning"), write it from
-`_templates/about.md` with their OK, add a component page per repo, then carry on.
+`ABOUT.md` yet → suggest the user run `/wiki:onboard`; don't create it yourself.
 
 **Before writing or changing anything, read `FILING.md`:** the rules and procedure for writing.
 

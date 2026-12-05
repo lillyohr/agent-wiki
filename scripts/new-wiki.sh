@@ -5,7 +5,7 @@
 #   scripts/new-wiki.sh <path>        -> exactly that path (anything containing a /)
 #
 # Clones the template, names the template remote `template` (so `git pull template main`
-# brings in later template fixes), and leaves the new wiki ready for /wiki:work.
+# brings in later template fixes), and leaves the new wiki ready for /wiki:onboard.
 set -eu
 
 if [ $# -ne 1 ]; then
@@ -44,5 +44,4 @@ if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then
 fi
 
 echo "New wiki: $dest"
-echo "Next:     cd \"$dest\" && claude, then /wiki:work <your first task>."
-echo "          The first skill you run asks who you are and what the wiki covers, and writes ABOUT.md."
+echo "Next:     cd \"$dest\" && claude, then /wiki:onboard"

@@ -88,6 +88,9 @@ a skill.
    fails.
 9. **Report** every file changed, one bullet each, redrawn pages first.
 
+**Short form:** a single new claim with no neighbouring pages → steps 1, 2, 4, 6, 7, 8. Steps 3 and
+5 are each one line: "nothing contradicted", "no other component".
+
 ## Page format
 
 **Frontmatter fields:**
