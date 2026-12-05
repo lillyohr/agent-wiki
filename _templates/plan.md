@@ -27,6 +27,14 @@ constraint the implementer couldn't infer. Delete if the work has none.>
 
 - YYYY-MM-DD — did X — outcome. Record dead ends too, so the next agent doesn't repeat them.
 
+## PR review notes
+
+<Explanations a reviewer needs that don't belong in the code: why a choice was made, what was tried,
+what breaks if it changes. Put them in the PR description or as review comments when the PR opens.
+Delete this section if there are none.>
+
+- `<path:line>` — <note for the reviewer>
+
 ## Produced
 
 <Wiki pages this work created or redrew, filled in as they're filed.>

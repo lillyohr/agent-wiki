@@ -53,7 +53,8 @@ examples. The top of `wiki/_log.md` shows the log format.
   and remove `status`. If the answer needs a plan, write a plan file that links to the stub.
 - **Plans:** name each plan `plans/YYYY-MM-DD-<ticket-or-slug>.md`, dated by the day the work
   started. Start it from `_templates/plan.md`. Set `status` to `open`, `shipped` or `abandoned`. A
-  plan holds the steps, an optional `## Done when` with acceptance checks, a work log, and links to
+  plan holds the steps, an optional `## Done when` with acceptance checks, a work log, optional
+  `## PR review notes` (explanations for the reviewer that don't belong in the code), and links to
   the pages the work produced. Keep shipped plans. Before you close one, move everything worth
   keeping into `wiki/`.
 - **Standards rules:** start each rule from `_templates/rule.md`. Link it from the hub with one line
