@@ -1,7 +1,8 @@
 ---
 name: ask
 description: Answer a question or explain a topic from the user's wiki, with citations, and file durable answers back. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
-allowed-tools: Read, Grep, Glob, WebFetch, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+argument-hint: "<question>"
+allowed-tools: Read, Grep, Glob, WebFetch, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*)
 ---
 
 # ask
@@ -10,10 +11,9 @@ The question: $ARGUMENTS
 
 ## Locate the wiki
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` prints the wiki covering the current directory
-(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Read that
-wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path, or what to ask the user. Then read that wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths
+into it, and run its own scripts: `python3 <wiki>/scripts/drift.py <slug>…`.
 
 ## Steps
 

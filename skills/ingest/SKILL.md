@@ -1,6 +1,7 @@
 ---
 name: ingest
 description: Read a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and file what it teaches, citing it by URL. Also extracts standards from a style guide or from an example the user calls "done right". Use when the user hands over a document to learn from or rules to follow. Other code goes through /wiki:work.
+argument-hint: "<url, file, or pasted text>"
 disable-model-invocation: true
 ---
 

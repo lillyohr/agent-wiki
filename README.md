@@ -27,7 +27,8 @@ claude plugin marketplace add "$HOME/Documents/agent-wiki"
 claude plugin install wiki@agent-wiki-local
 ```
 
-Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with commonplace's.
+Don't symlink `skills/*` into `~/.claude/skills/`: commonplace, the user's other wiki template,
+ships skills with the same names, and unprefixed names collide.
 
 ## Skills
 
@@ -56,6 +57,7 @@ wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
 user-docs/   documents for a person to read, by /wiki:writeup; regenerable
 AGENTS.md    the conventions; agents change it and ABOUT.md only with the user's OK
+CLAUDE.md    one line, @AGENTS.md, so Claude Code loads AGENTS.md even if a CLAUDE.md sits higher up
 FILING.md    how pages are written and filed
 evals/       trigger tests for the skills: claude plugin eval . (results/ is gitignored)
 ```

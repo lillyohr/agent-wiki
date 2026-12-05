@@ -72,13 +72,15 @@ wiki/          _index.md (start here; how to search), _log.md, _tags.md, compone
 plans/         plans, specs and work state; not evergreen
 user-docs/     documents for a person, by /wiki:writeup; never cited from wiki/
 scripts/       lint.py (runs on commit via pre-commit), drift.py (pages whose cited code changed), locate-wiki.py
-_templates/    page shapes: note, procedure, component, hub, rule, plan, about, writeup
+_templates/    page shapes: note, procedure, component, hub, rule, plan, about, writeup;
+               examples/ has a finished note and component page
 ```
 
 **Types:** `note` (any claim: mechanism, gotcha, decision, ruled-out hypothesis, lookup table) and
 `procedure` (how to do something; needs a `**Verify:**` line) live in `notes/`; `component` (a
 service, module, dependency or team; one per repo the wiki spans) in `components/`; `hub` (curated
-links into a topic) in `hubs/`. Folders split by type, never by topic; topics live in tags and hubs.
+links into a topic) in `hubs/`. `_log.md` and `_tags.md` are `meta`. Folders split by type, never
+by topic; topics live in tags and hubs.
 
 **Hubs** appear when a topic has two or more pages, or the user names a topic doc. The `standards`
 hub ships with the template. Every page is linked from a hub, or from `_index.md` until its topic

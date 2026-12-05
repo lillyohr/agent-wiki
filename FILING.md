@@ -29,7 +29,8 @@ a skill.
 
 ## Page format
 
-**Frontmatter fields** (see `_templates/` for the shape of each type):
+**Frontmatter fields** (`_templates/` has the shape of each type; `_templates/examples/` has a
+finished note and component page to match):
 - `title` — the claim as a sentence; components are named instead.
 - `description` — the question the page answers.
 - `tags` — registered in `wiki/_tags.md`. Propose a new tag to the user rather than adding one.

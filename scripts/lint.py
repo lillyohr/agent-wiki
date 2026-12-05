@@ -11,17 +11,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-def wiki_root():
-    """`--wiki <path>` runs against another wiki, e.g. from a code repo; default is this one."""
-    if "--wiki" in sys.argv:
-        i = sys.argv.index("--wiki")
-        root = Path(sys.argv[i + 1]).expanduser().resolve()
-        del sys.argv[i:i + 2]
-        return root
-    return Path(__file__).resolve().parent.parent
-
-
-ROOT = wiki_root()
+ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
 PLANS = ROOT / "plans"
 PLAN_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")

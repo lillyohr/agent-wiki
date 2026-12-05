@@ -1,7 +1,8 @@
 ---
 name: writeup
 description: Write a document for a person to read start to finish — an area explained, a decision's background, an onboarding guide — assembled from the wiki into user-docs/. Use when the user says "write this up", "save that explanation", "make a doc on X", or wants something to come back to or hand to someone. The only skill that writes user-docs/.
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+argument-hint: "<topic or request>"
+allowed-tools: Read, Write, Edit, Grep, Glob, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(git -C * add *), Bash(git -C * commit *)
 ---
 
 # writeup
@@ -14,10 +15,9 @@ wiki, never patched.
 
 ## Locate the wiki
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` prints the wiki covering the current directory
-(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Read that
-wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path, or what to ask the user. Then read that wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths
+into it, and run its own scripts: `python3 <wiki>/scripts/drift.py <slug>…`.
 
 ## Steps
 

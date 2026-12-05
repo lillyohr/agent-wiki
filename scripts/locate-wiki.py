@@ -5,7 +5,7 @@ matches the repo's path or its origin's org/repo. Wikis are looked for under WIK
 (default ~/Documents), one level down; folders with `-old` in their name are skipped.
 
 Usage: python3 scripts/locate-wiki.py [dir]
-Exit:  0 one wiki printed · 3 several printed, one per line · 4 none found
+Exit:  0 one wiki: its path · 3 several: their paths, then what to ask · 4 none: what to ask
 """
 import os
 import re
@@ -41,6 +41,8 @@ def main(argv):
     top = git(start, "rev-parse", "--show-toplevel")
     origin = org_repo(git(start, "remote", "get-url", "origin"))
     if not top and not origin:
+        print(f"{start} is not inside a wiki or a git repo. Ask the user which wiki to use "
+              f"(wikis live under {WIKI_HOME}).")
         return 4
 
     matches = []
@@ -60,7 +62,15 @@ def main(argv):
 
     for root in matches:
         print(root)
-    return 0 if len(matches) == 1 else (3 if matches else 4)
+    if len(matches) > 1:
+        print("Several wikis cover this repo. Ask the user which one to use.")
+        return 3
+    if not matches:
+        print(f"No wiki has a component page for {top or origin}. Ask the user which wiki to use "
+              f"(wikis live under {WIKI_HOME}); if it's one of theirs, offer to add the component "
+              f"page.")
+        return 4
+    return 0
 
 
 if __name__ == "__main__":

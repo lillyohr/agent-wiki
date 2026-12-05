@@ -1,6 +1,7 @@
 ---
 name: audit
-description: Health-check the wiki — drift, contradictions, stale claims, bloated pages, missing pages, forgotten plans — report, then fix the findings the user approves. Use when the user asks for a wiki health check or cleanup, or before relying heavily on an area.
+description: Health-check the wiki — drift, contradictions, stale claims, bloated pages, missing pages, forgotten plans — report, then fix the findings the user approves. Run when the user asks for a wiki health check or cleanup.
+argument-hint: "[tag | hub]"
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, AskUserQuestion
 ---

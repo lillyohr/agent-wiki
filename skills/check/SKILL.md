@@ -1,7 +1,8 @@
 ---
 name: check
 description: Check a code change against the wiki — the standards hub (style, testing conventions, checklists), recorded gotchas on the touched code, and the open plan's acceptance criteria. Use when the user says "check this against the wiki", "does this conform", "check my changes with the wiki", or wants a standards pass before opening a PR. Read-only. Not for looking something up (that's /wiki:ask) and not a correctness review (that's /code-review).
-allowed-tools: Read, Bash, Grep, Glob, Agent, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/*)
+argument-hint: "[path | commit range | PR number]"
+allowed-tools: Read, Grep, Glob, Agent, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(git status*), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git merge-base *), Bash(git rev-parse *), Bash(git remote get-url *), Bash(git -C * show *), Bash(git -C * diff *), Bash(git -C * log *), Bash(gh pr diff *), Bash(gh pr view *)
 disallowed-tools: Write, Edit, NotebookEdit
 ---
 
@@ -16,11 +17,10 @@ Read-only: nothing is written anywhere.
 
 ## Locate the wiki
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` prints the wiki covering the current directory
-(exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Run from inside the wiki → ask which code repo to check. Read that
-wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.
-Read its `AGENTS.md` sections Standards, Plans and Stubs.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path, or what to ask the user. Then read that wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths
+into it, and run its own scripts: `python3 <wiki>/scripts/drift.py <slug>…`. Run from inside the
+wiki → ask which code repo to check. Read the wiki's `AGENTS.md` sections Standards, Plans, Stubs.
 
 ## Steps
 

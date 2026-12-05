@@ -1,6 +1,7 @@
 ---
 name: work
-description: Do a task — planning or code — using the wiki, verify the pages it relies on, then file what the work taught. Use for any real task in a project this wiki covers.
+description: Do a task — planning or code — in a project this wiki covers. Reads the relevant pages, verifies the ones the task relies on, plans in plans/, does the work, then files what it taught.
+argument-hint: "<task>"
 disable-model-invocation: true
 ---
 
@@ -14,15 +15,9 @@ The task: $ARGUMENTS
    the relevant hubs, and grep by module, symbol and tag.
    Done when you can name the 1–5 pages you'll rely on and the claims you'll act on.
 
-2. **Verify those claims.** `python3 scripts/drift.py <slug>…`
-   - `fresh`/`moved` → rely on it.
-   - `touched`/`symbol-gone` → read the hunks and the current code; re-pin and bump `verifiedOn`,
-     or mark the claim wrong and rewrite it when you file. Several pages → one read-only subagent
-     each (`model: "haiku"`), returning `still-true` / `claim-changed` (with `file:line`) /
-     `unsure`.
-   - No cited lines, or a decision with no code yet → check against the code, document, or user.
-   - `status: draft` or stub → not evidence until checked.
-   - Exit 2 (a repo can't be read) → fix that first.
+2. **Verify those claims** per `AGENTS.md` Verification. Several `touched` pages → one read-only
+   subagent each (`model: "haiku"`), returning `still-true` / `claim-changed` (with `file:line`) /
+   `unsure`. Drift exit 2 (a repo can't be read) → fix that first.
 
 3. **Plan.** More than a few steps → `plans/YYYY-MM-DD-<ticket-or-slug>.md` from
    `_templates/plan.md`, or the open plan for this work if one exists. Acceptance criteria go under
