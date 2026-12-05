@@ -23,8 +23,8 @@ a skill.
    `updatedOn`.
 7. **Log it.** One `_log.md` entry. Open plan → a `## Work log` line and the pages under
    `## Produced`.
-8. **Lint and commit.** `python3 scripts/lint.py` to 0 errors; the pre-commit hook blocks a commit
-   that fails.
+8. **Lint and commit.** `python3 scripts/lint.py` to 0 errors; pre-commit (`.pre-commit-config.yaml`) blocks
+   a commit that fails.
 9. **Report** every file changed, one bullet each, redrawn pages first.
 
 ## Page format

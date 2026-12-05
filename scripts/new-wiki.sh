@@ -28,8 +28,13 @@ git clone --quiet --origin template "$template" "$dest"
 cd "$dest"
 # template updates arrive by merge: wiki history and template history diverge by design
 git config pull.rebase false
-# lint runs before every commit
-git config core.hooksPath scripts/hooks
+# lint runs before every commit, through pre-commit (.pre-commit-config.yaml)
+if command -v pre-commit >/dev/null 2>&1; then
+  pre-commit install --install-hooks >/dev/null
+else
+  echo "warning: pre-commit isn't installed, so commits won't be linted. Install it (brew install pre-commit)," >&2
+  echo "         then run: pre-commit install" >&2
+fi
 python3 scripts/lint.py >/dev/null
 
 if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then

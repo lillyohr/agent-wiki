@@ -44,8 +44,9 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 this against the wiki", or "write this up"; from a code repo, `ask` and `check` find the wiki whose
 component pages claim that repo.
 
-Lint runs as a pre-commit hook (`new-wiki.sh` sets `core.hooksPath`), and `.claude/settings.json`
-pre-approves lint, drift and routine git commands.
+Lint runs on every commit through [pre-commit](https://pre-commit.com) (`.pre-commit-config.yaml`;
+`new-wiki.sh` runs `pre-commit install`, which needs `brew install pre-commit`), and
+`.claude/settings.json` pre-approves lint, drift and routine git commands.
 
 ## Layout
 

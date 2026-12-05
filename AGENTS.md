@@ -70,7 +70,7 @@ FILING.md      how to write and file pages
 wiki/          _index.md (start here; how to search), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work state; not evergreen
 user-docs/     documents for a person, by /wiki:writeup; never cited from wiki/
-scripts/       lint.py (pre-commit hook), drift.py (pages whose cited code changed), locate-wiki.py
+scripts/       lint.py (runs on commit via pre-commit), drift.py (pages whose cited code changed), locate-wiki.py
 _templates/    page shapes: note, procedure, component, hub, rule, plan, about, writeup
 ```
 

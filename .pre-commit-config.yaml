@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: wiki-lint
+        name: wiki lint
+        entry: python3 scripts/lint.py
+        language: system
+        pass_filenames: false
+        always_run: true
