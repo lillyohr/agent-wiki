@@ -1,9 +1,9 @@
 ---
 name: onboard
-description: Orient the user to this wiki and write ABOUT.md — who they are, what the wiki covers, its repos. Run when ABOUT.md is missing, or when the user's role or the wiki's scope changes.
+description: Explains the wiki to the user and writes ABOUT.md — who they are, what the wiki covers, its repos. Run when ABOUT.md is missing, or when the user's role or the wiki's scope changes.
 argument-hint: "[what changed, if re-running]"
 disable-model-invocation: true
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Write(~/Documents/*/ABOUT.md), Edit(~/Documents/*/ABOUT.md), Write(~/Documents/*/wiki/components/**), Edit(~/Documents/*/wiki/_index.md), Edit(~/Documents/*/wiki/_log.md)
 ---
 
 # onboard
@@ -14,8 +14,10 @@ For the user, not for agents: explain how the wiki works, then record who they a
 
 ## Locate the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. No match from a
-code repo → ask the user which wiki this repo belongs to. Every path below is relative to `<wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
+is the wiki's path, `<wiki>` below.
+
+No match from a code repo → ask the user which wiki this repo belongs to.
 
 ## Steps
 
@@ -28,9 +30,8 @@ code repo → ask the user which wiki this repo belongs to. Every path below is 
      `/wiki:check`, `/wiki:writeup`, `/wiki:audit`. "Check the wiki for X" looks something up;
      "check this against the wiki" reviews a change against the `standards` hub.
    - Agents change `AGENTS.md` and `ABOUT.md` only with the user's OK.
-   - `wiki/hubs/standards.md` has no rules yet → say so: rules come from the user's corrections
-     during `/wiki:work`, or from `/wiki:ingest` on a style guide or a "done right" example. Don't
-     ask for rules now.
+   - `wiki/hubs/standards.md` has no rules yet → say so, and explain how rules get added, from
+     `FILING.md` "Where it goes". Don't ask for rules now.
 
 2. **Write `ABOUT.md`** in exactly the shape of `_templates/about.md`: a title and three bullets —
    **User**, **Covers**, **Repos** — each a line or two of fragments, no prose, no other sections.

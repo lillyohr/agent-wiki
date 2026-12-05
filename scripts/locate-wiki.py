@@ -5,7 +5,7 @@ matches the repo's path or its origin's org/repo. Wikis are looked for under WIK
 (default ~/Documents), one level down; folders with `-old` in their name are skipped.
 
 Usage: python3 scripts/locate-wiki.py [dir]
-Exit:  0 one wiki: its path, plus a note when its template version differs from this plugin's
+Exit:  0 one wiki: its path, how to work in it, and a note when its template version differs
        3 several: their paths, then what to ask · 4 none: what to ask
 """
 import json
@@ -31,6 +31,10 @@ def template_version(root):
 
 def report(root):
     print(root)
+    print(f"Read {root}/AGENTS.md and {root}/ABOUT.md (no ABOUT.md → suggest /wiki:onboard, and carry "
+          f"on). Wiki paths in the skill (wiki/, plans/, FILING.md, _templates/) are relative to "
+          f"{root}: run its scripts as `python3 {root}/scripts/<name>.py` and commit with "
+          f"`git -C {root}`.")
     wiki, plugin = template_version(root), template_version(PLUGIN_ROOT)
     if root.resolve() == PLUGIN_ROOT or not wiki or not plugin or wiki == plugin:
         return 0
@@ -46,7 +50,7 @@ def report(root):
 
 
 def is_wiki(path):
-    return (path / "AGENTS.md").is_file() and (path / "wiki" / "_index.md").is_file()
+    return all((path / name).is_file() for name in ("AGENTS.md", "FILING.md", "wiki/_index.md"))
 
 
 def git(cwd, *args):

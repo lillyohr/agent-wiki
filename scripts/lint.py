@@ -264,6 +264,7 @@ def main():
         warnings.append(f"_index.md: over {MAX_INDEX_LINES} lines — time to shard per folder")
 
     errors += check_readme_skills(ROOT)
+    errors += check_skill_frontmatter(ROOT)
     errors += check_plans()
     errors += check_about()
 
@@ -303,6 +304,20 @@ def check_plans():
             out.append(f"{rel}: missing or malformed frontmatter")
         elif fm.get("status") not in PLAN_STATUSES:
             out.append(f"{rel}: status must be one of {', '.join(sorted(PLAN_STATUSES))}")
+    return out
+
+
+def check_skill_frontmatter(root):
+    """An unquoted ": " inside a frontmatter value makes YAML read it as a nested key."""
+    out = []
+    for path in sorted((root / "skills").glob("*/SKILL.md")):
+        fm = path.read_text().split("---\n")[1] if path.read_text().startswith("---\n") else ""
+        for line in fm.splitlines():
+            key, sep, value = line.partition(": ")
+            value = value.strip()
+            if sep and value and value[0] not in "\"'[{" and ": " in value:
+                out.append(f"{path.relative_to(root)}: `{key}` has an unquoted \": \" — YAML will "
+                           f"misread it; reword or quote the value")
     return out
 
 

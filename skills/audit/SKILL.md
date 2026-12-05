@@ -1,9 +1,9 @@
 ---
 name: audit
-description: Health-check the wiki — drift, contradictions, stale claims, bloated pages, missing pages, forgotten plans — report, then fix the findings the user approves. Run when the user asks for a wiki health check or cleanup.
+description: Health-checks the wiki — drift, contradictions, stale claims, bloated pages, missing pages, forgotten plans — reports, then fixes the findings the user approves.
 argument-hint: "[tag | hub]"
 disable-model-invocation: true
-allowed-tools: Read, Write, Edit, Bash, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**), Grep, Glob, Agent, AskUserQuestion
 ---
 
 # audit
@@ -14,11 +14,8 @@ Lint checks structure. This reads for meaning. Report first; fix only what the u
 
 ## Locate the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
-path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
-`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
-`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
+is the wiki's path, `<wiki>` below.
 
 ## Find
 

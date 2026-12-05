@@ -1,8 +1,8 @@
 ---
 name: ask
-description: Answer a question or explain a topic from the user's wiki, with citations, and file durable answers back. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
+description: Answers a question or explains a topic from the user's wiki, with citations, and files durable answers back with the user's OK. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
 argument-hint: "<question>"
-allowed-tools: Read, Grep, Glob, WebFetch, AskUserQuestion, Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*)
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**), Grep, Glob, WebFetch, AskUserQuestion
 ---
 
 # ask
@@ -11,11 +11,8 @@ The question: $ARGUMENTS
 
 ## Locate the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
-path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
-`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
-`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
+is the wiki's path, `<wiki>` below.
 
 ## Steps
 

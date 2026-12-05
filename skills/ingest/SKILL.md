@@ -1,9 +1,9 @@
 ---
 name: ingest
-description: Read a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and file what it teaches, citing it by URL. Also extracts standards from a style guide or from an example the user calls "done right". Use when the user hands over a document to learn from or rules to follow. Other code goes through /wiki:work.
+description: Reads a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and files what it teaches, citing it by URL; also extracts standards from a style guide or a "done right" example.
 argument-hint: "<url, file, or pasted text>"
 disable-model-invocation: true
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**)
 ---
 
 # ingest
@@ -12,11 +12,8 @@ The document: $ARGUMENTS
 
 ## Locate the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
-path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
-`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
-`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
+is the wiki's path, `<wiki>` below.
 
 ## Steps
 

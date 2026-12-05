@@ -1,9 +1,9 @@
 ---
 name: work
-description: Do a task — planning or code — in a project this wiki covers. Reads the relevant pages, verifies the ones the task relies on, plans in plans/, does the work, then files what it taught.
+description: Does a task — planning or code — in a project the wiki covers — reads the relevant pages, verifies the ones the task relies on, plans in plans/, does the work, and files what it taught.
 argument-hint: "<task>"
 disable-model-invocation: true
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**), Edit(~/Documents/*/plans/**), Write(~/Documents/*/plans/**)
 ---
 
 # work
@@ -12,11 +12,8 @@ The task: $ARGUMENTS
 
 ## Locate the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
-path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
-`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md` (missing → suggest `/wiki:onboard`, and carry on). Every wiki path in this skill (`wiki/`, `plans/`,
-`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
-`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
+is the wiki's path, `<wiki>` below.
 
 The task happens in a code repo: the current directory when run from one. Started inside the wiki
 and the task touches code → ask which repo, then read that repo's own `CLAUDE.md` / `AGENTS.md`
