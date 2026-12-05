@@ -15,8 +15,8 @@ Two jobs, and which one you're doing is determined by what's already here:
 - **Populated wiki** — someone is returning, possibly after months. Tell them what's in it, what's
   gone stale, and what's worth doing next.
 
-Detect by counting real pages: `ls agent-wiki/notes agent-wiki/components
-agent-wiki/hubs`. Only the three `_`-prefixed meta files and `.gitkeep`s → first run.
+Detect by counting real pages: `ls wiki/notes wiki/components
+wiki/hubs`. Only the three `_`-prefixed meta files and `.gitkeep`s → first run.
 
 **Output is chat-only in returning mode.** First-run mode writes, but only the things listed in
 step 9, and each is confirmed first.
@@ -37,12 +37,12 @@ folders mean, not that skills need installing.
    has at least one commit. Anything broken → fix or report it before continuing, since every other
    step assumes these work.
 
-3. **Check the skills are installed.** They ship as the `fieldnotes` plugin, installed once for
-   every fieldnotes wiki and invoked namespaced (`/fieldnotes:survey`). Check `claude plugin list`
-   for `fieldnotes@fieldnotes-local`. Missing → show these commands and ask before running them:
+3. **Check the skills are installed.** They ship as the `wiki` plugin, installed once for
+   every wiki from the template and invoked namespaced (`/wiki:survey`). Check `claude plugin list`
+   for `wiki@agent-wiki-local`. Missing → show these commands and ask before running them:
    ```sh
-   claude plugin marketplace add "$HOME/Documents/fieldnotes"
-   claude plugin install fieldnotes@fieldnotes-local
+   claude plugin marketplace add "$HOME/Documents/agent-wiki"
+   claude plugin install wiki@agent-wiki-local
    ```
    Never symlink `skills/*` into `~/.claude/skills/`: commonplace ships skills with the same names,
    and a duplicate name silently shadows one of them.
@@ -75,14 +75,14 @@ folders mean, not that skills need installing.
    list, and don't accept "everything".
 
 9. **Set up, confirming each write:**
-   - `agent-wiki/_tags.md` — register their domains under `## Domains`, one line each with a short
+   - `wiki/_tags.md` — register their domains under `## Domains`, one line each with a short
      gloss. Note obvious rejected aliases (`auth`, not `authn`/`auth-service`). Lint errors on
      unregistered tags, so this is what unblocks their first filing pass.
-   - `agent-wiki/components/<repo>.md` — one page per repo from step 5. **This is the one
+   - `wiki/components/<repo>.md` — one page per repo from step 5. **This is the one
      legitimate exception to "seed no pages":** these are facts, not speculation, and every code
      page's `repo:` field will point at one.
-   - `agent-wiki/_index.md` — the scope line from step 7.
-   - `agent-wiki/_log.md` — an `onboard` entry.
+   - `wiki/_index.md` — the scope line from step 7.
+   - `wiki/_log.md` — an `onboard` entry.
    - **No hubs, no notes, no placeholder pages.** Hubs are created when a topic gets its second
      page. Pre-building structure before there is anything to put in it is the classic way these
      wikis rot, and the schema says so for a reason.
@@ -104,8 +104,8 @@ folders mean, not that skills need installing.
 
 They know what this is. They've forgotten what's in it.
 
-1. **Read** `agent-wiki/_index.md`, `_tags.md`, and the last ~15 `_log.md` entries
-   (`grep "^## \[" agent-wiki/_log.md | tail -15`). Run `scripts/lint.py`.
+1. **Read** `wiki/_index.md`, `_tags.md`, and the last ~15 `_log.md` entries
+   (`grep "^## \[" wiki/_log.md | tail -15`). Run `scripts/lint.py`.
 
 2. **Report, in this order:**
    - **Shape** — how many pages, across which domains, and which hubs exist. Per hub, one line:

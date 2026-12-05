@@ -23,7 +23,7 @@ other skill reads that folder, mentions it, or files anything there as a side ef
 - Every document records which pages it came from and when, so it can be rebuilt.
 - The wiki is canonical. If the document and the wiki disagree, the wiki is right and the document
   is stale.
-- **Nothing in `agent-wiki/` may cite `user-docs/`.** Lint enforces this. A derived artifact that
+- **Nothing in `wiki/` may cite `user-docs/`.** Lint enforces this. A derived artifact that
   the source depends on is no longer derived.
 - The user reads these; they don't maintain them. If they ask for a change, regenerate.
 
@@ -46,7 +46,7 @@ other skill reads that folder, mentions it, or files anything there as a side ef
    ```markdown
    ---
    generated: YYYY-MM-DD
-   from: [../agent-wiki/notes/<slug>.md, ../agent-wiki/hubs/<slug>.md]
+   from: [../wiki/notes/<slug>.md, ../wiki/hubs/<slug>.md]
    request: <what was asked for, one line>
    ---
 

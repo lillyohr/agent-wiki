@@ -35,11 +35,11 @@ _None open._
 ## Finding things
 
 ```sh
-grep -rl "tags:.*<tag>" agent-wiki/          # by tag
-grep -rl "^type: procedure" agent-wiki/      # by type
-grep -rl "](.*/<slug>.md)" agent-wiki/       # backlinks
-grep "^## \[" agent-wiki/_log.md | tail -5   # recent operations
-ls agent-wiki/components/                    # what's known about what
+grep -rl "tags:.*<tag>" wiki/          # by tag
+grep -rl "^type: procedure" wiki/      # by type
+grep -rl "](.*/<slug>.md)" wiki/       # backlinks
+grep "^## \[" wiki/_log.md | tail -5   # recent operations
+ls wiki/components/                    # what's known about what
 scripts/drift.py                             # which pages the code has outrun
 ```
 

@@ -2,7 +2,7 @@
 title: <the claim, as one sentence>
 description: <what question this answers, so an agent can decide whether to open it>
 type: concept | mechanism | insight | reference | question
-tags: [<registered tags only — see agent-wiki/_tags.md>]
+tags: [<registered tags only — see wiki/_tags.md>]
 updatedOn: YYYY-MM-DD
 volatility: timeless | slow | fast
 verifiedOn: YYYY-MM-DD        # delete only if volatility: timeless

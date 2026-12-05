@@ -18,8 +18,8 @@ restated here.
 
 ## Steps
 
-1. **Check whether it's been read.** `grep -rl "<url>" agent-wiki/` finds notes citing it;
-   `grep "Read:.*<url>" agent-wiki/_log.md` finds reads that taught nothing. Either hit → say when
+1. **Check whether it's been read.** `grep -rl "<url>" wiki/` finds notes citing it;
+   `grep "Read:.*<url>" wiki/_log.md` finds reads that taught nothing. Either hit → say when
    and what it yielded, and ask whether to re-read.
 
 2. **Get the content.**

@@ -17,7 +17,7 @@ the page gets rewritten.
 
 ## Steps
 
-1. **Orient.** Read `agent-wiki/_index.md` and `_tags.md`, follow the hubs, and grep by module,
+1. **Orient.** Read `wiki/_index.md` and `_tags.md`, follow the hubs, and grep by module,
    symbol and tag for the pages this task leans on. Read them.
    Done when you can list the 1–5 pages you'll rely on and the specific claims you'll act on.
 

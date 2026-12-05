@@ -17,9 +17,9 @@ Read `AGENTS.md` before filing anything; its "Filing" section is canonical and i
 
 ## Steps
 
-1. **Orient.** Read `agent-wiki/_index.md` and `_tags.md`. Then find the pages that bear on the
-   question: by tag (`grep -rl "tags:.*<tag>" agent-wiki/`), by keyword
-   (`grep -ril "<term>" agent-wiki/`), and by following hub links. Read them in full.
+1. **Orient.** Read `wiki/_index.md` and `_tags.md`. Then find the pages that bear on the
+   question: by tag (`grep -rl "tags:.*<tag>" wiki/`), by keyword
+   (`grep -ril "<term>" wiki/`), and by following hub links. Read them in full.
    Done when you can name the pages you're relying on and the specific claims you'll use.
 
 2. **Check what you're standing on.** For each claim you're about to assert:
@@ -29,7 +29,7 @@ Read `AGENTS.md` before filing anything; its "Filing" section is canonical and i
    - A code note with `repo` → `scripts/drift.py <slug>` before relying on it.
 
 3. **Answer.** Lead with the answer, then the support. Cite every claim by page path
-   (`agent-wiki/notes/<slug>.md`), not by restating its content as if it were yours.
+   (`wiki/notes/<slug>.md`), not by restating its content as if it were yours.
    - The wiki answers it → say so, cite, done.
    - The wiki partly answers it → answer that part, then name the gap precisely.
    - The wiki doesn't answer it → say that first. Then offer: a web search, a source to clip, or a
@@ -62,6 +62,6 @@ Read `AGENTS.md` before filing anything; its "Filing" section is canonical and i
 - **Answer first, provenance second.** Don't make the user read the search before the answer.
 - **Never present generation as wiki content.** If a claim came from you rather than from a page,
   mark it. Invariant 8 exists for this reason.
-- **Citations are paths, not vibes.** `agent-wiki/notes/<slug>.md`, so the user can open it.
+- **Citations are paths, not vibes.** `wiki/notes/<slug>.md`, so the user can open it.
 - A filed answer is a page like any other: atomic, titled with its claim, linked both ways, and
   linked from a hub.

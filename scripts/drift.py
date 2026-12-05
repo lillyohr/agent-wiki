@@ -24,7 +24,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-WIKI = Path(__file__).resolve().parent.parent / "agent-wiki"
+WIKI = Path(__file__).resolve().parent.parent / "wiki"
 BASE = os.environ.get("DRIFT_BASE", "")
 REPO_ROOT = Path(os.environ.get("DRIFT_ROOT", "~/repos")).expanduser()
 EXTS = os.environ.get(

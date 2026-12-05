@@ -1,11 +1,11 @@
 #!/bin/sh
-# Start a new fieldnotes wiki from this template.
+# Start a new wiki from this template.
 #
-#   scripts/new-wiki.sh <name>        -> ~/Documents/fieldnotes-<name>
+#   scripts/new-wiki.sh <name>        -> ~/Documents/agent-wiki-<name>
 #   scripts/new-wiki.sh <path>        -> exactly that path (anything containing a /)
 #
 # Clones the template, names the template remote `template` (so `git pull template main`
-# brings in later template fixes), and leaves the new wiki ready for /fieldnotes:onboard.
+# brings in later template fixes), and leaves the new wiki ready for /wiki:onboard.
 set -eu
 
 if [ $# -ne 1 ]; then
@@ -16,7 +16,7 @@ fi
 template="$(cd "$(dirname "$0")/.." && pwd)"
 case "$1" in
   */*) dest="$1" ;;
-  *)   dest="$HOME/Documents/fieldnotes-$1" ;;
+  *)   dest="$HOME/Documents/agent-wiki-$1" ;;
 esac
 
 if [ -e "$dest" ]; then
@@ -31,4 +31,4 @@ git config pull.rebase false
 python3 scripts/lint.py >/dev/null
 
 echo "New wiki: $dest"
-echo "Next:     cd \"$dest\" && claude, then run /fieldnotes:onboard"
+echo "Next:     cd \"$dest\" && claude, then run /wiki:onboard"

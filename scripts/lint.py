@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural lint for the fieldnotes wiki: offline, deterministic. Exit 1 only on errors.
+"""Structural lint for the wiki: offline, deterministic. Exit 1 only on errors.
 
 Checks what a machine can check: frontmatter completeness, folder/type agreement, the controlled
 tag vocabulary, provenance resolution, link hygiene, and staleness budgets. It does not read for
@@ -12,7 +12,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WIKI = ROOT / "agent-wiki"
+WIKI = ROOT / "wiki"
 
 FOLDER_TYPES = {
     "components": {"component"},
@@ -73,7 +73,7 @@ def parse_date(value):
 
 
 def rel_to_wiki(base, target):
-    """Resolve a relative link against base's directory; None if it escapes agent-wiki/."""
+    """Resolve a relative link against base's directory; None if it escapes wiki/."""
     resolved = (base.parent / target).resolve()
     try:
         return resolved.relative_to(WIKI).as_posix()
@@ -102,7 +102,7 @@ def main():
     errors, warnings, info = [], [], []
     registry, domain_tags = load_tag_registry()
     if registry is None:
-        print("ERROR: agent-wiki/_tags.md is missing — the tag registry is required")
+        print("ERROR: wiki/_tags.md is missing — the tag registry is required")
         return 1
 
     pages = {}
@@ -130,7 +130,7 @@ def main():
             t_rel = rel_to_wiki(page["path"], target)
             if t_rel is None:
                 where = ("user-docs/ — derived and never cited (invariant 8)"
-                         if "user-docs" in target else "outside agent-wiki/")
+                         if "user-docs" in target else "outside wiki/")
                 errors.append(f"{rel}: link to {target} points {where}")
             elif t_rel in pages:
                 if t_rel != rel:

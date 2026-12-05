@@ -1,5 +1,5 @@
 {
-  "name": "fieldnotes",
+  "name": "wiki",
   "version": "0.1.0",
-  "description": "Skills for a fieldnotes code-first wiki: /fieldnotes:survey, :ingest, :ask, :audit and more"
+  "description": "Skills for an agent-wiki code-first wiki: /wiki:survey, :ingest, :ask, :audit and more"
 }

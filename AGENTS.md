@@ -1,4 +1,4 @@
-# fieldnotes — agent conventions
+# agent-wiki — agent conventions
 
 A field notebook for a codebase: what you learn working inside a system, recorded so the next
 session starts ahead. Written for agents to read.
@@ -67,7 +67,7 @@ These are load-bearing. Everything after them is detail.
    note. The user's own stated decision is different: quote their words in the note and cite
    `sources: [user:YYYY-MM-DD]`.
 8. **`user-docs/` is derived and regenerable.** Only `/writeup` writes there. Nothing in
-   `agent-wiki/` may cite it. Enforced by lint.
+   `wiki/` may cite it. Enforced by lint.
 9. **Pages are rewritten as understanding changes, not appended to.** `_log.md` is the only
    append-only file here.
 10. **This wiki is its own repo, outside the codebase it describes.** Your notes don't belong in
@@ -76,7 +76,7 @@ These are load-bearing. Everything after them is detail.
 ## Layout
 
 ```
-agent-wiki/
+wiki/
 ├── _index.md              # entry point: hubs, open questions, how to search
 ├── _log.md                # append-only, one entry per operation
 ├── _tags.md               # the controlled tag vocabulary
@@ -98,9 +98,16 @@ tags and in the hubs that link it, so one page can belong to many topics.
 
 **Filenames are claims or names in kebab-case** — `settle-is-not-idempotent-under-retry.md`,
 `payments-api.md`. You should be able to decide whether to open a file from its name alone.
+Prefix with the subsystem when it scopes the claim — `refund-settle-is-not-idempotent.md`,
+`auth-session-cache-is-per-pod.md` — so `ls notes/` groups related pages.
 
-**Finding things:** `agent-wiki/_index.md` first, then `_tags.md`, then
-`grep -rl "tags:.*<tag>" agent-wiki/`. Backlinks: `grep -rl "](.*/<slug>.md)" agent-wiki/`.
+**How the user refers to it.** "In the wiki" means `wiki/`. A doc named by topic — "the testing
+doc", "the Haskell notes" — means that topic's hub. New knowledge on the topic becomes an atomic
+note linked from that hub, not an addition to the hub's body. No hub for the topic yet → create
+one and link it from `_index.md`.
+
+**Finding things:** `wiki/_index.md` first, then `_tags.md`, then
+`grep -rl "tags:.*<tag>" wiki/`. Backlinks: `grep -rl "](.*/<slug>.md)" wiki/`.
 Backlinks are never stored in frontmatter — a hand-maintained list goes stale.
 
 ## Types
@@ -169,7 +176,7 @@ The upstream is the ground truth, and nothing is copied here.
 - **A document gone or rewritten** → redraw or delete the claims that rested on it. Git holds what
   they said.
 - **Reads that taught nothing** get one `Read:` line in that operation's `_log.md` entry, so
-  `grep "Read:.*<url>" agent-wiki/_log.md` stops you reading them again.
+  `grep "Read:.*<url>" wiki/_log.md` stops you reading them again.
 
 ## Where things go
 
@@ -192,7 +199,7 @@ recording the conversation preserves a derivative of something that exists in be
 Canonical. `/survey`, `/ingest`, `/ask` and `/audit` run it; none of them restate it.
 
 1. **Name the claims.** One line each, atomic, present tense.
-2. **Find the neighbours.** `_index.md`, `_tags.md`, then `grep -ril "<keyword>" agent-wiki/`. Read
+2. **Find the neighbours.** `_index.md`, `_tags.md`, then `grep -ril "<keyword>" wiki/`. Read
    every page covering the same concept, component, or code path. Done when each claim is marked as
    *extending*, *contradicting*, or *leaving untouched* specific pages.
 3. **Contradiction pass — do not skip.** Name every existing page each claim makes false, and every
@@ -239,6 +246,8 @@ broken deploy, so this is not optional.
 - **`drift.py` is the primary tool.** Run it on the pages you plan to act on before acting.
   `fresh`/`moved` → rely on it. `touched`/`symbol-gone` → check the code, then either re-pin and
   bump `verifiedOn`, or redraw.
+- **Before starting work in a domain, run the full sweep** (`scripts/drift.py`, no arguments). It
+  lists every drifted page and edits nothing.
 - **The contradiction pass** (filing step 3) catches the rest, including docs that disagree with
   code.
 - **`verifiedOn` ages**, reported by lint as warnings. A warning means "check before
@@ -264,7 +273,7 @@ broken deploy, so this is not optional.
 ## Linking
 
 - **Between pages:** relative markdown, `[text](../notes/slug.md)`. Never `[[wikilinks]]`. Links
-  stay inside `agent-wiki/`.
+  stay inside `wiki/`.
 - **A link to a page that doesn't exist yet is a wanted note.** Allowed, listed by lint, and it
   marks ground worth covering.
 - **To code:** a commit-pinned URL,

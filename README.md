@@ -1,4 +1,4 @@
-# fieldnotes
+# agent-wiki
 
 A field notebook for a codebase — what you learn working inside a system, recorded so the next
 session starts ahead. One wiki per body of work: an employer's service, your own project, an
@@ -13,26 +13,26 @@ single file states. **If a reader could get it faster by reading the code, it do
 This repo is the template. Never write notes in it. Make a new wiki from it:
 
 ```sh
-~/Documents/fieldnotes/scripts/new-wiki.sh payments    # -> ~/Documents/fieldnotes-payments
+~/Documents/agent-wiki/scripts/new-wiki.sh payments    # -> ~/Documents/agent-wiki-payments
 ```
 
 That clones it, calls the template remote `template` (later template fixes arrive with
 `git pull template main`), and checks that lint passes. Then open Claude in the new folder and run
-`/fieldnotes:onboard`.
+`/wiki:onboard`.
 
 ## Start here
 
-**Run `/fieldnotes:onboard`.** It sets up a fresh clone — asks which repos this wiki covers,
+**Run `/wiki:onboard`.** It sets up a fresh clone — asks which repos this wiki covers,
 checks that verification can actually read them, seeds the tag vocabulary — or tells you what's
 in here and what the code has outrun, if you're coming back to it.
 
-The skills are installed once, as the `fieldnotes` plugin, and work in every fieldnotes wiki.
-They run namespaced (`/fieldnotes:survey`, `/fieldnotes:ingest`, …), so they never clash with
+The skills are installed once, as the `wiki` plugin, and work in every wiki made from this template.
+They run namespaced (`/wiki:survey`, `/wiki:ingest`, …), so they never clash with
 commonplace's skills of the same names. If the plugin isn't installed yet:
 
 ```sh
-claude plugin marketplace add "$HOME/Documents/fieldnotes"
-claude plugin install fieldnotes@fieldnotes-local
+claude plugin marketplace add "$HOME/Documents/agent-wiki"
+claude plugin install wiki@agent-wiki-local
 ```
 
 Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with commonplace's.
@@ -53,7 +53,7 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 ## Layout
 
 ```
-agent-wiki/     agent-owned pages: components, notes, hubs
+wiki/           agent-owned pages: components, notes, hubs
 user-docs/      agent-written, human-read, regenerable
 AGENTS.md       the schema — the only file I write
 ```
