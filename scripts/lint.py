@@ -297,7 +297,7 @@ def check_readme_skills(root):
     if not readme.exists() or not skills.is_dir():
         return []
     on_disk = {p.parent.name for p in skills.rglob("SKILL.md")}
-    listed = set(re.findall(r"^\| `/([a-z][a-z-]*)", readme.read_text(), re.M))
+    listed = set(re.findall(r"^\| `/(?:wiki:)?([a-z][a-z-]*)", readme.read_text(), re.M))
     if not listed:
         return []
     out = []

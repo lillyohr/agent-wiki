@@ -28,7 +28,7 @@ step 9, and each is confirmed first.
 The reader knows nothing. Assume no context: not what this wiki is for, not what the
 folders mean, not that skills need installing.
 
-1. **Say what this is, in four lines.** A private wiki about a codebase, written by agents and
+1. **Say what this is, in four lines.** A private wiki about a software project, from planning through code, written by agents and
    read by them. Work gets done, what it taught gets filed as atomic linked pages, and the agent
    does the cross-referencing and verification that makes people abandon wikis. Don't lecture —
    four lines, then move.
@@ -52,13 +52,14 @@ folders mean, not that skills need installing.
    - `/work <task>` does the work and files what it taught. `/ingest <doc>` reads a document
      into pages. `/ask` queries them. There is no raw layer — the code and the systems that own
      the docs are the sources.
-   - They write nothing except `AGENTS.md`. The agent writes everything else.
+   - The agent writes everything. `AGENTS.md` changes only when they agree to the specific change.
    - Nothing enters the wiki unless they ask for it. That rule is what keeps it from becoming a
      dump, and it only works if they believe it.
 
 5. **Ask which repos this wiki covers.** Path or `org/repo` for each, and for each one: what it is,
-   and whether they own it, contribute to it, or merely work in it. A wiki that isn't pointed at
-   anything can't verify anything.
+   and whether they own it, contribute to it, or merely work in it. No code yet (planning) → say
+   that verification will run against their recorded decisions until code exists, skip step 6, and
+   add the repo's component page when the first repo is created.
 
 6. **Check `drift.py` can actually read them.** For each repo:
    `git -C <path> rev-parse origin/main` (or `origin/master`). A repo with no remote, or an

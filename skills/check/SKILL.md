@@ -9,7 +9,8 @@ allowed-tools: Read, Bash, Grep, Glob, Agent
 Scope: $ARGUMENTS (empty → the current branch's changes plus uncommitted work).
 
 A light, read-only pass: does this change follow what the wiki says it must? The rule set is the
-wiki's `standards` hub plus the gotchas recorded about the code the change touches. Every finding
+wiki's `standards` hub plus the gotchas recorded about the code the change touches, and — when the
+work has an open task file — that task's `## Done when`. Every finding
 cites the page or source it breaks. Finding bugs is not this skill's job — `/code-review` does that.
 
 ## Locate the wiki
@@ -26,8 +27,8 @@ This usually runs from inside a code repo, so the wiki's paths don't resolve rel
    - Several → ask which.
    - None → say no wiki covers this repo and ask which to use. Don't guess.
 
-Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "Standards and
-`/check`" and "Stubs" before step 3.
+Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "Standards", "Tasks"
+and "Stubs" before step 3.
 
 ## Steps
 
@@ -48,7 +49,10 @@ Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "St
    - Gotchas: grep the wiki for each touched module, component and key symbol
      (`grep -ril "<symbol>" <wiki>/wiki/`) and read the `insight` and `mechanism` pages that bear
      on the change. Skip `status: stub` pages; they make no claims.
-   Done when you can list every rule and gotcha you'll apply.
+   - The task: an open task file (`grep -l "^status: open" <wiki>/tasks/*.md`) whose ticket or slug
+     appears in the branch name. One match → read its `## Done when`. Several, or open tasks but
+     no match → ask which, if any. No open tasks → skip this. Never guess.
+   Done when you can list every rule, gotcha and acceptance criterion you'll apply.
 
 3. **Verify what you lean on.** `<wiki>/scripts/drift.py <slug> …` on the code-citing pages from
    step 2. A claim from a `touched` or `symbol-gone` page counts only after you've confirmed it in
@@ -61,8 +65,12 @@ Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "St
      Verify each returned violation against the code yourself before reporting it.
    - Where the diff makes a wiki claim false, that's **wiki out of date**: a finding about the wiki,
      not the code.
-   Done when each kept rule is a finding or "conforms", and each gotcha page has been checked
-   against the diff.
+   - Each `## Done when` criterion: the diff addresses it, misses it, or can't be judged by reading.
+     Don't run the checks; list their commands under **Next**. A criterion that conflicts with a
+     standards entry or with how the code actually works is **task out of date**, not a code
+     finding — the task is intent, not truth.
+   Done when each kept rule is a finding or "conforms", each gotcha page has been checked against
+   the diff, and each criterion has a status.
 
 5. **Report** in the format below.
 
@@ -72,14 +80,17 @@ Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "St
 # Check against the wiki: <short topic>
 
 Wiki: <path> · Standards applied: <n> (skipped: <names, one line>)
+Task: <tasks/file.md, last work-log date> | none
 
 ## Verdict
-- Conforms? yes / no / almost
+- Conforms to standards? yes / no / almost
+- Done when: <n> met / <n> missed / <n> unjudged | no task
 - Main issue:
 
 ## Violations
 ## Gotchas hit
 ## Test conventions
+## Done when (tasks/<file>)
 ## Wiki out of date
 ## Next
 ```
@@ -87,6 +98,8 @@ Wiki: <path> · Standards applied: <n> (skipped: <names, one line>)
 - **Violations** — breaks a `standards` entry.
 - **Gotchas hit** — the change walks into something an `insight` or `mechanism` page records.
 - **Test conventions** — tests missing or shaped against what the standards say.
+- **Done when** — each criterion: met / missed / can't judge by reading, with `file:line`. A
+  criterion the task got wrong is marked **task out of date**.
 - **Wiki out of date** — `page.md — claim — what the code now does`. Suggest `/wiki:work` to
   rewrite it.
 - **Next** — concrete commands: lint, formatter, the test targets for the touched packages.
@@ -97,5 +110,5 @@ Wiki: <path> · Standards applied: <n> (skipped: <names, one line>)
 - **Every finding cites its standard.** No citation → not this skill's finding. Leave it out, or
   mention once that `/code-review` covers general correctness.
 - Omit empty sections. State findings directly; if evidence is missing, say what would confirm it.
-- **Read-only.** Nothing is written to the code repo or the wiki. Updating the wiki is
+- **Read-only.** Nothing is written to the code repo, the wiki, or the task file. Updating the wiki is
   `/wiki:work`'s job, run when the user asks.

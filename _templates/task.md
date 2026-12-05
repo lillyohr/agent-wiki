@@ -12,6 +12,13 @@ ticket: <PROJ-1621, or omit>
 
 **Goal:** one line — what done looks like.
 
+## Done when
+
+<Optional: acceptance criteria as checks — a command, a test, an observable outcome — plus any
+constraint the implementer couldn't infer. Delete if the work has none.>
+
+- [ ] `<command>` passes / <observable outcome>
+
 ## Plan
 
 1. <step>
