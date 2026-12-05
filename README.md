@@ -9,26 +9,18 @@ code, the gotcha that cost a day, the contracts between components that no singl
 
 ## Start a new wiki
 
-Each wiki is its own clone of this repo.
-
 ```sh
+# once
+brew install pre-commit
+claude plugin marketplace add "$HOME/Documents/agent-wiki"
+claude plugin install wiki@agent-wiki-local
+
+# per wiki
 ~/Documents/agent-wiki/scripts/new-wiki.sh myproject   # -> ~/Documents/agent-wiki-myproject
 ```
 
-That clones it, names the template remote `template` (template fixes arrive with
-`git pull template main`), checks that lint passes and the plugin is installed. Then open Claude in
-the new folder and run `/wiki:work` on the first task. The first skill run asks who the user is,
-what the wiki covers and which repos it spans, and writes `ABOUT.md`.
-
-The skills ship as the `wiki` plugin, installed once for every wiki. If it isn't installed:
-
-```sh
-claude plugin marketplace add "$HOME/Documents/agent-wiki"
-claude plugin install wiki@agent-wiki-local
-```
-
-Don't symlink `skills/*` into `~/.claude/skills/`: commonplace, the user's other wiki template,
-ships skills with the same names, and unprefixed names collide.
+Then run `/wiki:work <task>` in the new folder; the first run sets up `ABOUT.md`. Template updates
+arrive with `git pull template main`.
 
 ## Skills
 
@@ -45,9 +37,7 @@ ships skills with the same names, and unprefixed names collide.
 this against the wiki", or "write this up"; from a code repo, `ask` and `check` find the wiki whose
 component pages claim that repo.
 
-Lint runs on every commit through [pre-commit](https://pre-commit.com) (`.pre-commit-config.yaml`;
-`new-wiki.sh` runs `pre-commit install`, which needs `brew install pre-commit`), and
-`.claude/settings.json` pre-approves lint, drift and routine git commands.
+Lint runs on every commit through pre-commit.
 
 ## Layout
 
