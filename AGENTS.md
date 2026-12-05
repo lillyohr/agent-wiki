@@ -67,8 +67,7 @@ that subsystem's name. Run `ls wiki/notes/` and choose pages by name. Then use:
 
 ## Verification
 
-Check a claim when you're about to rely on it, not on a schedule. drift compares pages with your
-local copy of the code repo's remote, so run `git -C <repo> fetch` first.
+Check a claim when you're about to rely on it, not on a schedule.
 
 - For a claim about code, run `python3 scripts/drift.py <slug>…` before you act on it:
   - `fresh` (the file hasn't changed) or `moved` (the file changed, but not the cited lines): rely
