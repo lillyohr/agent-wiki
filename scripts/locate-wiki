@@ -3,8 +3,7 @@
 
 Inside a wiki → that wiki. Inside a code repo → every wiki with a component page whose `repo:`
 matches the repo's path or its origin's org/repo. Wikis are looked for under WIKI_HOME
-(default ~/Documents), one level down; the template (a TEMPLATE file) and folders with `-old` in
-their name are skipped.
+(default ~/Documents), one level down; folders with `-old` in their name are skipped.
 
 Usage: locate-wiki [dir]
 Exit:  0 one wiki printed · 3 several printed, one per line · 4 none found
@@ -20,8 +19,7 @@ REPO_RE = re.compile(r"^repo:\s*(.+?)\s*$", re.M)
 
 
 def is_wiki(path):
-    return ((path / "AGENTS.md").is_file() and (path / "wiki" / "_index.md").is_file()
-            and not (path / "TEMPLATE").exists())
+    return (path / "AGENTS.md").is_file() and (path / "wiki" / "_index.md").is_file()
 
 
 def git(cwd, *args):

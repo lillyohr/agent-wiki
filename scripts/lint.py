@@ -274,7 +274,6 @@ def main():
 
     errors += check_readme_skills(ROOT)
     errors += check_plans()
-    errors += check_template(pages)
 
     for label, items in (("ERROR", errors), ("WARN", warnings),
                          ("STUB", stubs), ("INFO", info)):
@@ -284,20 +283,6 @@ def main():
     print(f"\n{len(pages)} pages — {len(errors)} errors, "
           f"{len(warnings)} warnings, {len(stubs)} stubs")
     return 1 if errors else 0
-
-
-def check_template(pages):
-    """A TEMPLATE file marks the template repo: it ships structure, never content."""
-    if not (ROOT / "TEMPLATE").exists():
-        return []
-    shipped = {"_index.md", "_log.md", "_tags.md", "hubs/standards.md"}
-    found = [f"wiki/{rel}" for rel in pages if rel not in shipped]
-    found += [p.relative_to(ROOT).as_posix() for d in ("plans", "user-docs")
-              for p in (ROOT / d).glob("*.md")]
-    if (ROOT / "ABOUT.md").exists():
-        found.append("ABOUT.md")
-    return [f"{f}: this is the template (TEMPLATE file) — content belongs in a wiki made with "
-            f"scripts/new-wiki.sh" for f in found]
 
 
 def check_plans():

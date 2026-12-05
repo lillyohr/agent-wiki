@@ -30,9 +30,7 @@ cd "$dest"
 git config pull.rebase false
 # lint runs before every commit
 git config core.hooksPath scripts/hooks
-# this clone is a wiki, not the template
-git rm --quiet TEMPLATE
-git commit --quiet -m "start wiki from the agent-wiki template"
+python3 scripts/lint.py >/dev/null
 
 if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then
   echo "warning: the wiki plugin isn't installed. Install it with:" >&2

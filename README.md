@@ -9,8 +9,7 @@ code, the gotcha that cost a day, the contracts between components that no singl
 
 ## Start a new wiki
 
-This repo is the template (the `TEMPLATE` file marks it; lint rejects content here). Never write
-notes in it.
+Each wiki is its own clone of this repo.
 
 ```sh
 ~/Documents/agent-wiki/scripts/new-wiki.sh payments    # -> ~/Documents/agent-wiki-payments

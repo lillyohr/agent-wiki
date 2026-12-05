@@ -4,10 +4,7 @@ A wiki for agents working on a software project, from planning through code: wha
 recorded so the next session starts ahead. One wiki per body of work — a service, a project, or an
 area spanning several repos — scoped by what the user keeps coming back to.
 
-**A `TEMPLATE` file at the root means this is the template, not a wiki:** never add `ABOUT.md`,
-pages, plans or documents. Changes here are to the template itself, made with the user's OK.
-
-**Otherwise, read `ABOUT.md` first:** who the user is, what this wiki covers, and which repos it
+**Read `ABOUT.md` first:** who the user is, what this wiki covers, and which repos it
 spans. No `ABOUT.md` yet → ask the user those three things (repos may be "none yet, planning"),
 write it from `_templates/about.md` with their OK, add a component page per repo, then carry on.
 
