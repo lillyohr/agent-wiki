@@ -35,7 +35,7 @@ pre-commit install
   `git remote add origin <your-private-repo>`. Keep that repo private, because the wiki holds
   candid notes. Without a remote, the wiki stays local.
 
-Then open Claude in the wiki and run `/wiki:onboard`. It writes `ABOUT.md` and registers the wiki,
+Then open Claude in the wiki and run `/wiki:onboard`. It writes `ABOUT.md`, adds a page for each repo, and registers the wiki,
 so skills can find it from a code repo. For another wiki, repeat these steps with a new topic.
 
 Don't use GitHub's "Use this template" button. It makes a repo with no shared history, so you can't
@@ -67,7 +67,7 @@ pull template updates.
 ```
 AGENTS.md    what agents read first: where things are, and how far to trust them
 FILING.md    the rules and steps for writing
-ABOUT.md     who the user is, what the wiki covers, its repos (written by /wiki:onboard)
+ABOUT.md     what the wiki covers, what the user is still learning (written by /wiki:onboard)
 wiki/        pages written by agents, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; they go out of date
 user-docs/   documents for a person to read, written by /wiki:writeup

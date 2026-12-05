@@ -35,7 +35,7 @@ VOLATILITY_BUDGET = {"timeless": None, "slow": 365, "fast": 90}
 PROCEDURE_BUDGET = 90
 MAX_LINES = 200
 MAX_INDEX_LINES = 300
-ABOUT_MAX_LINES = 12
+ABOUT_MAX_LINES = 6
 BARE_REF_RE = re.compile(r"(?<![\w/.-])[\w-]+(?:/[\w.-]+)*\.[a-z]{1,5}:\d+")
 
 FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
@@ -286,8 +286,8 @@ def check_about():
         return []
     lines = len(about.read_text().strip().splitlines())
     if lines > ABOUT_MAX_LINES:
-        return [f"ABOUT.md: {lines} lines, over {ABOUT_MAX_LINES} — keep it to the three bullets in "
-                f"_templates/about.md; repo detail belongs on component pages"]
+        return [f"ABOUT.md: {lines} lines, over {ABOUT_MAX_LINES} — keep it to the two bullets in "
+                f"_templates/about.md; repo details belong on component pages"]
     return []
 
 

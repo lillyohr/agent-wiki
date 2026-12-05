@@ -19,8 +19,9 @@ is the wiki's path. This skill calls it `<wiki>`.
 
 ## Steps
 
-1. **Pick the reader.** The reader is the user, as `ABOUT.md` describes them, unless the request
-   names someone else. If it does, ask what that reader already knows.
+1. **Pick the reader.** The reader is the user, unless the request names someone else. For the user,
+   explain topics under "Still learning" in `ABOUT.md` in full. For someone else, ask what that
+   reader already knows.
 
 2. **Gather the pages.** Check `_index.md`, the hubs, tags and grep. Read each page in full, and
    follow its `## Related` links one step. Read the code that the pages cite. You're done when you

@@ -2,7 +2,7 @@
 generated: YYYY-MM-DD
 from: [../wiki/notes/<slug>.md, ../wiki/hubs/<slug>.md]
 request: <what was asked for, one line>
-audience: <the user, per ABOUT.md | a named reader and what they already know>
+audience: <the user | a named reader and what they already know>
 ---
 
 # <Title: the topic, plainly>

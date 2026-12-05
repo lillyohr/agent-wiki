@@ -26,8 +26,8 @@ is the wiki's path. This skill calls it `<wiki>`.
    - A page that cites code: run `python3 <wiki>/scripts/drift.py <slug>…` first.
 
 3. **Answer first. Then cite each claim** by its path (`wiki/notes/<slug>.md`).
-   - If the user asks you to explain something, write prose for the reader that `ABOUT.md`
-     describes. Use full sentences, give the reasoning, and define terms at that reader's level.
+   - If the user asks you to explain something, write prose. Use full sentences and give the
+     reasoning. Explain topics under "Still learning" in `ABOUT.md` in full, from the basics.
    - If the wiki answers only part of the question, answer that part. Then say what's missing.
    - If the wiki doesn't answer it, say so first. Then offer a web search, a document for
      `/wiki:ingest`, or a stub for the open question. Say which parts came from you, not from a

@@ -9,7 +9,7 @@ updatedOn: 2026-09-26
 
 # Index
 
-What this wiki covers, who it is for, and its repos: `ABOUT.md` at the repo root. Read it first.
+What this wiki covers: `ABOUT.md` at the repo root. Read it first.
 
 ## Components
 
