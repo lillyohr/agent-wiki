@@ -3,7 +3,7 @@ title: Log — append-only record of every operation
 description: >-
   What happened and when: every operation, with why it was wanted and which pages it touched.
   Pages say what is true now; this says what happened.
-type: reference
+type: meta
 tags: [meta, log]
 updatedOn: 2026-09-26
 ---
@@ -26,7 +26,7 @@ Redrawn: <slug>.md — what changed and why
 Deleted: <slug>.md — why
 ```
 
-Ops: `onboard`, `work`, `ingest`, `ask`, `audit`, `writeup`. Omit any line
+Ops: `about`, `work`, `ingest`, `ask`, `audit`, `writeup`. Omit any line
 that doesn't apply. `Wanted:` is the intent record — the one thing a page can never tell you.
 
 ---

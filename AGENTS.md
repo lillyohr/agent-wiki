@@ -4,8 +4,12 @@ A wiki for agents working on a software project, from planning through code: wha
 recorded so the next session starts ahead. One wiki per body of work — a service, a project, or an
 area spanning several repos — scoped by what the user keeps coming back to.
 
+**Read `ABOUT.md` first:** who the user is, what this wiki covers, and which repos it spans. No
+`ABOUT.md` yet → ask the user those three things (repos may be "none yet, planning"), write it from
+`_templates/about.md` with their OK, add a component page per repo, then carry on with the task.
+
 This file is authoritative. `README.md` is orientation for humans; where they disagree, this file
-wins. Agents may edit this file only after the user agrees to the specific change.
+wins. Agents edit this file and `ABOUT.md` only after the user agrees to the specific change.
 
 ## Invariants
 
@@ -26,7 +30,7 @@ wins. Agents may edit this file only after the user agrees to the specific chang
 ## Written for agents, private to the user
 
 Pages are shaped so an agent landing cold can find one, judge it from its filename, and stop after
-the direct answer. `user-docs/` is the layer written for the user; only `/writeup` writes there.
+the direct answer. `user-docs/` is the layer written for the user; only `/wiki:writeup` writes there.
 
 The wiki is private, not a team artifact. Record what a shared wiki would sanitize out: what's still
 not understood, what gets forgotten every time, blunt assessments of code, embarrassing dead ends.
@@ -46,43 +50,42 @@ teaches about a concept goes on that concept's page, where the next ticket's les
 | What | Where |
 | --- | --- |
 | A claim about code, a document, or a user decision | a page in `wiki/notes/` or `wiki/components/` |
-| A ruled-out hypothesis | an `insight` page: a falsification is durable |
+| A ruled-out hypothesis | a note: a falsification is durable |
 | A page that should exist but whose content isn't known | a stub (§ Stubs) |
-| A plan, a feature spec, in-flight status, dead ends in progress | a file in `tasks/` (§ Tasks) |
+| A plan, a feature spec, in-flight status, dead ends in progress | a file in `plans/` (§ Plans) |
 | A rule every future change must follow | a page linked from the `standards` hub (§ Standards) |
 | Why the user asked; files read that taught nothing | `wiki/_log.md` (`Wanted:`, `Read:`) |
 | How you got there, step by step | nowhere |
 
 ```
+ABOUT.md       who the user is, what this wiki covers, its repos
 wiki/          _index.md (start here), _log.md, _tags.md, components/, notes/, hubs/
-tasks/         plans and work state; not evergreen
+plans/         plans, specs and work state; not evergreen
 user-docs/     written for the user; never cited from wiki/
 scripts/       lint.py (0 errors before committing), drift.py (pages whose cited code changed)
-_templates/    one per page type, plus task.md
+_templates/    one per page type, plus plan.md and about.md
 ```
 
 Folders under `wiki/` split pages by type (§ Pages), never by topic. Topics live in tags and hubs.
 
 **How the user refers to it.** "The wiki" means `wiki/`. "The testing doc" or "the Haskell notes"
 means that topic's hub; new knowledge on the topic becomes a page linked from the hub. "Check the
-wiki for X" is a lookup (`/ask`); "check this against the wiki" is a review of a change (`/check`).
+wiki for X" is a lookup (`/wiki:ask`); "check this against the wiki" is a review of a change
+(`/wiki:check`).
 
 **Finding things:** `_index.md`, then hubs, then `grep -rl "tags:.*<tag>" wiki/`,
 `grep -ril "<term>" wiki/`. Backlinks: `grep -rl "](.*/<slug>.md)" wiki/`.
 
 ## Pages
 
-**Types** — pick the first that fits:
+**Types:**
 
-| type | Use when the page… |
-| --- | --- |
-| `component` | names a service, module, external dependency, or team |
-| `procedure` | says how to do something: deploy, reproduce, roll back |
-| `reference` | is a lookup table or file map |
-| `mechanism` | explains how a specific system in this project works |
-| `insight` | records a gotcha, a surprise, or a ruled-out hypothesis |
-| `concept` | states an idea or decision that holds regardless of where it shows up |
-| `hub` | curates links into a topic, one line each on why it matters |
+| type | Folder | Use for |
+| --- | --- | --- |
+| `note` | `notes/` | any claim: a mechanism, gotcha, decision, ruled-out hypothesis, lookup table |
+| `procedure` | `notes/` | how to do something: deploy, reproduce, roll back. Needs a `**Verify:**` line |
+| `component` | `components/` | a service, module, external dependency, or team; one per repo the wiki spans |
+| `hub` | `hubs/` | curated links into a topic, one line each on why it matters |
 
 **Frontmatter:**
 
@@ -106,7 +109,7 @@ document, or the user. On a `procedure`, it's the last date the procedure was ru
 
 **Writing:**
 - **Atomic.** One idea per page; if it needs two titles, split it. If two pages only make sense read
-  together, merge them. Past ~200 lines, check for two ideas (hubs and references excepted).
+  together, merge them. Past ~200 lines, check for two ideas (hubs and lookup tables excepted).
 - **Title states the claim** ("Settle is not idempotent under retry"), not the topic
   ("Settlement").
 - **Filename** is the title in kebab-case, prefixed with the subsystem when that scopes it:
@@ -118,7 +121,7 @@ document, or the user. On a `procedure`, it's the last date the procedure was ru
 **Linking:**
 - Between pages: relative links, `[text](../notes/slug.md)`. No `[[wikilinks]]`.
 - Every link resolves. A page worth linking is worth creating, as a stub if need be.
-- Pages in `wiki/` never link into `tasks/` or `user-docs/`.
+- Pages in `wiki/` never link into `plans/` or `user-docs/`.
 - Code: commit-pinned URLs, `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`. Bare
   `path/File.ext:line` only with `repo` and `sourceCommit` set, and always the full repo path.
 
@@ -135,24 +138,24 @@ A stub (`status: stub`) is a page that should exist but whose content isn't know
 concept or the open question; its body says what should be added and what would settle it. It
 needs no provenance, `volatility` or `verifiedOn`, and is never evidence for a claim. Filling a stub
 is ordinary filing: retitle it to the claim, replace the body, drop `status`. A question that needs
-a plan to answer gets a task file, which links to the stub.
+a plan to answer gets a plan file, which links to the stub.
 
-## Tasks
+## Plans
 
-`tasks/YYYY-MM-DD-<ticket-or-slug>.md`, dated by when the work started, from `_templates/task.md`.
-`status` is `open`, `shipped` or `abandoned`. A task file holds the plan, an optional feature spec
+`plans/YYYY-MM-DD-<ticket-or-slug>.md`, dated by when the work started, from `_templates/plan.md`.
+`status` is `open`, `shipped` or `abandoned`. A plan holds the steps, an optional feature spec
 (`## Done when`: acceptance criteria as checks), a work log, and links to the pages the work produced.
 
-Task files go stale fast. A plan says what someone meant to do on the day it was written, not what
-is true: re-check any claim in one against its source before acting on it. Shipped tasks are kept
-as records; their durable findings must already live in `wiki/`.
+Plans go stale fast. A plan says what someone meant to do on the day it was written, not what is
+true: re-check any claim in one against its source before acting on it. Shipped plans are kept as
+records; their durable findings must already live in `wiki/`.
 
 ## Standards
 
 The `standards` hub lists the rules a change must follow: style guides, testing conventions,
 checklists, gotchas that amount to rules. One line per entry, saying what it checks and where it
 applies. Linked pages state a rule ("X must Y") and its reason. External guides in a code repo are
-linked by URL. `/check` enforces exactly this list; correctness review belongs to `/code-review`.
+linked by URL. `/wiki:check` enforces exactly this list; correctness review belongs to `/code-review`.
 
 ## Verification
 
@@ -167,7 +170,7 @@ Verify a claim when you're about to rely on it, not on a schedule.
 
 ## Filing
 
-The canonical procedure. `/work`, `/ingest`, `/ask` and `/audit` run it.
+The canonical procedure. `/wiki:work`, `/wiki:ingest`, `/wiki:ask` and `/wiki:audit` run it.
 
 1. **Name the claims.** One line each, atomic, present tense.
 2. **Find the neighbours.** `_index.md`, hubs, grep. Read every page on the same concept,
@@ -180,7 +183,7 @@ The canonical procedure. `/work`, `/ingest`, `/ask` and `/audit` run it.
    for the other side, creating it as a stub if needed: *if that changes, this breaks*.
 6. **Update the neighbourhood.** Reciprocal `## Related` links; re-read neighbours' titles and
    descriptions; link new pages from a hub or `_index.md`; bump `updatedOn`.
-7. **Log it.** One `_log.md` entry. Open task file → a `## Work log` line and the pages under
+7. **Log it.** One `_log.md` entry. Open plan → a `## Work log` line and the pages under
    `## Produced`.
 8. **Lint** to 0 errors, then commit.
 9. **Report** every file changed, one bullet each, redrawn pages first.

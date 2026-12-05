@@ -1,7 +1,7 @@
 ---
 title: <the claim, as one sentence>
 description: <what question this answers, so an agent can decide whether to open it>
-type: concept | mechanism | insight | reference
+type: note
 tags: [<registered tags only — see wiki/_tags.md>]
 updatedOn: YYYY-MM-DD
 volatility: timeless | slow | fast

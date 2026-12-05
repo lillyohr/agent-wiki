@@ -1,6 +1,6 @@
 ---
 name: writeup
-description: Write a human-readable document into user-docs/ from wiki pages. The only writer of that folder.
+description: Turn a slice of the wiki into a document for a person to read start to finish, in user-docs/. Use when the user wants to understand an area, onboard someone, or share an explanation. The only skill that writes user-docs/.
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 ---
@@ -9,39 +9,18 @@ allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 
 The request: $ARGUMENTS
 
-Produce a document for the user to read, assembled from the wiki. The wiki is written for agents —
-atomic, terse, densely linked, deliberately unreadable as prose. This turns a slice of it into
-something a person can read start to finish.
-
-**This is the only skill that writes `user-docs/`, and it runs only when explicitly asked.** No
-other skill reads that folder, mentions it, or files anything there as a side effect.
-
-## The contract
-
-`user-docs/` is **derived and regenerable** (invariant 8):
-
-- Every document records which pages it came from and when, so it can be rebuilt.
-- The wiki is canonical. If the document and the wiki disagree, the wiki is right and the document
-  is stale.
-- **Nothing in `wiki/` may cite `user-docs/`.** Lint enforces this. A derived artifact that
-  the source depends on is no longer derived.
-- The user reads these; they don't maintain them. If they ask for a change, regenerate.
+The wiki is terse and atomic for agents. This assembles part of it into prose a person can follow.
+Documents are derived: the wiki is canonical, and a stale document is regenerated, never patched.
 
 ## Steps
 
-1. **Confirm the ask is real.** Being invoked is the request. But "write this up" during another
-   task is usually not — if the user was mid-`/ingest` or mid-`/ask`, check before creating a file
-   they didn't ask for.
+1. **Gather.** `_index.md`, hubs, tags, grep; read the pages in full and follow `## Related` one
+   hop. Done when you can list the pages the document rests on.
 
-2. **Gather.** Find every page bearing on the request: `_index.md`, hubs, tags, keyword grep. Read
-   them in full. Follow `## Related` one hop out. Done when you can list the pages the document
-   rests on.
+2. **Check what you'll assert.** Draft, stub, or past-budget claims are flagged inline where they
+   appear. Don't turn a draft into confident prose.
 
-3. **Check what you're about to assert.** Pages with `status: draft`, or past their `volatility`
-   budget, get said so in the document — inline, where the claim appears, not in a footnote. A
-   document that launders a draft claim into confident prose is worse than no document.
-
-4. **Write it.** `user-docs/<slug>.md`:
+3. **Write** `user-docs/<slug>.md`:
 
    ```markdown
    ---
@@ -49,35 +28,17 @@ other skill reads that folder, mentions it, or files anything there as a side ef
    from: [../wiki/notes/<slug>.md, ../wiki/hubs/<slug>.md]
    request: <what was asked for, one line>
    ---
-
-   # <Title>
-
-   <Prose. Written for a person reading top to bottom.>
    ```
 
-   Write for a human, not an agent: full sentences where they read better than bullets, transitions
-   between sections, the reasoning spelled out rather than compressed into a claim. This is the one
-   place in the repo where AGENTS.md's terse house style does not apply — but its ban on hedging
-   still does.
+   Write for the reader described in `ABOUT.md` (or the audience the user names): full sentences,
+   transitions, reasoning spelled out. The terse house style doesn't apply here; the ban on hedging
+   does. Link back to wiki pages for the atomic version.
 
-   Link back to wiki pages where the reader might want the atomic version.
-
-5. **Log it.**
-   ```
-   ## [YYYY-MM-DD] writeup | <title>
-   Wanted: <what the user wanted it for>
-   ```
-   No `New:` line — `user-docs/` files aren't wiki pages and don't belong in that accounting.
-
-6. **Report** the path, the pages it drew on, and anything you flagged as draft or stale.
+4. **Log** `## [date] writeup | <title>` with a `Wanted:` line (no `New:`; these aren't wiki pages).
+   Report the path, the pages it drew on, and anything flagged as draft or stale.
 
 ## Rules
 
-- **Never write to `user-docs/` from any other skill**, and never suggest a page go there instead of
-  into the wiki. Wiki first; documents are downstream.
-- **Never add to the wiki while writing a document.** If the work surfaces something new, say so and
-  offer `/ingest` or `/ask`. Two write paths into the wiki is how it stops being coherent.
-- **Regenerate rather than patch.** A user edit to one of these is invisible to the wiki and will be
-  lost; if they want something changed, change the wiki or change the request and rebuild.
-- Formats other than markdown (a table, a slide outline, a chart) are fine — keep the same
-  frontmatter contract.
+- Never add to the wiki while writing; if something new surfaces, say so and offer `/wiki:work` or
+  `/wiki:ingest`.
+- A requested change → change the wiki or the request, then regenerate.

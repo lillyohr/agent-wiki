@@ -13,18 +13,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
-TASKS = ROOT / "tasks"
-TASK_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")
-TASK_STATUSES = {"open", "shipped", "abandoned"}
+PLANS = ROOT / "plans"
+PLAN_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")
+PLAN_STATUSES = {"open", "shipped", "abandoned"}
 
 FOLDER_TYPES = {
     "components": {"component"},
-    "notes": {"concept", "mechanism", "insight", "procedure", "reference"},
+    "notes": {"note", "procedure"},
     "hubs": {"hub"},
 }
 TYPES = {t for ts in FOLDER_TYPES.values() for t in ts}
 # Types carrying a claim that can perish, and so needing volatility/verifiedOn.
-CLAIM_BEARING = {"concept", "mechanism", "insight", "procedure", "reference", "component"}
+CLAIM_BEARING = {"note", "procedure", "component"}
 # Folders whose pages must cite a document, the user, another note, or a repo.
 NEEDS_PROVENANCE = {"notes", "components"}
 
@@ -134,8 +134,8 @@ def main():
             if t_rel is None:
                 if "user-docs" in target:
                     where = "user-docs/ — derived and never cited (invariant 8)"
-                elif "tasks/" in target:
-                    where = "into tasks/ — plans go stale; link from the task file instead"
+                elif "plans/" in target:
+                    where = "into plans/ — plans go stale; link from the plan instead"
                 else:
                     where = "outside wiki/"
                 errors.append(f"{rel}: link to {target} points {where}")
@@ -173,7 +173,9 @@ def main():
             if not fm.get(key):
                 errors.append(f"{rel}: missing or empty `{key}`")
 
-        if ntype and ntype not in TYPES:
+        if is_meta and ntype == "meta":
+            pass
+        elif ntype and ntype not in TYPES:
             errors.append(f"{rel}: unknown type `{ntype}`")
         elif folder and ntype not in FOLDER_TYPES.get(folder, set()):
             allowed = ", ".join(sorted(FOLDER_TYPES.get(folder, {"—"})))
@@ -246,23 +248,22 @@ def main():
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")
-        if lines > MAX_LINES and ntype not in {"hub", "reference"}:
+        if lines > MAX_LINES and ntype != "hub" and "|" not in text:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
     # a documented component nothing references is either unused or unintegrated
     for rel, page in pages.items():
         if page["folder"] == "components":
-            from_mech = [r for r in inbound[rel]
-                         if pages[r]["fm"] and pages[r]["fm"].get("type") == "mechanism"]
-            if not from_mech:
-                warnings.append(f"{rel}: no mechanism page references this component")
+            from_notes = [r for r in inbound[rel] if pages[r]["folder"] == "notes"]
+            if not from_notes:
+                warnings.append(f"{rel}: no note references this component")
 
     index = WIKI / "_index.md"
     if index.exists() and index.read_text().count("\n") > MAX_INDEX_LINES:
         warnings.append(f"_index.md: over {MAX_INDEX_LINES} lines — time to shard per folder")
 
     errors += check_readme_skills(ROOT)
-    errors += check_tasks()
+    errors += check_plans()
 
     for label, items in (("ERROR", errors), ("WARN", warnings),
                          ("STUB", stubs), ("INFO", info)):
@@ -274,20 +275,20 @@ def main():
     return 1 if errors else 0
 
 
-def check_tasks():
-    """tasks/ files: dated filenames so `ls` sorts them, and a known status."""
-    if not TASKS.is_dir():
+def check_plans():
+    """plans/ files: dated filenames so `ls` sorts them, and a known status."""
+    if not PLANS.is_dir():
         return []
     out = []
-    for path in sorted(TASKS.glob("*.md")):
-        rel = f"tasks/{path.name}"
-        if not TASK_NAME_RE.match(path.name):
+    for path in sorted(PLANS.glob("*.md")):
+        rel = f"plans/{path.name}"
+        if not PLAN_NAME_RE.match(path.name):
             out.append(f"{rel}: name must be YYYY-MM-DD-<ticket-or-slug>.md")
         fm = frontmatter(path.read_text())
         if fm is None:
             out.append(f"{rel}: missing or malformed frontmatter")
-        elif fm.get("status") not in TASK_STATUSES:
-            out.append(f"{rel}: status must be one of {', '.join(sorted(TASK_STATUSES))}")
+        elif fm.get("status") not in PLAN_STATUSES:
+            out.append(f"{rel}: status must be one of {', '.join(sorted(PLAN_STATUSES))}")
     return out
 
 

@@ -3,7 +3,7 @@ title: Tags — the controlled vocabulary
 description: >-
   Every tag used anywhere in the wiki must be registered here. Lint errors on unregistered tags.
   Adding one is deliberate, so propose it rather than coining it silently.
-type: reference
+type: meta
 tags: [meta, tags]
 updatedOn: 2026-09-26
 ---
@@ -19,15 +19,12 @@ next agent picks the registered one.
 
 ## Domains
 
-_None yet. Added during `/onboard` from the areas this wiki actually covers._
+_None yet. Proposed to the user as the first pages are filed, from the areas `ABOUT.md` names._
 
 ## Types
 
-- concept
-- mechanism
-- insight
+- note
 - procedure
-- reference
 - hub
 - component
 

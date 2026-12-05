@@ -16,8 +16,9 @@ This repo is the template. Never write notes in it.
 ```
 
 That clones it, names the template remote `template` (template fixes arrive with
-`git pull template main`), and checks that lint passes. Then open Claude in the new folder and run
-`/wiki:onboard`.
+`git pull template main`), checks that lint passes and the plugin is installed. Then open Claude in
+the new folder and run `/wiki:work` on your first task. The first skill you run asks who you are,
+what the wiki covers and which repos it spans, and writes `ABOUT.md`.
 
 The skills ship as the `wiki` plugin, installed once for every wiki. If it isn't installed:
 
@@ -32,13 +33,12 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 
 | | |
 | --- | --- |
-| `/wiki:onboard` | Set up a fresh clone, or get oriented after time away. |
 | `/wiki:work <task>` | The main loop: plan or build, verify what you lean on, file what it taught. |
 | `/wiki:ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches. |
 | `/wiki:ask <question>` | Answer from the wiki with citations; file durable answers back. |
-| `/wiki:check [scope]` | Check a change against the `standards` hub, recorded gotchas, and the open task's `## Done when`. Read-only. |
+| `/wiki:check [scope]` | Check a change against the `standards` hub, recorded gotchas, and the open plan's `## Done when`. Read-only. |
 | `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what you approve. |
-| `/wiki:writeup <request>` | Write a human-readable document into `user-docs/`. The only writer of that folder. |
+| `/wiki:writeup <request>` | Turn part of the wiki into a document a person reads start to finish, in `user-docs/`. |
 
 `/wiki:ask` and `/wiki:check` also run when you say "check the wiki" or "check this against the
 wiki" from a code repo; they find the wiki whose component pages claim that repo.
@@ -46,13 +46,14 @@ wiki" from a code repo; they find the wiki whose component pages claim that repo
 ## Layout
 
 ```
+ABOUT.md     who you are, what this wiki covers, its repos; read first by every agent
 wiki/        agent-written pages, one idea each, organized by concept
-tasks/       plans, specs and work in progress, one dated file each; goes stale fast
+plans/       plans, specs and work in progress, one dated file each; goes stale fast
 user-docs/   written for you to read, regenerable
-AGENTS.md    the conventions; agents change it only with your OK
+AGENTS.md    the conventions; agents change it and ABOUT.md only with your OK
 ```
 
-Pages are by concept, never by ticket: a ticket's plan and status live in `tasks/`, and what the
+Pages are by concept, never by ticket: a ticket's plan and status live in `plans/`, and what the
 work taught becomes concept pages in `wiki/`. Nothing is copied in: code is cited by commit and
 documents by URL.
 

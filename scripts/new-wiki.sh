@@ -5,7 +5,7 @@
 #   scripts/new-wiki.sh <path>        -> exactly that path (anything containing a /)
 #
 # Clones the template, names the template remote `template` (so `git pull template main`
-# brings in later template fixes), and leaves the new wiki ready for /wiki:onboard.
+# brings in later template fixes), and leaves the new wiki ready for /wiki:work.
 set -eu
 
 if [ $# -ne 1 ]; then
@@ -30,5 +30,12 @@ cd "$dest"
 git config pull.rebase false
 python3 scripts/lint.py >/dev/null
 
+if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then
+  echo "warning: the wiki plugin isn't installed. Install it with:" >&2
+  echo "  claude plugin marketplace add \"$template\"" >&2
+  echo "  claude plugin install wiki@agent-wiki-local" >&2
+fi
+
 echo "New wiki: $dest"
-echo "Next:     cd \"$dest\" && claude, then run /wiki:onboard"
+echo "Next:     cd \"$dest\" && claude, then /wiki:work <your first task>."
+echo "          The first skill you run asks who you are and what the wiki covers, and writes ABOUT.md."

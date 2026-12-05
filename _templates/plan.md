@@ -5,7 +5,7 @@ started: YYYY-MM-DD
 ticket: <PROJ-1621, or omit>
 ---
 
-> Plan and work state as of the dates below. Not verified, and it goes stale fast: re-check any
+> Plan as of the dates below. Not verified, and it goes stale fast: re-check any
 > claim here against the code before acting on it. What's true lives in `wiki/`.
 
 # <Title>

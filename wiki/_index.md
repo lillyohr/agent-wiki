@@ -1,8 +1,7 @@
 ---
 title: Index — entry point and how to find things
 description: >-
-  Start here. What this wiki covers, the hubs, the stubs, and how to search by tag, type,
-  and backlink.
+  Start here. The components, hubs and stubs, and how to search by tag, type, and backlink.
 type: hub
 tags: [meta, index]
 updatedOn: 2026-09-26
@@ -10,10 +9,7 @@ updatedOn: 2026-09-26
 
 # Index
 
-## What this wiki covers
-
-_Set during `/onboard`: the body of work this wiki is scoped to, and which repos it spans. This
-line is what later answers "does this page belong here?"_
+What this wiki covers, who it is for, and its repos: `ABOUT.md` at the repo root. Read it first.
 
 ## Components
 
@@ -44,4 +40,4 @@ scripts/drift.py                             # which pages the code has outrun
 ```
 
 Pages with `status: draft` are unverified, and `status: stub` pages make no claims. Don't treat
-either as settled. In-flight work lives in `../tasks/` (`grep -l "^status: open" tasks/*.md`), not here.
+either as settled. In-flight work lives in `../plans/` (`grep -l "^status: open" plans/*.md`), not here.
