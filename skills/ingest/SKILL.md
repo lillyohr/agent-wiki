@@ -11,37 +11,37 @@ The document: $ARGUMENTS
 
 ## Find the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
-is the wiki's path, written `<wiki>` below.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. The first line
+is the wiki's path. This skill calls it `<wiki>`.
 
 ## Steps
 
-1. **Check whether it's been read before.** Run `grep -rl "<url>" wiki/` and
-   `grep "Read:.*<url>" wiki/_log.md`. If either finds it, say when and what it taught, and ask
-   before reading it again.
+1. **Check whether the wiki already read it.** Run `grep -rl "<url>" wiki/` and
+   `grep "Read:.*<url>" wiki/_log.md`. If either finds it, tell the user when it was read and what
+   it taught. Ask before you read it again.
 
-2. **Get the content.** If the URL is reachable through a connector, use it. For pasted text, ask
-   where it lives; if it lives nowhere, file its claims as `status: draft`. A conversation with an
-   AI isn't a source: ingest what it cited instead, or file its claims as drafts or stubs.
+2. **Get the content.** If a connector can reach the URL, use the connector. For pasted text, ask
+   where the text lives. If it lives nowhere, file its claims as `status: draft`. A conversation
+   with an AI isn't a source. Ingest what it cited instead, or file its claims as drafts or stubs.
 
-3. **Read all of it**, in chunks if it's long. Say which parts couldn't be read, like tables or
-   diagrams, instead of skipping them silently.
+3. **Read all of it.** Read a long document in parts. Tell the user which parts you couldn't read,
+   such as tables or diagrams. Don't skip them silently.
 
-4. **File what it teaches** by following `FILING.md`, with the document's URL in `sources`. Two
-   steps matter most here:
-   - **Contradictions:** a document that disagrees with the code is the most common finding. The
-     code wins; the page says what the document claims instead.
-   - **What components expect from each other:** design docs are often the only place this is
-     written down. Link both components' pages.
+4. **File what it teaches.** Follow `FILING.md`, and put the document's URL in `sources`. Two steps
+   matter most:
+   - **Contradictions:** a document often disagrees with the code. The code is right. The page says
+     what the document claims instead.
+   - **What components expect from each other:** design docs are often the only place where this is
+     written down. Link the pages of both components.
 
-5. **A style guide or a "done right" example** (a guide, CONTRIBUTING, or a file or PR the user
-   points to):
-   - A guide that lives in a code repo: link it from the `standards` hub by URL, with what it
-     covers. Don't restate it.
-   - An example: propose each rule as `rule — where it applies — evidence (file:line)`, keeping only
-     rules `FILING.md` allows. File only the ones the user approves, as rule notes from
-     `_templates/rule.md` citing `user:YYYY-MM-DD`, each linked from the `standards` hub.
+5. **If it's a style guide or a "done right" example** (a guide, CONTRIBUTING, or a file or PR the
+   user points to):
+   - For a guide in a code repo, link it from the `standards` hub by URL, with what it covers. Don't
+     copy it.
+   - For an example, propose each rule as `rule — where it applies — evidence (file:line)`. Keep
+     only rules that `FILING.md` allows. File only the rules the user approves. Start each from
+     `_templates/rule.md`, cite `user:YYYY-MM-DD`, and link it from the `standards` hub.
 
 6. **If it taught nothing new**, file no pages. Log `Read: <url> — covered by <slug>.md`.
 
-7. **Lint** until 0 errors, commit, and report, rewritten pages first.
+7. **Lint** until 0 errors, commit, and report, with rewritten pages first.

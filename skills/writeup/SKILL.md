@@ -8,39 +8,39 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read
 
 The request: $ARGUMENTS
 
-The wiki is short, separate pages written for agents. This skill turns part of it into a document
-a person can read from start to finish. The wiki stays the source of truth: when a document goes
-out of date, regenerate it from the wiki instead of editing it.
+Wiki pages are short and written for agents. This skill turns some of them into one document that a
+person reads from start to finish. The wiki stays the source of truth. When a document goes out of
+date, regenerate it from the wiki. Don't edit it.
 
 ## Find the wiki
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
-is the wiki's path, written `<wiki>` below.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. The first line
+is the wiki's path. This skill calls it `<wiki>`.
 
 ## Steps
 
-1. **Pick the reader.** It's the user, as `ABOUT.md` describes them, unless the request names
-   someone else. In that case, ask what that reader already knows.
+1. **Pick the reader.** The reader is the user, as `ABOUT.md` describes them, unless the request
+   names someone else. If it does, ask what that reader already knows.
 
-2. **Gather.** Check `_index.md`, the hubs, tags and grep. Read the pages in full, and follow each
-   page's `## Related` links one step. Read the code the pages cite. You're done when you can list
-   every page the document rests on.
+2. **Gather the pages.** Check `_index.md`, the hubs, tags and grep. Read each page in full, and
+   follow its `## Related` links one step. Read the code that the pages cite. You're done when you
+   can list every page the document depends on.
 
-3. **Check what you're about to say.** Put drafts, stubs and stale claims under "Not settled", or
-   flag them where they appear. For claims about code, run `python3 <wiki>/scripts/drift.py <slug>…` first. Don't turn a draft into
-   confident prose.
+3. **Check each claim before you use it.** Put drafts, stubs and out-of-date claims under "Not
+   settled", or mark them where they appear. For a claim about code, run `python3 <wiki>/scripts/drift.py <slug>…` first. Don't
+   turn a draft into confident prose.
 
-4. **Write** `<wiki>/user-docs/<slug>.md` from the wiki's `_templates/writeup.md`. Start with the
-   one-paragraph summary, walk through things in the order they happen, and name the real files and
-   functions so the reader can follow along in the code. Leave out empty sections. The questions
-   under "Check your understanding" must be answerable from the document and the code.
+4. **Write** `<wiki>/user-docs/<slug>.md`, starting from the wiki's `_templates/writeup.md`. Begin
+   with the one-paragraph summary. Describe things in the order they happen. Name the real files and
+   functions, so that the reader can follow along in the code. Leave out empty sections. Make sure
+   the document and the code answer every question under "Check your understanding".
 
 5. **Log** `## [date] writeup | <title>` with a `Wanted:` line, and commit in the wiki. Report the
-   document's path, the pages it drew on, and anything under "Not settled".
+   document's path, the pages it used, and anything under "Not settled".
 
 ## Rules
 
-- Never add to the wiki while writing a document. If something new comes up, say so and offer
+- Never add to the wiki while you write a document. If you find something new, say so and offer
   `/wiki:work` or `/wiki:ingest`.
-- If the user wants a change, change the wiki or the request, then regenerate the document.
+- If the user wants a change, change the wiki or the request. Then regenerate the document.
 - Nothing in `wiki/` cites `user-docs/`.
