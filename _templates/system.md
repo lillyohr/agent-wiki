@@ -1,14 +1,13 @@
 ---
-title: <the name — a repo, service, module, or external provider or dependency>
+title: <the name — a repo, service, module or external dependency>
 description: <what it is and why it's tracked here>
 type: system
 tags: [<registered tags only>]
 updatedOn: YYYY-MM-DD
 volatility: fast
 verifiedOn: YYYY-MM-DD
-repo: <path or org/repo>       # your own code; an external provider uses sources instead
+repo: <path or org/repo>
 # sourceCommit: <short sha>     # if this page cites bare file:line
-# sources: [<provider docs URL>]   # an external provider: its API docs or contract
 ---
 
 # <Name>
