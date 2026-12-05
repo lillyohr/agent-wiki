@@ -1,6 +1,6 @@
 """Print the root of the wiki that covers the current directory.
 
-Inside a wiki → that wiki. Inside a code repo → every registered wiki with a component page whose
+Inside a wiki → that wiki. Inside a code repo → every registered wiki with a system page whose
 `repo:` matches the repo's path or its origin's org/repo. Wikis are registered in REGISTRY, one
 absolute path per line; /wiki:onboard adds them.
 
@@ -130,7 +130,7 @@ def main(argv):
 
     matches = []
     for root in registered():
-        for page in (root / "wiki" / "components").glob("*.md"):
+        for page in (root / "wiki" / "systems").glob("*.md"):
             found = REPO_RE.search(page.read_text())
             if not found:
                 continue
@@ -152,8 +152,8 @@ def main(argv):
         print(f"No wikis are registered in {REGISTRY}. Ask the user for the wiki's path, then run "
               f"`python3 {PLUGIN_ROOT}/scripts/locate-wiki.py --register <path>`.")
     else:
-        print(f"No registered wiki has a component page for {top or origin}. Ask the user which wiki "
-              f"to use; if it's one of theirs, offer to add the component page.")
+        print(f"No registered wiki has a system page for {top or origin}. Ask the user which wiki "
+              f"to use; if it's one of theirs, offer to add the system page.")
     return 4
 
 

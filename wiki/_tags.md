@@ -24,7 +24,7 @@ _None yet. Proposed to the user as the first pages are filed._
 - note
 - procedure
 - hub
-- component
+- system
 
 ## Meta
 

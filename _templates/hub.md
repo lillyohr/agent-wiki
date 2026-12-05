@@ -13,7 +13,7 @@ updatedOn: YYYY-MM-DD
 ## Pages
 
 - [page](../notes/page.md) — why it matters, one line.
-- [component](../components/component.md) — why it matters, one line.
+- [system](../systems/system.md) — why it matters, one line.
 
 ## Stubs
 

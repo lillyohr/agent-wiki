@@ -6,7 +6,7 @@ wiki for each body of work: a service at work, a personal project, or a repo the
 to.
 
 The wiki holds what the code can't show: why things are the way they are, where docs contradict
-the code, gotchas that waste real time, and what one component expects from another.
+the code, gotchas that waste real time, and what one system expects from another.
 
 ## Set up
 
@@ -56,7 +56,7 @@ pull template updates.
 - `/wiki:ask`, `/wiki:ingest`, `/wiki:check` and `/wiki:writeup` also start on their own when the
   user says "check the wiki for X", "add this to the wiki", "check this against the wiki", or "write
   this up".
-- Every skill works from a code repo. It finds the registered wiki whose component pages list that
+- Every skill works from a code repo. It finds the registered wiki whose system pages list that
   repo. It also says when the wiki needs a template update, or an audit (after 20 operations and 14
   days since the last one).
 - Skills don't ask for permission inside a wiki whose folder is named `agent-wiki-<topic>`, wherever

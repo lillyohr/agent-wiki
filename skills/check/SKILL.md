@@ -29,7 +29,7 @@ section of `<wiki>/FILING.md`. It covers standards, plans and stubs.
    that isn't set, use `origin/main` or `origin/master`. Run
    `git diff --stat $(git merge-base HEAD <base>)`, then the full diff, then `git status`. Read each
    changed hand-written file in full. Note which files are generated, such as goldens, lockfiles
-   and codegen. Name the modules, components and symbols that the change touches.
+   and codegen. Name the modules, systems and symbols that the change touches.
 
 2. **Run the scripted checks.** In the code repo, run `python3 <wiki>/scripts/run-checks.py`. It
    runs every rule's `**Check:**` command and lists the rules that need judgment. Report each
@@ -41,7 +41,7 @@ section of `<wiki>/FILING.md`. It covers standards, plans and stubs.
      at its current version with `git -C <repo> show <base>:<path>`. If the hub has no rules yet,
      tell the user, point them to "Where it goes" in `FILING.md`, and continue with gotchas and
      the plan.
-   - **Gotchas:** grep the wiki for each module, component and symbol that the change touches.
+   - **Gotchas:** grep the wiki for each module, system and symbol that the change touches.
      Read the notes about them. Skip stubs.
    - **Plan:** find open plans with `grep -rl "^status: open" plans/`. Use the plan whose ticket or
      name is in the branch name. If several plans match, or none do, ask the user. If there are no

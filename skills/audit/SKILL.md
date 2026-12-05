@@ -49,7 +49,7 @@ is the wiki's path. This skill calls it `<wiki>`.
    claim.
 
 6. **Restates the code:** pages that mostly describe how the code works. They give no reason, gotcha,
-   decision, or expectation between components that an agent couldn't get from the code in two
+   decision, or expectation between systems that an agent couldn't get from the code in two
    minutes. Propose to cut each one to the part the code can't show, or to delete it. Keep a short
    page that leads into a difficult area and links its gotchas.
 

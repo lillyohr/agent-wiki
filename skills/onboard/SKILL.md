@@ -1,9 +1,9 @@
 ---
 name: onboard
-description: Explains how to use the wiki, adds a component page per repo, and registers the wiki so skills can find it from a code repo. Run once per wiki, or when its repos change.
+description: Explains how to use the wiki, adds a system page per repo, and registers the wiki so skills can find it from a code repo. Run once per wiki, or when its repos change.
 argument-hint: "[what changed, if re-running]"
 disable-model-invocation: true
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/wiki/components/**), Edit(//**/agent-wiki-*/wiki/_index.md), Edit(//**/agent-wiki-*/wiki/_log.md), AskUserQuestion
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/wiki/systems/**), Edit(//**/agent-wiki-*/wiki/_index.md), Edit(//**/agent-wiki-*/wiki/_log.md), AskUserQuestion
 ---
 # onboard
 
@@ -35,8 +35,8 @@ If you're in a code repo and no wiki matches, ask the user which wiki the repo b
    from your corrections, or from a style guide you hand over." Don't ask for rules now.
 
 2. **Add the repos.** Ask which repos the wiki covers (path or `org/repo`), or whether there's no
-   code yet. Make one component page per repo in `wiki/components/`, from
-   `_templates/component.md`, and link each from `_index.md`. Skills use these pages to find the
+   code yet. Make one system page per repo in `wiki/systems/`, from
+   `_templates/system.md`, and link each from `_index.md`. Skills use these pages to find the
    wiki from a code repo.
 
 3. **Register the wiki** if `locate-wiki.py` said it isn't registered. Run the `--register` command

@@ -46,7 +46,7 @@ something is worth keeping. Bigger work takes every step below.
    dead end.
 
 6. **File what the work taught:** gotchas you hit, claims the code contradicted, how something
-   works, and what one component expects from another. If the user corrected something that should
+   works, and what one system expects from another. If the user corrected something that should
    apply to every future change ("we always X", "never Y here"), write a rule note. Start it from
    `_templates/rule.md`, cite `user:YYYY-MM-DD`, and link it from the `standards` hub. List each
    page you filed under the plan's `## Produced`. If nothing is worth keeping, file nothing and say

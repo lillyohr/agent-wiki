@@ -35,8 +35,8 @@ else you can't source goes in as `status: draft`, or as a stub.
    matter most:
    - **Contradictions:** a document often disagrees with the code. The code is right. The page says
      what the document claims instead.
-   - **What components expect from each other:** design docs are often the only place where this is
-     written down. Link the pages of both components.
+   - **What systems expect from each other:** design docs are often the only place where this is
+     written down. Link the pages of both systems.
 
 5. **If it's a style guide or a "done right" example** (a guide, CONTRIBUTING, or a file or PR the
    user points to):

@@ -1,7 +1,7 @@
 ---
 title: image-store
 description: The service that stores uploaded images; what other parts of the app can rely on from it
-type: component
+type: system
 tags: [images]
 updatedOn: 2026-12-02
 volatility: slow

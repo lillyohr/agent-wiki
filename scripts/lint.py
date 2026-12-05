@@ -18,15 +18,15 @@ PLAN_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")
 PLAN_STATUSES = {"open", "shipped", "abandoned"}
 
 FOLDER_TYPES = {
-    "components": {"component"},
+    "systems": {"system"},
     "notes": {"note", "procedure"},
     "hubs": {"hub"},
 }
 TYPES = {t for ts in FOLDER_TYPES.values() for t in ts}
 # Types carrying a claim that can perish, and so needing volatility/verifiedOn.
-CLAIM_BEARING = {"note", "procedure", "component"}
+CLAIM_BEARING = {"note", "procedure", "system"}
 # Folders whose pages must cite a document, the user, another note, or a repo.
-NEEDS_PROVENANCE = {"notes", "components"}
+NEEDS_PROVENANCE = {"notes", "systems"}
 
 BASE_KEYS = ["title", "description", "type", "tags", "updatedOn"]
 # Documents are cited by URL; the user's own decisions by date.
@@ -284,12 +284,12 @@ def main():
         if lines > MAX_LINES and ntype != "hub" and "|" not in text:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
-    # a documented component nothing references is either unused or unintegrated
+    # a documented system nothing references is either unused or unintegrated
     for rel, page in pages.items():
-        if page["folder"] == "components":
+        if page["folder"] == "systems":
             from_notes = [r for r in inbound[rel] if pages[r]["folder"] == "notes"]
             if not from_notes:
-                warnings.append(f"{rel}: no note references this component")
+                warnings.append(f"{rel}: no note references this system")
 
     index = WIKI / "_index.md"
     if index.exists() and index.read_text().count("\n") > MAX_INDEX_LINES:

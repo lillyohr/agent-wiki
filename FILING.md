@@ -23,7 +23,7 @@ examples. The top of `wiki/_log.md` shows the log format.
   `/wiki:writeup` writes for a person.
 - **Write what the code can't show.** Don't write what an agent can read faster in the code. Write
   why things are the way they are, what was tried before, where docs contradict the code, gotchas
-  (traps that waste real time), what broke last time and the real fix, and what one component
+  (traps that waste real time), what broke last time and the real fix, and what one system
   expects from another.
 - **Write candidly.** The wiki is private, not a team document. Record what a shared wiki would
   leave out: what's still not understood, what gets forgotten every time, honest opinions of the
@@ -36,7 +36,7 @@ examples. The top of `wiki/_log.md` shows the log format.
 
 | What | Where |
 | --- | --- |
-| A claim about code, a document, or a user decision | a note, or a component page |
+| A claim about code, a document, or a user decision | a note, or a system page |
 | A hypothesis that turned out wrong | a note, so the next agent doesn't test it again |
 | A page that should exist but whose content isn't known yet | a stub (see below) |
 | A plan, a feature spec, progress, or a current dead end | a file in `plans/` (see below) |
@@ -81,15 +81,15 @@ that writes pages outside a skill.
    from the cited code in two minutes? If yes, don't file it. Exception: always file gotchas and
    wrong hypotheses. They look obvious only after someone finds them.
 2. **Find related pages.** Check `_index.md` and the hubs, and grep. Read every page about the same
-   concept, component, or code. For each claim, note whether it adds to a page, contradicts a page,
+   concept, system, or code. For each claim, note whether it adds to a page, contradicts a page,
    or touches no existing page.
 3. **Look for contradictions.** Name every page that a claim makes false. Name any doc on the same
    topic that disagrees with the code. If nothing is contradicted, say so in one line.
 4. **Rewrite, then add.** If a claim contradicts a page, rewrite that page's title, opening and
    body, and log it as `Rewritten:`. If a claim says the same thing as a page, add it to that page.
    Otherwise, create a new page from `_templates/`.
-5. **Link the other component.** If a claim is about what one component expects from another, link
-   the other component's page. If that page doesn't exist, create it as a stub. Say what breaks if
+5. **Link the other system.** If a claim is about what one system expects from another, link
+   the other system's page. If that page doesn't exist, create it as a stub. Say what breaks if
    the expectation changes.
 6. **Update linked pages.** Add links in both directions under `## Related`. Read the titles and
    descriptions of the linked pages again, in case the new claim changes them. Link each new page
@@ -106,7 +106,7 @@ write it, link it, log it, then lint and commit.
 ## Page format
 
 **Frontmatter fields:**
-- `title`: the claim as a sentence. A component page uses the component's name instead.
+- `title`: the claim as a sentence. A system page uses the system's name instead.
 - `description`: the question that the page answers.
 - `tags`: each tag must be listed in `wiki/_tags.md`. To add a tag, propose it to the user first.
 - `updatedOn`: the date of the latest edit.

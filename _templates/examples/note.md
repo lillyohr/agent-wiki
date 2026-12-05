@@ -26,4 +26,4 @@ keeps its ID, so the old thumbnail is served until the cache entry expires (24 h
 
 ## Related
 
-- [image-store](../components/image-store.md) — owns the files; doesn't notify the thumbnail cache
+- [image-store](../systems/image-store.md) — owns the files; doesn't notify the thumbnail cache

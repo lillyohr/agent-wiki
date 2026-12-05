@@ -15,21 +15,21 @@ installed plugin is what runs.
 
 ```
 FILING.md      how to write and file pages
-wiki/          _index.md (components, hubs, stubs), _log.md, _tags.md, components/, notes/, hubs/
+wiki/          _index.md (systems, hubs, stubs), _log.md, _tags.md, systems/, notes/, hubs/
 plans/         plans, specs and work in progress, one dated file each
 checks/        scripts that standards rules run through their Check line
 user-docs/     documents for a person, written by /wiki:writeup; never cited from wiki/
 scripts/       lint.py (runs on every commit), drift.py (finds pages whose code changed),
                run-checks.py (runs the standards' scripted checks), locate-wiki.py
-_templates/    page shapes; examples/ has a finished note and component page
+_templates/    page shapes; examples/ has a finished note and system page
 ```
 
 **Page types:**
 - `note`: any claim, such as how something works, a gotcha, a decision, a wrong hypothesis, or a
   lookup table. Lives in `notes/`.
 - `procedure`: how to do something. Lives in `notes/`.
-- `component`: a service, module, dependency or team, with one page per repo the wiki spans. Lives
-  in `components/`.
+- `system`: a repo, service, module or external dependency that other parts rely on, with one page
+  per repo the wiki spans. Lives in `systems/`.
 - `hub`: a list of links into one topic. Lives in `hubs/`.
 
 Each page holds one idea and belongs to a concept, never to a ticket. `wiki/hubs/standards.md` lists

@@ -1,7 +1,7 @@
 ---
-title: <the name — a service, module, external dependency, or team>
+title: <the name — a repo, service, module or external dependency>
 description: <what it is and why it's tracked here>
-type: component
+type: system
 tags: [<registered tags only>]
 updatedOn: YYYY-MM-DD
 volatility: fast
@@ -17,17 +17,17 @@ thing they meant.
 
 ## Guarantees
 
-<What other components can rely on from this one. Each is half of a contract — the other half
+<What other systems can rely on from this one. Each is half of a contract — the other half
 lives in whatever page states the matching assumption.>
 
 - <guarantee> — <where it's enforced: file:line>
 
 ## Assumptions
 
-<What this component relies on from others. Link the page describing the other side; if none
+<What this system relies on from others. Link the page describing the other side; if none
 exists, create it as a stub.>
 
-- assumes [other-component](./other-component.md) <does X> — breaks if that changes.
+- assumes [other-system](./other-system.md) <does X> — breaks if that changes.
 
 ## Related
 
