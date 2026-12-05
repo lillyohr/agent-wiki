@@ -50,9 +50,10 @@ what broke last time and the real fix, and contracts between components that no 
 
 ## Where things go
 
-`wiki/` is evergreen and factored by concept, never by ticket or event
-([evergreen notes](https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX)). What one ticket
-teaches about a concept goes on that concept's page, where the next ticket's lessons will join it.
+`wiki/` pages are evergreen: atomic (one idea each), organized by concept rather than by ticket,
+event or source, densely linked, and rewritten as understanding grows so they accumulate across
+work. What one ticket teaches about a concept goes on that concept's page, where the next ticket's
+lessons will join it; a page per ticket would scatter the concept across many pages.
 
 | What | Where |
 | --- | --- |
