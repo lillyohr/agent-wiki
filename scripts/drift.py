@@ -179,7 +179,7 @@ def resolve(repo, sha, ref, context_paths, tags):
     if not cands:
         return None, "not found"
 
-    # a tag like `payments-api` should help match a dir like `PaymentsApi`
+    # a tag like `image-store` should help match a dir like `ImageStore`
     tag_tokens = set()
     for t in tags:
         tag_tokens |= set(t.split("-")) | {t.replace("-", "")}

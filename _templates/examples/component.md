@@ -1,31 +1,34 @@
 ---
-title: ledger-api
-description: The service that owns account balances; what other services can rely on from it
+title: image-store
+description: The service that stores uploaded images; what other parts of the app can rely on from it
 type: component
-tags: [payments, ledger]
+tags: [images]
 updatedOn: 2026-12-02
 volatility: slow
 verifiedOn: 2026-12-02
-repo: acme/ledger-api
+repo: example-org/image-store
 sourceCommit: a81d04b
 ---
 
-# ledger-api
+<!-- Fictional example. The project, paths, commit and claims are made up to show the format. -->
 
-**What it is:** the HTTP service that owns account balances. Every debit and credit in the payments
-system goes through it.
+# image-store
+
+**What it is:** the service that stores uploaded images and serves the originals. Thumbnails are
+generated and cached elsewhere.
 
 ## Guarantees
 
-- A debit either applies fully or not at all — `ledger/Debit.hs:40` wraps it in one transaction.
-- Balances never go negative — `ledger/Debit.hs:52` rejects the debit instead.
+- An upload is either stored completely or not at all — `src/upload.ts:40` writes to a temp path and
+  renames.
+- Image IDs never change, including on replace — `src/replace.ts:12` reuses the existing ID.
 
 ## Assumptions
 
-- assumes callers deduplicate their own retries; `debit` has no idempotency key — breaks for
-  [settle](../notes/settle-is-not-idempotent-under-retry.md), which retries blindly.
+- assumes anything derived from an image watches for replacements; it sends no event on replace —
+  breaks for the [thumbnail cache](../notes/the-thumbnail-cache-is-not-cleared-when-an-image-is-replaced.md).
 
 ## Related
 
-- [settle-is-not-idempotent-under-retry](../notes/settle-is-not-idempotent-under-retry.md) — the
-  caller that breaks the assumption above
+- [the-thumbnail-cache-is-not-cleared-when-an-image-is-replaced](../notes/the-thumbnail-cache-is-not-cleared-when-an-image-is-replaced.md)
+  — the consumer that breaks the assumption above

@@ -1,28 +1,29 @@
 ---
-title: Settle is not idempotent under retry
-description: Why a retried settlement can debit an account twice, and what guards against it
+title: The thumbnail cache is not cleared when an image is replaced
+description: Why a replaced image keeps showing its old thumbnail, and where the cache key comes from
 type: note
-tags: [payments, settlement]
+tags: [images, caching]
 updatedOn: 2026-12-02
 volatility: fast
 verifiedOn: 2026-12-02
-repo: acme/payments
+repo: example-org/example-app
 sourceCommit: 3f9c2e1
 ---
 
-# Settle is not idempotent under retry
+<!-- Fictional example. The project, paths, commit and claims are made up to show the format. -->
 
-**Direct answer:** `payments/Settle.hs:88` debits before it records the settlement, so a retry after
-a timeout between those two steps debits again. Nothing upstream deduplicates retries.
+# The thumbnail cache is not cleared when an image is replaced
 
-- `payments/Settle.hs:88` — `settle` calls `debit` first, then `recordSettlement` at line 104; a
-  crash or timeout between them leaves a debit with no record.
-- `payments/Retry.hs:31` — the retry wrapper re-runs the whole `settle` call; it has no idempotency
-  key.
-- Ruled out: the queue does not redeliver after an ack (`queue/Consumer.hs:57` acks only on
-  success), so the double debit comes from the retry wrapper, not the queue.
-- The design doc says settlement is "exactly once"; the code gives at-least-once.
+**Direct answer:** `src/thumbs/cache.ts:42` keys thumbnails by image ID only, and replacing an image
+keeps its ID, so the old thumbnail is served until the cache entry expires (24 hours).
+
+- `src/thumbs/cache.ts:42` — the key is `thumb:<imageId>:<size>`; no version or content hash.
+- `src/images/replace.ts:18` — `replaceImage` overwrites the file in place and keeps the ID; it
+  never calls `invalidateThumbs`.
+- Ruled out: the CDN is not the cause; `infra/cdn.yaml:9` sets `max-age=60` for thumbnails, far
+  shorter than the staleness seen.
+- The upload design doc says replacing an image "refreshes all derived assets"; the code doesn't.
 
 ## Related
 
-- [ledger-api](../components/ledger-api.md) — owns `debit`; doesn't deduplicate either
+- [image-store](../components/image-store.md) — owns the files; doesn't notify the thumbnail cache

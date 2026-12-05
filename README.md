@@ -12,7 +12,7 @@ code, the gotcha that cost a day, the contracts between components that no singl
 Each wiki is its own clone of this repo.
 
 ```sh
-~/Documents/agent-wiki/scripts/new-wiki.sh payments    # -> ~/Documents/agent-wiki-payments
+~/Documents/agent-wiki/scripts/new-wiki.sh myproject   # -> ~/Documents/agent-wiki-myproject
 ```
 
 That clones it, names the template remote `template` (template fixes arrive with

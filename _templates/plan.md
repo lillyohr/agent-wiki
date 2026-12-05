@@ -1,8 +1,8 @@
 ---
-title: <the work, short — "PROJ-1621 double credit on retry">
+title: <the work, short — "PROJ-123 stale thumbnails after re-upload">
 status: open                  # open | shipped | abandoned
 started: YYYY-MM-DD
-ticket: <PROJ-1621, or omit>
+ticket: <PROJ-123, or omit>
 ---
 
 > Plan as of the dates below. Not verified, and it goes stale fast: re-check any
