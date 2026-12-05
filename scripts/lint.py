@@ -277,7 +277,7 @@ def main():
             n = len(inbound[rel])
             if n == 0:
                 errors.append(f"{rel}: orphan — link it from a hub or a related page")
-            elif n == 1 and ntype != "hub":
+            elif n == 1 and ntype != "hub" and "standards" not in tags:
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")

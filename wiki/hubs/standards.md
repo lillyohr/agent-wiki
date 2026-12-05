@@ -17,7 +17,8 @@ applies to. Where rules may come from: `FILING.md`, "Where it goes".
 
 ## Rules
 
-_None yet._
+- [code-comments-must-justify-themselves](../notes/code-comments-must-justify-themselves.md) — every comment added
+  in a diff is moved, encoded, fixed or deleted; applies to all code
 
 ## Related
 
