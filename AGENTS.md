@@ -37,7 +37,7 @@ agent can find one, judge it from its filename, and stop after the direct answer
 Each records the pages it came from and is regenerated, never patched.
 
 The wiki is private, not a team artifact. Record what a shared wiki would sanitize out: what's still
-not understood, what gets forgotten every time, blunt assessments of code, embarrassing dead ends.
+not understood, what gets forgotten every time, candid assessments of code, dead ends and what they ruled out.
 
 ## What not to write
 
