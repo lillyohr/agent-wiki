@@ -26,7 +26,7 @@ Redrawn: <slug>.md — what changed and why
 Deleted: <slug>.md — why
 ```
 
-Ops: `about`, `work`, `ingest`, `ask`, `audit`, `writeup`. Omit any line
+Ops: `about`, `work`, `ingest`, `ask`, `audit`. Omit any line
 that doesn't apply. `Wanted:` is the intent record — the one thing a page can never tell you.
 
 ---

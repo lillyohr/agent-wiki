@@ -133,7 +133,7 @@ def main():
             t_rel = rel_to_wiki(page["path"], target)
             if t_rel is None:
                 if "user-docs" in target:
-                    where = "user-docs/ — derived and never cited (invariant 8)"
+                    where = "into user-docs/ — saved explanations are derived, never cited"
                 elif "plans/" in target:
                     where = "into plans/ — plans go stale; link from the plan instead"
                 else:
@@ -244,7 +244,7 @@ def main():
             n = len(inbound[rel])
             if n == 0:
                 errors.append(f"{rel}: orphan — link it from a hub or a related page")
-            elif n == 1:
+            elif n == 1 and ntype != "hub":
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")

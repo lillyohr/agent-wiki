@@ -35,7 +35,9 @@ The task: $ARGUMENTS
 5. **Do the task.** With a plan, add a `## Work log` line at each milestone and each dead end.
 
 6. **File after acting** what the work revealed: gotchas hit, claims the code contradicted,
-   mechanisms understood, contracts between components. Each page filed goes under the plan's
+   mechanisms understood, contracts between components. A correction the user gave that should
+   apply to every future change ("we always X", "never Y here") → a rule note citing
+   `user:YYYY-MM-DD`, linked from `standards`. Each page filed goes under the plan's
    `## Produced`. Nothing worth re-deriving → file nothing and say so.
 
 7. **Close the plan** when the work ships or is abandoned:

@@ -1,10 +1,10 @@
 # agent-wiki
 
 A wiki for agents working on a software project, from planning through code: what the work taught,
-recorded so the next session starts ahead. Agents write it and agents read it; it's private to you.
-One wiki per body of work: a service at work, your own project, a repo you contribute to.
+recorded so the next session starts ahead. Agents write it and agents read it; it's private to the
+user. One wiki per body of work: a service at work, a personal project, a repo the user contributes to.
 
-It holds what the code can't tell you: why something is the way it is, where docs contradict the
+It holds what the code can't say: why something is the way it is, where docs contradict the
 code, the gotcha that cost a day, the contracts between components that no single file states.
 
 ## Start a new wiki
@@ -17,7 +17,7 @@ This repo is the template. Never write notes in it.
 
 That clones it, names the template remote `template` (template fixes arrive with
 `git pull template main`), checks that lint passes and the plugin is installed. Then open Claude in
-the new folder and run `/wiki:work` on your first task. The first skill you run asks who you are,
+the new folder and run `/wiki:work` on the first task. The first skill run asks who the user is,
 what the wiki covers and which repos it spans, and writes `ABOUT.md`.
 
 The skills ship as the `wiki` plugin, installed once for every wiki. If it isn't installed:
@@ -33,24 +33,23 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 
 | | |
 | --- | --- |
-| `/wiki:work <task>` | The main loop: plan or build, verify what you lean on, file what it taught. |
-| `/wiki:ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches. |
-| `/wiki:ask <question>` | Answer from the wiki with citations; file durable answers back. |
+| `/wiki:work <task>` | The main loop: plan or build, verify the pages it relies on, file what it taught. |
+| `/wiki:ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches; extract standards from a guide or a "done right" example. |
+| `/wiki:ask <question>` | Answer or explain from the wiki with citations; file durable answers back; save an explanation to `user-docs/` on request. |
 | `/wiki:check [scope]` | Check a change against the `standards` hub, recorded gotchas, and the open plan's `## Done when`. Read-only. |
-| `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what you approve. |
-| `/wiki:writeup <request>` | Turn part of the wiki into a document a person reads start to finish, in `user-docs/`. |
+| `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what the user approves. |
 
-`/wiki:ask` and `/wiki:check` also run when you say "check the wiki" or "check this against the
+`/wiki:ask` and `/wiki:check` also run when the user says "check the wiki" or "check this against the
 wiki" from a code repo; they find the wiki whose component pages claim that repo.
 
 ## Layout
 
 ```
-ABOUT.md     who you are, what this wiki covers, its repos; read first by every agent
+ABOUT.md     who the user is, what this wiki covers, its repos; read first by every agent
 wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
-user-docs/   written for you to read, regenerable
-AGENTS.md    the conventions; agents change it and ABOUT.md only with your OK
+user-docs/   explanations saved for a person to read, regenerable
+AGENTS.md    the conventions; agents change it and ABOUT.md only with the user's OK
 ```
 
 Pages are by concept, never by ticket: a ticket's plan and status live in `plans/`, and what the

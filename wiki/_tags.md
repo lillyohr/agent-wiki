@@ -31,6 +31,7 @@ _None yet. Proposed to the user as the first pages are filed, from the areas `AB
 ## Meta
 
 - meta — the three underscore files
+- standards — the standards hub and the rules it links
 - index
 - log
 - tags

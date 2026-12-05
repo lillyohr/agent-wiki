@@ -6,9 +6,12 @@ allowed-tools: Read, Bash, Grep, Glob, Agent, AskUserQuestion
 
 # check
 
-Scope: $ARGUMENTS (empty → the branch's changes plus uncommitted work).
+The change to check: $ARGUMENTS — a path, a commit range, or a PR number. Empty → the branch's
+changes plus uncommitted work.
 
-Every finding cites the page, rule, or criterion it breaks. Read-only: nothing is written anywhere.
+The rules always come from the wiki's `standards` hub, plus recorded gotchas on the touched code and
+the open plan's `## Done when`. Every finding cites the page, rule, or criterion it breaks.
+Read-only: nothing is written anywhere.
 
 ## Locate the wiki
 
@@ -27,8 +30,9 @@ and `ABOUT.md`, and use absolute paths.
 2. **Load what applies.**
    - **Standards:** `wiki/hubs/standards.md`. Keep entries whose scope matches the diff; list the
      skipped ones in one line. Read each kept page; read external guides at their current version
-     (`git -C <repo> show origin/main:<path>`). No standards hub → say so, offer to create it,
-     continue with gotchas only.
+     (`git -C <repo> show origin/main:<path>`). No rules yet → say so, and that rules come from
+     the user's corrections during `/wiki:work` or from `/wiki:ingest` on a guide or a "done right"
+     example; continue with gotchas and the plan.
    - **Gotchas:** grep the wiki for each touched module, component and symbol; read the notes that
      bear on the change. Skip stubs.
    - **Plan:** an open plan (`grep -l "^status: open" plans/*.md`) whose ticket or slug appears in

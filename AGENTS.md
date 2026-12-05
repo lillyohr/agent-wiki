@@ -29,8 +29,12 @@ wins. Agents edit this file and `ABOUT.md` only after the user agrees to the spe
 
 ## Written for agents, private to the user
 
-Pages are shaped so an agent landing cold can find one, judge it from its filename, and stop after
-the direct answer. `user-docs/` is the layer written for the user; only `/wiki:writeup` writes there.
+Write everything in this repo — pages, plans, `ABOUT.md`, `README.md` — for a new agent with no
+context reading it cold. Refer to the user as "the user", never "you". Pages are shaped so that
+agent can find one, judge it from its filename, and stop after the direct answer.
+
+`user-docs/` is the exception: explanations written for a person, saved there by `/wiki:ask` when
+the user asks to keep one. Each records the pages it came from and is regenerated, never patched.
 
 The wiki is private, not a team artifact. Record what a shared wiki would sanitize out: what's still
 not understood, what gets forgotten every time, blunt assessments of code, embarrassing dead ends.
@@ -61,7 +65,7 @@ teaches about a concept goes on that concept's page, where the next ticket's les
 ABOUT.md       who the user is, what this wiki covers, its repos
 wiki/          _index.md (start here), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work state; not evergreen
-user-docs/     written for the user; never cited from wiki/
+user-docs/     saved explanations for a person; never cited from wiki/
 scripts/       lint.py (0 errors before committing), drift.py (pages whose cited code changed)
 _templates/    one per page type, plus plan.md and about.md
 ```
@@ -125,8 +129,9 @@ document, or the user. On a `procedure`, it's the last date the procedure was ru
 - Code: commit-pinned URLs, `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`. Bare
   `path/File.ext:line` only with `repo` and `sourceCommit` set, and always the full repo path.
 
-**Hubs** appear when a topic has two or more pages, or the user names a topic doc. Every page is
-linked from a hub, or from `_index.md` until its topic has a hub.
+**Hubs** appear when a topic has two or more pages, or the user names a topic doc. The `standards`
+hub is the exception: it ships with the template. Every page is linked from a hub, or from
+`_index.md` until its topic has a hub.
 
 **Decisions before code.** A page sourced `user:YYYY-MM-DD` with no `repo` records a decision. When
 code implementing it lands, check the page against that code and add `repo` and `sourceCommit`;
@@ -152,10 +157,19 @@ records; their durable findings must already live in `wiki/`.
 
 ## Standards
 
-The `standards` hub lists the rules a change must follow: style guides, testing conventions,
+`wiki/hubs/standards.md` lists the rules a change must follow: style, testing conventions,
 checklists, gotchas that amount to rules. One line per entry, saying what it checks and where it
-applies. Linked pages state a rule ("X must Y") and its reason. External guides in a code repo are
-linked by URL. `/wiki:check` enforces exactly this list; correctness review belongs to `/code-review`.
+applies. Linked pages state a rule ("X must Y") and its reason. `/wiki:check` enforces exactly this
+list; correctness review belongs to `/code-review`.
+
+Where rules come from:
+- **The user's corrections during work** ("we always X", "never Y here") → a rule note citing
+  `user:YYYY-MM-DD`, linked from `standards`.
+- **Guides already in a code repo** (CONTRIBUTING, a style doc) → linked by URL, not restated.
+- **An example the user calls "done right"** (a file, a PR) → proposed rules, each approved by the
+  user before filing.
+- **Never** rules inferred from the code alone, and never what a formatter or linter already
+  enforces.
 
 ## Verification
 

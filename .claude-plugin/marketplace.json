@@ -7,7 +7,7 @@
     {
       "name": "wiki",
       "source": "./",
-      "description": "Skills for an agent-wiki code-first wiki: /wiki:work, :ingest, :ask, :check, :audit, :writeup"
+      "description": "Skills for an agent-wiki code-first wiki: /wiki:work, :ingest, :ask, :check, :audit"
     }
   ]
 }

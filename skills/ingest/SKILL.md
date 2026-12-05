@@ -1,6 +1,6 @@
 ---
 name: ingest
-description: Read a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and file what it teaches, citing it by URL. Use when the user hands over a document to learn from. Code goes through /wiki:work instead.
+description: Read a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and file what it teaches, citing it by URL. Also extracts standards from a style guide or from an example the user calls "done right". Use when the user hands over a document to learn from or rules to follow. Other code goes through /wiki:work.
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,14 @@ The document: $ARGUMENTS
    - **Cross-component:** design docs often state contracts between components nowhere else. Link
      both sides.
 
-5. **Nothing new** → no pages; log `Read: <url> — covered by <slug>.md`.
+5. **A guide or a "done right" example** (the user's words, or a style guide, CONTRIBUTING, a
+   file or PR they point at):
+   - A guide that lives in a code repo → link it from `standards` by URL with what it covers; don't
+     restate it.
+   - An example → propose each rule as `rule — where it applies — evidence (file:line)`. Drop any a
+     formatter or linter already enforces. File only the ones the user approves, as rule notes
+     citing `user:YYYY-MM-DD`, each linked from `standards`.
 
-6. **Lint** to 0 errors, commit, report, redrawn pages first.
+6. **Nothing new** → no pages; log `Read: <url> — covered by <slug>.md`.
+
+7. **Lint** to 0 errors, commit, report, redrawn pages first.

@@ -17,7 +17,9 @@ _None yet. One page per service, module, external dependency, or team, in `compo
 
 ## Hubs
 
-_None yet. The first time a topic gets its second page, create a hub in `hubs/` and list it here._
+- [standards](./hubs/standards.md) — the rules a change must follow; what `/wiki:check` enforces.
+
+Other hubs appear when a topic has two or more pages, or the user names a topic doc.
 
 ## Stubs (`status: stub`)
 
