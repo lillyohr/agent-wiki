@@ -81,7 +81,7 @@ def report(root):
     if wiki < plugin:
         print(f"Note: this wiki is at template {show(wiki)}, behind the plugin's {show(plugin)}; the "
               f"skill may expect rules it doesn't have yet. Tell the user, and offer to run "
-              f"`git -C {root} pull --no-rebase`.")
+              f"`git -C {root} pull template main`.")
     else:
         print(f"Note: this wiki is at template {show(wiki)}, ahead of the plugin's {show(plugin)}. Tell "
               f"the user to update the wiki plugin (`claude plugin update wiki@<marketplace>`).")

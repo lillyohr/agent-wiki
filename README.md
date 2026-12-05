@@ -18,16 +18,27 @@ claude plugin marketplace add <path to this repo>
 claude plugin install wiki@agent-wiki-local
 ```
 
-Each clone of this repo is one wiki. To start a wiki, clone the repo, then in the clone:
+Each wiki is its own repo that starts from this template. Name it for what it covers:
 
 ```sh
+git clone --origin template <template-url> agent-wiki-<topic>
+cd agent-wiki-<topic>
+git config pull.rebase false
 pre-commit install
 ```
 
-Then open Claude in the clone and run `/wiki:onboard`. It also registers the wiki, so skills can find
-it from a code repo. For another wiki, make another clone.
+- `--origin template` names the template's remote `template`. The wiki is your repo, and template
+  updates come from `git pull template main`.
+- `pull.rebase false` makes those updates merge into the wiki's history instead of rewriting it.
+- To back up the wiki or use it on several machines, add your own remote:
+  `git remote add origin <your-private-repo>`. Keep that repo private, because the wiki holds
+  candid notes. Without a remote, the wiki stays local.
 
-Get template updates with `git pull --no-rebase`.
+Then open Claude in the wiki and run `/wiki:onboard`. It writes `ABOUT.md` and registers the wiki,
+so skills can find it from a code repo. For another wiki, repeat these steps with a new topic.
+
+Don't use GitHub's "Use this template" button. It makes a repo with no shared history, so you can't
+pull template updates.
 
 ## Skills
 
