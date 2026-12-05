@@ -28,7 +28,6 @@ _None yet. Added during `/onboard` from the areas this wiki actually covers._
 - insight
 - procedure
 - reference
-- question
 - hub
 - component
 

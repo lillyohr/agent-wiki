@@ -13,10 +13,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
+TASKS = ROOT / "tasks"
+TASK_NAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9-]*\.md$")
+TASK_STATUSES = {"open", "shipped", "abandoned"}
 
 FOLDER_TYPES = {
     "components": {"component"},
-    "notes": {"concept", "mechanism", "insight", "procedure", "reference", "question"},
+    "notes": {"concept", "mechanism", "insight", "procedure", "reference"},
     "hubs": {"hub"},
 }
 TYPES = {t for ts in FOLDER_TYPES.values() for t in ts}
@@ -117,7 +120,7 @@ def main():
         }
 
     inbound = {rel: set() for rel in pages}
-    wanted = []
+    stubs = []
 
     # ── links ────────────────────────────────────────────────────────────────
     for rel, page in pages.items():
@@ -129,14 +132,18 @@ def main():
                 continue
             t_rel = rel_to_wiki(page["path"], target)
             if t_rel is None:
-                where = ("user-docs/ — derived and never cited (invariant 8)"
-                         if "user-docs" in target else "outside wiki/")
+                if "user-docs" in target:
+                    where = "user-docs/ — derived and never cited (invariant 8)"
+                elif "tasks/" in target:
+                    where = "into tasks/ — plans go stale; link from the task file instead"
+                else:
+                    where = "outside wiki/"
                 errors.append(f"{rel}: link to {target} points {where}")
             elif t_rel in pages:
                 if t_rel != rel:
                     inbound[t_rel].add(rel)
             else:
-                wanted.append(f"{rel} -> {t_rel}")
+                errors.append(f"{rel}: link to missing page {t_rel} — create it as a stub")
 
     # derivedFrom counts as inbound: a page built on another is reached that way too
     for rel, page in pages.items():
@@ -156,7 +163,8 @@ def main():
             continue
 
         ntype = fm.get("type", "")
-        claim_bearing = ntype in CLAIM_BEARING and not is_meta
+        is_stub = fm.get("status") == "stub"
+        claim_bearing = ntype in CLAIM_BEARING and not is_meta and not is_stub
 
         required = list(BASE_KEYS)
         if claim_bearing:
@@ -182,10 +190,8 @@ def main():
         if not is_meta:
             if not headings or headings[-1] != "Related":
                 errors.append(f"{rel}: `## Related` must be the last section")
-            if ntype == "question" and "Work log" not in headings:
-                errors.append(f"{rel}: question note needs a `## Work log` section")
 
-        if folder in NEEDS_PROVENANCE:
+        if folder in NEEDS_PROVENANCE and not is_stub:
             cited, derived = as_list(fm.get("sources")), as_list(fm.get("derivedFrom"))
             if not cited and not derived and not fm.get("repo"):
                 errors.append(f"{rel}: no provenance — needs `sources`, `derivedFrom`, or `repo`")
@@ -224,8 +230,13 @@ def main():
                         warnings.append(f"{rel}: verified {age}d ago, past the "
                                         f"{budget}d budget for `{volatility}`")
 
-        if fm.get("status") == "draft":
+        status = fm.get("status")
+        if status and status not in {"settled", "draft", "stub"}:
+            errors.append(f"{rel}: unknown status `{status}` (settled | draft | stub)")
+        if status == "draft":
             info.append(f"{rel}: draft")
+        if is_stub:
+            stubs.append(f"{rel}: {fm.get('title', '')}")
 
         if not is_meta:
             n = len(inbound[rel])
@@ -235,7 +246,7 @@ def main():
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")
-        if lines > MAX_LINES and ntype not in {"hub", "reference", "question"}:
+        if lines > MAX_LINES and ntype not in {"hub", "reference"}:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
     # a documented component nothing references is either unused or unintegrated
@@ -251,15 +262,33 @@ def main():
         warnings.append(f"_index.md: over {MAX_INDEX_LINES} lines — time to shard per folder")
 
     errors += check_readme_skills(ROOT)
+    errors += check_tasks()
 
     for label, items in (("ERROR", errors), ("WARN", warnings),
-                         ("WANTED", wanted), ("INFO", info)):
+                         ("STUB", stubs), ("INFO", info)):
         for item in items:
             print(f"{label}: {item}")
 
     print(f"\n{len(pages)} pages — {len(errors)} errors, "
-          f"{len(warnings)} warnings, {len(wanted)} wanted notes (not an error)")
+          f"{len(warnings)} warnings, {len(stubs)} stubs")
     return 1 if errors else 0
+
+
+def check_tasks():
+    """tasks/ files: dated filenames so `ls` sorts them, and a known status."""
+    if not TASKS.is_dir():
+        return []
+    out = []
+    for path in sorted(TASKS.glob("*.md")):
+        rel = f"tasks/{path.name}"
+        if not TASK_NAME_RE.match(path.name):
+            out.append(f"{rel}: name must be YYYY-MM-DD-<ticket-or-slug>.md")
+        fm = frontmatter(path.read_text())
+        if fm is None:
+            out.append(f"{rel}: missing or malformed frontmatter")
+        elif fm.get("status") not in TASK_STATUSES:
+            out.append(f"{rel}: status must be one of {', '.join(sorted(TASK_STATUSES))}")
+    return out
 
 
 def check_readme_skills(root):

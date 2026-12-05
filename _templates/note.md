@@ -1,7 +1,7 @@
 ---
 title: <the claim, as one sentence>
 description: <what question this answers, so an agent can decide whether to open it>
-type: concept | mechanism | insight | reference | question
+type: concept | mechanism | insight | reference
 tags: [<registered tags only — see wiki/_tags.md>]
 updatedOn: YYYY-MM-DD
 volatility: timeless | slow | fast
@@ -10,21 +10,18 @@ sources: [<document URL>]     # or user:YYYY-MM-DD for the user's own decision
 # derivedFrom: [../notes/<slug>.md]   # for notes synthesized from other notes
 # repo: <path or org/repo>            # code notes only
 # sourceCommit: <short sha>           # code notes only; requires repo
-# status: draft                       # omit when settled
+# status: draft | stub                # omit when settled. A stub needs no sources/verifiedOn/volatility
 ---
 
 # <Title>
 
 **Direct answer:** 1–3 sentences stating the claim. A reader should be able to stop here.
 
+<!-- Stub: replace the direct answer and body with what should be added here and what would settle
+it. Title it by the concept or the open question until the claim is known. -->
+
 <Body. Bullets over prose; every sentence states a claim. Link concepts inline where the dependency
 is, instead of re-explaining them.>
-
-## Work log
-
-<!-- type: question only. Delete this section for every other type. -->
-
-- YYYY-MM-DD — did X — outcome
 
 ## Related
 

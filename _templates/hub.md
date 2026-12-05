@@ -13,11 +13,11 @@ updatedOn: YYYY-MM-DD
 ## Pages
 
 - [page](../notes/page.md) — why it matters, one line.
-- [entity](../entities/entity.md) — why it matters, one line.
+- [component](../components/component.md) — why it matters, one line.
 
-## Open questions
+## Stubs
 
-- [question](../notes/question.md) — what's unresolved.
+- [stub](../notes/stub.md) — what's unresolved and would be added.
 
 ## Elsewhere
 

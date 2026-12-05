@@ -1,7 +1,7 @@
 ---
 title: Index — entry point and how to find things
 description: >-
-  Start here. What this wiki covers, the hubs, the open questions, and how to search by tag, type,
+  Start here. What this wiki covers, the hubs, the stubs, and how to search by tag, type,
   and backlink.
 type: hub
 tags: [meta, index]
@@ -23,9 +23,9 @@ _None yet. One page per service, module, external dependency, or team, in `compo
 
 _None yet. The first time a topic gets its second page, create a hub in `hubs/` and list it here._
 
-## Open questions (`type: question`)
+## Stubs (`status: stub`)
 
-_None open._
+_None yet. Pages that should exist but aren't written: `grep -rl "^status: stub" wiki/`._
 
 ## History
 
@@ -43,4 +43,5 @@ ls wiki/components/                    # what's known about what
 scripts/drift.py                             # which pages the code has outrun
 ```
 
-Pages with `status: draft` are unverified. Don't treat them as settled.
+Pages with `status: draft` are unverified, and `status: stub` pages make no claims. Don't treat
+either as settled. In-flight work lives in `../tasks/` (`grep -l "^status: open" tasks/*.md`), not here.

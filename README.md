@@ -45,6 +45,7 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 | `/survey <task>` | The main loop: do work in the codebase, verify what you lean on, file what it taught. |
 | `/ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches. |
 | `/ask <question>` | Answer from the wiki with citations; file durable answers back. |
+| `/check [scope]` | Check a code change against the `standards` hub and recorded gotchas. Read-only. |
 | `/audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what you approve. |
 | `/writeup <request>` | Write a human-readable document into `user-docs/`. The only writer of that folder. |
 
@@ -53,7 +54,8 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 ## Layout
 
 ```
-wiki/           agent-owned pages: components, notes, hubs
+wiki/           agent-owned pages: components, notes, hubs. Evergreen, by concept
+tasks/          plans and work in progress, one dated file each. Goes stale fast
 user-docs/      agent-written, human-read, regenerable
 AGENTS.md       the schema — the only file I write
 ```
@@ -61,6 +63,13 @@ AGENTS.md       the schema — the only file I write
 There is no raw layer. Code lives in its repos, documents live in the systems that own them, and
 nothing is copied here. A note cites the document's URL, and when the document goes out of date the
 note is redrawn or deleted; git holds what it used to say.
+
+**Pages are by concept, never by ticket.** A ticket's plan and status live in `tasks/`; what the
+work taught becomes concept pages in `wiki/`. Plans go stale fast, so nothing in `wiki/` cites
+them. See `AGENTS.md`, "Evergreen by concept, never by ticket".
+
+`/ask` and `/check` also run on their own when you say "check the wiki" or "check this against
+the wiki" from a code repo; they find the wiki whose component pages claim that repo.
 
 This wiki has one reader, which is what lets it hold "I still don't understand why this works."
 `/writeup` exists for anything that has to reach other people.

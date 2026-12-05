@@ -25,7 +25,7 @@ lives in whatever page states the matching assumption.>
 ## Assumptions
 
 <What this component relies on from others. Link the page describing the other side; if none
-exists, that's a wanted note worth writing.>
+exists, create it as a stub.>
 
 - assumes [other-component](./other-component.md) <does X> — breaks if that changes.
 

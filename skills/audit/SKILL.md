@@ -36,8 +36,9 @@ findings are worth it.
    or a component page whose facts disagree with a note that cites it.
 
 4. **Stale claims.** Beyond lint's date arithmetic: a claim citing a document that has since
-   changed, a `fast` claim about something that plainly moves faster than its budget, a `question`
-   whose investigation clearly closed but was never resolved.
+   changed, a `fast` claim about something that plainly moves faster than its budget, an open task
+   file whose work clearly finished but was never marked `shipped` — or whose findings never made
+   it into `wiki/`.
 
 5. **Bloat.** Pages that have drifted out of shape. Keep a specific detail — an edge case, an exact
    name, a `file:line`, an error string — when it supports a claim that will plausibly come up
@@ -49,7 +50,7 @@ findings are worth it.
    - **A ticket woven into the prose.** Rewrite as a present-tense fact.
    - Hedging, throat-clearing, and pages past ~200 lines.
 
-6. **Missing pages.** Wanted notes from lint worth writing now, and **unnamed concepts** — a term
+6. **Missing pages.** Stubs from lint worth filling now, and **unnamed concepts** — a term
    used across several pages with no page of its own. The latter are invisible to lint and usually
    the most useful thing found.
 

@@ -112,14 +112,15 @@ They know what this is. They've forgotten what's in it.
      roughly how many pages hang off it, and when it was last touched.
    - **Where it's thin** — a domain tag with one or two pages, or a hub with no recent activity.
      Not a criticism; it's where the wiki isn't yet load-bearing.
-   - **What's in flight** — open `question` notes, `status: draft` pages, and anything lint flags as
+   - **What's in flight** — open task files (`grep -l "^status: open" tasks/*.md`), stubs and
+     `status: draft` pages, and anything lint flags as
      past its `volatility` budget.
    - **Drift** — `scripts/drift.py` per repo. Picking a codebase back up, the first question is
      which pages the code has outrun.
    - **Last session** — what the final few log entries did, and what they were `Wanted:` for.
 
 3. **Suggest one to three next actions**, each with why now. Prefer finishing what's in flight over
-   starting something: an open question that's gone quiet, a draft that could be settled, a queued
+   starting something: an open task that's gone quiet, a stub worth filling, a draft that could be settled, a queued
    page the code has drifted past. Point at `/audit` if the real answer is "this needs a health check"
    rather than any single action.
 

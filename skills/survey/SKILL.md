@@ -35,19 +35,21 @@ the page gets rewritten.
      silently doing nothing is worse than having none.
    Done when every claim from step 1 is drift-checked or confirmed in code.
 
-3. **Plan.** Ticket work → the ticket's `question` page holds the plan. Create it if absent, write
-   the approach, and append `- YYYY-MM-DD — planned X — next` to its `## Work log`. Untracked work
-   → plan in the chat.
+3. **Plan.** Anything more than a few steps → the plan goes in a task file,
+   `tasks/YYYY-MM-DD-<ticket-or-slug>.md` from `_templates/task.md` (see `AGENTS.md`, "Tasks").
+   Reuse the open one for this work if it exists. Append `- YYYY-MM-DD — planned X — next` to its
+   `## Work log`. A small task → plan in the chat. Never put the plan in `wiki/`.
 
 4. **File before acting.** Anything you now understand that the wiki lacks — including the re-pins
    and redraws from step 2 — gets filed now, per `AGENTS.md`. This protects the understanding if the
    task is interrupted, which is the single most common way it gets lost. Nothing new → step 5.
 
-5. **Do the task.** For ticket work, append a `## Work log` line at each milestone *and each dead
+5. **Do the task.** With a task file, append a `## Work log` line at each milestone *and each dead
    end*. A dead end you don't record is one you'll walk into again.
 
 6. **File after acting.** What doing it revealed: gotchas hit, claims the code contradicted,
-   mechanisms now understood, contracts between components you had to discover, ticket status.
+   mechanisms now understood, contracts between components you had to discover. Each page filed
+   gets a line under the task file's `## Produced`.
    A hypothesis you ruled out is an `insight`, not discarded narrative.
    Ticket shipped → follow "When a ticket ships" in `AGENTS.md`.
    Done when `scripts/lint.py` reports 0 errors and the wiki is committed.

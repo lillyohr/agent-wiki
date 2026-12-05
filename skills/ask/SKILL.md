@@ -1,7 +1,6 @@
 ---
 name: ask
-description: Answer a question from the wiki with citations, and file the answer back when it's durable.
-disable-model-invocation: true
+description: Answer a question from the user's wiki with citations, and file the answer back when it's durable. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", or "look it up in the wiki". Not for reviewing a code change against the wiki (that's /check).
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, AskUserQuestion
 ---
 
@@ -15,6 +14,15 @@ thrown away.
 
 Read `AGENTS.md` before filing anything; its "Filing" section is canonical and is not restated here.
 
+## Locate the wiki
+
+The current directory has `AGENTS.md` and `wiki/_index.md` → that's the wiki. Otherwise you're in a
+code repo: take its top level (`git rev-parse --show-toplevel`) and origin
+(`git remote get-url origin`) and find the component page that claims it:
+`grep -l "^repo:" ~/Documents/*/wiki/components/*.md`, matching `repo:` against the path (with `~`
+expanded) or `org/repo`. One match → use it. Several → ask which. None → ask which wiki; don't
+guess. Use absolute paths into that wiki from here on, and run its scripts from its root.
+
 ## Steps
 
 1. **Orient.** Read `wiki/_index.md` and `_tags.md`. Then find the pages that bear on the
@@ -24,6 +32,7 @@ Read `AGENTS.md` before filing anything; its "Filing" section is canonical and i
 
 2. **Check what you're standing on.** For each claim you're about to assert:
    - `status: draft` → say so in the answer; it is not settled.
+   - `status: stub` → the wiki knows the question, not the answer. Say so; never cite it as support.
    - `verifiedOn` past its `volatility` budget (lint warns) → say the claim is unverified and how
      old it is. Do not quietly present a stale claim as current.
    - A code note with `repo` → `scripts/drift.py <slug>` before relying on it.
@@ -32,8 +41,8 @@ Read `AGENTS.md` before filing anything; its "Filing" section is canonical and i
    (`wiki/notes/<slug>.md`), not by restating its content as if it were yours.
    - The wiki answers it → say so, cite, done.
    - The wiki partly answers it → answer that part, then name the gap precisely.
-   - The wiki doesn't answer it → say that first. Then offer: a web search, a source to clip, or a
-     `question` note to open. Do not fill the gap with unsourced generation and let it read like
+   - The wiki doesn't answer it → say that first. Then offer: a web search, a document to
+     `/ingest`, or a stub recording the open question (a task file if answering it needs a plan). Do not fill the gap with unsourced generation and let it read like
      wiki content.
 
 4. **Decide whether it's durable.** File it back if the answer is something you'd otherwise

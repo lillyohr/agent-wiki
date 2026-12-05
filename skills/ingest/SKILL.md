@@ -30,7 +30,7 @@ restated here.
 
 3. **Refuse to launder an LLM conversation.** Invariant 7: a chat with a model can generate claims,
    not ground them. If it cited something, ingest *that*. If it cited nothing, its claims can still
-   be filed — as `status: draft`, or a `question` note, with what would settle them. The user's own
+   be filed — as `status: draft`, or as a stub naming what would settle them. The user's own
    decisions are the exception: quote them and cite `user:YYYY-MM-DD`.
 
 4. **Read it fully.** Long document → read in chunks; don't work from the first one. Note what

@@ -32,6 +32,43 @@ This wiki earns its place on what the code cannot tell you:
 
 Start empty. Don't pre-build a hub structure before there are notes to put in it.
 
+## Evergreen by concept, never by ticket
+
+`wiki/` follows [evergreen notes](https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX):
+atomic, densely linked, rewritten as understanding changes — and
+[factored by concept](https://notes.andymatuschak.org/z2hQEhqWkdRLL9JUwfawZZx), "rather than by
+author, book, event, project, topic". A page per ticket is a page per event: what one ticket taught
+about a concept ends up stranded in that ticket's page, and the next ticket's lessons about the same
+concept land somewhere else. Nothing accumulates.
+
+So work and knowledge live apart:
+
+| What | Where | Evergreen? |
+| --- | --- | --- |
+| A plan, ticket status, next steps, dead ends in progress | `tasks/` | No — goes stale fast |
+| What the work taught | concept pages in `wiki/` | Yes |
+| That the work happened | `_log.md` entry, with its `Ticket:` line | Append-only record |
+
+There is no per-ticket page type in `wiki/`. A task file links out to the pages its work produced;
+no page in `wiki/` links into `tasks/`.
+
+## Tasks
+
+`tasks/` holds plans and in-flight work state, one file per piece of work, ticketed or not. **Plans
+and task files go stale fast.** A plan records what someone meant to do on the day it was written,
+never what is true. Treat every task file as unverified: re-check any claim in it against the code
+before acting on it, and never cite it from `wiki/` (lint enforces this).
+
+- **Filename:** `YYYY-MM-DD-<ticket-or-slug>.md`, dated by when the work started —
+  `2026-12-02-PROJ-1621-double-credit.md`, `2026-12-02-backend-plan.md`. `ls tasks/` sorts it.
+  Don't rely on file modification times; git doesn't keep them.
+- **Shape:** from `_templates/task.md` — a `status` (`open | shipped | abandoned`), the plan, a
+  dated `## Work log` of milestones and dead ends, and `## Produced` linking the wiki pages the work
+  created or redrew.
+- **Kept, not deleted.** A shipped task stays as a record. Its durable findings must already live in
+  `wiki/` as concept pages; the task file is never where knowledge ends up.
+- `grep -l "^status: open" tasks/*.md` is what's in flight.
+
 ## Write it for one reader
 
 This wiki has exactly one reader: the person whose it is. Nothing here is a team artifact and
@@ -63,8 +100,8 @@ These are load-bearing. Everything after them is detail.
    goes out of date, the claims resting on it are redrawn or deleted, and git holds what they used
    to say.
 7. **An LLM conversation is never a source.** It can generate claims and questions; it cannot ground
-   them. A claim out of one gets real provenance, or is filed `status: draft` or as a `question`
-   note. The user's own stated decision is different: quote their words in the note and cite
+   them. A claim out of one gets real provenance, or is filed `status: draft`, or becomes a stub
+   (§ Stubs) naming what would settle it. The user's own stated decision is different: quote their words in the note and cite
    `sources: [user:YYYY-MM-DD]`.
 8. **`user-docs/` is derived and regenerable.** Only `/writeup` writes there. Nothing in
    `wiki/` may cite it. Enforced by lint.
@@ -77,17 +114,18 @@ These are load-bearing. Everything after them is detail.
 
 ```
 wiki/
-├── _index.md              # entry point: hubs, open questions, how to search
+├── _index.md              # entry point: hubs, stubs, how to search
 ├── _log.md                # append-only, one entry per operation
 ├── _tags.md               # the controlled tag vocabulary
 ├── components/            # type: component — services, modules, dependencies, teams
-├── notes/                 # concept | mechanism | insight | reference | question | procedure
+├── notes/                 # concept | mechanism | insight | reference | procedure
 └── hubs/                  # type: hub — topic entry points
+tasks/                     # plans and in-flight work, YYYY-MM-DD-<slug>.md. Not evergreen; goes stale fast.
 user-docs/                 # agent-authored, human-read, regenerable. Only /writeup writes here.
 scripts/lint.py            # structural lint, offline; 0 errors before committing
 scripts/drift.py           # which pages cite code that has changed
 skills/                    # one directory per skill; `ls skills/` is the list
-_templates/                # note, procedure, component, hub
+_templates/                # note, procedure, component, hub, task
 ```
 
 **There is no raw layer.** Code is already immutable, addressable and diffable by commit;
@@ -106,6 +144,9 @@ doc", "the Haskell notes" — means that topic's hub. New knowledge on the topic
 note linked from that hub, not an addition to the hub's body. No hub for the topic yet → create
 one and link it from `_index.md`.
 
+"Check the wiki for X" or "what does the wiki say about X" is a lookup: `/ask`. "Check this against
+the wiki" or "does this conform" is a review of a change: `/check`.
+
 **Finding things:** `wiki/_index.md` first, then `_tags.md`, then
 `grep -rl "tags:.*<tag>" wiki/`. Backlinks: `grep -rl "](.*/<slug>.md)" wiki/`.
 Backlinks are never stored in frontmatter — a hand-maintained list goes stale.
@@ -120,7 +161,6 @@ Backlinks are never stored in frontmatter — a hand-maintained list goes stale.
 | `insight` | `notes/` | a non-obvious claim, gotcha, or falsification |
 | `procedure` | `notes/` | how to do X: deploy, test against staging, reproduce, roll back |
 | `reference` | `notes/` | a lookup table or file map |
-| `question` | `notes/` | one per ticket or investigation; carries its own `## Work log` |
 | `hub` | `hubs/` | curated entry point into a topic, one line per link on why it matters |
 
 A ruled-out hypothesis is an `insight`, not discarded narrative. "The retry path was not the
@@ -129,16 +169,19 @@ cause" is durable — it saves re-testing.
 **No `decision` type.** An architecture decision is a `concept` or `mechanism` page stating what is
 true now; git holds what it used to say. One history mechanism, not two.
 
+**No `question` type.** A page per ticket or investigation breaks concept orientation
+(§ Evergreen by concept). Work state goes in `tasks/`; an open question about a concept is a stub.
+
 ## Frontmatter
 
 ```yaml
 ---
 title:        # notes: the claim as a sentence. components: the name.
 description:  # what question this answers, so an agent can decide whether to open it
-type:         # component | concept | mechanism | insight | procedure | reference | question | hub
+type:         # component | concept | mechanism | insight | procedure | reference | hub
 tags:         # every tag must be registered in _tags.md
 updatedOn:    # bumped on every edit, for any reason
-status:       # settled | draft          (default settled; omit when settled)
+status:       # settled | draft | stub   (default settled; omit when settled)
 
 # claim-bearing (concept, mechanism, insight, procedure, reference, component):
 volatility:   # timeless | slow | fast
@@ -189,6 +232,7 @@ half-digested. Most of it belongs nowhere.
 | A claim from a document | `notes/` with the document's URL in `sources:` |
 | Why the user was asking | `_log.md`, the `Wanted:` line |
 | A hypothesis ruled out | `notes/` — a falsification is durable |
+| A plan, or the state of work in progress | `tasks/` |
 | How you got there, in order | `_log.md`, or nowhere |
 
 **A PR or a debugging session is never a source.** The code is already the source of truth;
@@ -209,12 +253,12 @@ Canonical. `/survey`, `/ingest`, `/ask` and `/audit` run it; none of them restat
    true now. Extended page → fold the claim in. New idea → a new page from `_templates/`. Code
    citations get `repo` + a commit-pinned URL or `sourceCommit`.
 5. **Cross-component pass.** When a claim states what one component assumes, expects, or relies on
-   from another, link the page describing the other side. No such page → that's a wanted note worth
-   writing. State what transfers, falsifiably: *if that changes, this breaks.*
+   from another, link the page describing the other side. No such page → create it as a stub. State what transfers, falsifiably: *if that changes, this breaks.*
 6. **Update the neighbourhood.** Reciprocal `## Related` links. Re-read each neighbour's `title` and
    `description`. Link every new page from a hub. Bump `updatedOn`; bump `verifiedOn` only where
    you re-checked.
-7. **Log it.** One `_log.md` entry. Open `question` note → also a line in its `## Work log`.
+7. **Log it.** One `_log.md` entry. Work with an open task file → also a line in its `## Work log`,
+   and the new or redrawn pages under its `## Produced`.
 8. **Lint.** `scripts/lint.py`, 0 errors.
 9. **Report.** Every file changed, one bullet, redrawn pages first.
 
@@ -267,27 +311,59 @@ broken deploy, so this is not optional.
   else. Link concepts inline where the dependency is.
 - **End with `## Related`** — `[slug](../notes/slug.md) — why to follow it`.
 - **Grep before writing.** Extend a page only when it's the same claim.
-- **Size.** Past ~200 lines, check whether it holds two ideas. Hubs, references, questions and
-  sources can be longer.
+- **Size.** Past ~200 lines, check whether it holds two ideas. Hubs and references can be longer.
 
 ## Linking
 
 - **Between pages:** relative markdown, `[text](../notes/slug.md)`. Never `[[wikilinks]]`. Links
   stay inside `wiki/`.
-- **A link to a page that doesn't exist yet is a wanted note.** Allowed, listed by lint, and it
-  marks ground worth covering.
+- **Every link resolves.** A page worth linking to is worth creating: if the content isn't known
+  yet, create it as a stub (§ Stubs). Lint errors on a link to a missing page.
+- **Never link into `tasks/` or `user-docs/`.** Links go the other way: a task file links to the
+  pages its work produced.
 - **To code:** a commit-pinned URL,
   `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`. Bare `path/File.ext:line` is
   allowed only when `repo` and `sourceCommit` are set. Write the full repo path — `drift.py` cannot
   track a bare basename.
+
+## Stubs
+
+A stub is a page that should exist but whose content isn't known yet: `status: stub`, created from
+the normal template. Its title is the concept or the open question ("Why settle retries twice"),
+and its body says what should be added and what would settle it. A stub makes no claims, so it
+needs no provenance or `verifiedOn`.
+
+- **Stubs are not evidence.** Never cite one as support for a claim.
+- **Create one instead of a dangling link**, and link it from where the question came up and from
+  a hub, like any page. It's trackable: `grep -rl "^status: stub" wiki/`, and lint lists them.
+- **Filling one** is ordinary filing: retitle it to the claim, replace the body, drop `status`.
+- A question that needs a plan and steps to answer is work, not a page: it gets a task file, which
+  links to the stub; never the reverse.
+
+## Standards and `/check`
+
+The `standards` hub (`wiki/hubs/standards.md`) is the rule set a change must conform to: style
+guides, testing conventions, change checklists, and gotchas that amount to rules. `/check` reads it
+and checks a diff against every entry that applies. It is the only list `/check` enforces, so a rule
+that isn't linked from it isn't checked.
+
+- **One line per entry**, saying what it checks and which files or areas it applies to, so `/check`
+  can skip entries a diff doesn't touch.
+- **Rule-shaped pages.** A page linked from `standards` states a rule ("X must Y") with the reason.
+  It can also sit under a topic hub — `haskell` explains, `standards` enforces.
+- **External sources** — a style skill or guide that lives in the code repo itself — are linked by
+  URL with the path, and `/check` reads their current version from the repo, not a pinned one.
+- No `standards` hub yet → `/check` says so and offers to create it; it doesn't invent rules.
+
+Correctness review is not the wiki's job: use Claude Code's own `/code-review`.
 
 ## When a ticket ships
 
 1. Rewrite each finding still true after the fix as a present-tense fact. Keep the durable
    insights; drop the "proposed fix" parts.
 2. Delete findings the fix made obsolete. Git holds the history.
-3. Delete the `question` note, or cut it to durable content and retype it as `hub` if the topic
-   stays active.
+3. Set the task file's `status: shipped` and list every page the work produced under `## Produced`.
+   The file stays as a record; check nothing durable lives only there.
 4. Add a `_log.md` entry.
 
 ## Style
