@@ -12,10 +12,18 @@ Scope: $ARGUMENTS (a tag, a hub, or empty for the whole wiki).
 
 Lint checks structure. This reads for meaning. Report first; fix only what the user picks.
 
+## Locate the wiki
+
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
+`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+
 ## Find
 
-1. **Drift, then lint.** `python3 scripts/drift.py`, grouped by repo; an unreadable repo (exit 2) is the top
-   finding. Then `python3 scripts/lint.py` errors and warnings verbatim.
+1. **Drift, then lint.** `python3 <wiki>/scripts/drift.py`, grouped by repo; an unreadable repo (exit 2) is the top
+   finding. Then `python3 <wiki>/scripts/lint.py` errors and warnings verbatim.
 
 2. **Scope.** A tag or hub → its pages plus direct neighbours. Empty → `_index.md`, every hub, and
    pages touched in the last 20 `_log.md` entries. Say what you didn't cover.

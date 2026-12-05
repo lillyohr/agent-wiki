@@ -18,9 +18,13 @@ Read-only: nothing is written anywhere.
 ## Locate the wiki
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
-path, or what to ask the user. Then read that wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths
-into it, and run its own scripts: `python3 <wiki>/scripts/drift.py <slug>…`. Run from inside the
-wiki → ask which code repo to check. Read the "Where it goes" section of the wiki's `FILING.md` (standards, plans, stubs).
+path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
+`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+
+Run from inside the wiki → ask which code repo to check. Read the "Where it goes" section of
+`<wiki>/FILING.md` (standards, plans, stubs).
 
 ## Steps
 

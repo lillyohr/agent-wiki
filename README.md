@@ -34,20 +34,23 @@ arrive with `git pull template main`.
 | `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what the user approves. |
 
 `/wiki:ask`, `/wiki:check` and `/wiki:writeup` also run when the user says "check the wiki", "check
-this against the wiki", or "write this up"; from a code repo, `ask` and `check` find the wiki whose
-component pages claim that repo.
+this against the wiki", or "write this up". Every skill works from a code repo too: it finds the wiki whose
+component pages claim that repo, and notes when the wiki is behind the plugin.
 
 Lint runs on every commit through pre-commit.
 
 ## Layout
 
 ```
-ABOUT.md     who the user is, what this wiki covers, its repos; read first by every agent
+AGENTS.md    what agents read first: where things are and how far to trust them
+FILING.md    the rules and procedure for writing
+ABOUT.md     who the user is, what this wiki covers, its repos (created on first use)
 wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
 user-docs/   documents for a person to read, by /wiki:writeup; regenerable
-AGENTS.md    the conventions; agents change it and ABOUT.md only with the user's OK
-FILING.md    how pages are written and filed
+skills/      the wiki plugin's skills
+scripts/     lint.py, drift.py, locate-wiki.py, new-wiki.sh
+_templates/  page shapes, with finished examples in examples/
 evals/       trigger tests for the skills: claude plugin eval . (results/ is gitignored)
 ```
 

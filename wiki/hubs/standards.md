@@ -13,9 +13,7 @@ updatedOn: 2026-12-02
 **Start here if:** checking a change, or recording a rule the user stated.
 
 One line per entry: the rule page or external guide, what it checks, and which files or areas it
-applies to. Sources: the user's corrections, guides in the code repo (linked by URL), and rules
-the user approved from a "done right" example. Never rules inferred from code alone, and never
-what a formatter or linter already enforces.
+applies to. Where rules may come from: `FILING.md`, "Where it goes".
 
 ## Rules
 

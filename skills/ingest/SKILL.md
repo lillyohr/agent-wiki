@@ -3,11 +3,20 @@ name: ingest
 description: Read a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and file what it teaches, citing it by URL. Also extracts standards from a style guide or from an example the user calls "done right". Use when the user hands over a document to learn from or rules to follow. Other code goes through /wiki:work.
 argument-hint: "<url, file, or pasted text>"
 disable-model-invocation: true
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
 ---
 
 # ingest
 
 The document: $ARGUMENTS
+
+## Locate the wiki
+
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
+`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
 
 ## Steps
 
@@ -31,8 +40,8 @@ The document: $ARGUMENTS
    file or PR they point at):
    - A guide that lives in a code repo → link it from `standards` by URL with what it covers; don't
      restate it.
-   - An example → propose each rule as `rule — where it applies — evidence (file:line)`. Drop any a
-     formatter or linter already enforces. File only the ones the user approves, as rule notes
+   - An example → propose each rule as `rule — where it applies — evidence (file:line)`. Keep only rules
+     `FILING.md` allows. File only the ones the user approves, as rule notes
      from `_templates/rule.md` citing `user:YYYY-MM-DD`, each linked from `standards`.
 
 6. **Nothing new** → no pages; log `Read: <url> — covered by <slug>.md`.

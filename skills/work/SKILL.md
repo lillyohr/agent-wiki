@@ -3,11 +3,24 @@ name: work
 description: Do a task — planning or code — in a project this wiki covers. Reads the relevant pages, verifies the ones the task relies on, plans in plans/, does the work, then files what it taught.
 argument-hint: "<task>"
 disable-model-invocation: true
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Bash(python3 */scripts/drift.py*), Bash(python3 */scripts/lint.py*), Bash(git -C * add *), Bash(git -C * commit *)
 ---
 
 # work
 
 The task: $ARGUMENTS
+
+## Locate the wiki
+
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints: the wiki's
+path (`<wiki>` below), a note if the wiki is behind the plugin, or what to ask the user. Read
+`<wiki>/AGENTS.md` and `<wiki>/ABOUT.md`. Every wiki path in this skill (`wiki/`, `plans/`,
+`FILING.md`, `_templates/`) is relative to `<wiki>`; run its scripts as
+`python3 <wiki>/scripts/<name>.py` and commit with `git -C <wiki>`.
+
+The task happens in a code repo: the current directory when run from one. Started inside the wiki
+and the task touches code → ask which repo, then read that repo's own `CLAUDE.md` / `AGENTS.md`
+before working in it.
 
 ## Steps
 
@@ -43,5 +56,5 @@ The task: $ARGUMENTS
    - `status: shipped` (or `abandoned`), `## Produced` complete, nothing durable left only in the
      plan.
 
-8. **Lint** to 0 errors, commit, and **report**: the task outcome, then every wiki file changed, one
+8. **Lint** to 0 errors, commit with `git -C <wiki>`, and **report**: the task outcome, then every wiki file changed, one
    bullet each, redrawn pages first.
