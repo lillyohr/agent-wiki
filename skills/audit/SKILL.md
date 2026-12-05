@@ -10,6 +10,7 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read
 Scope: $ARGUMENTS (a tag, a hub, or nothing for the whole wiki).
 
 Lint checks structure. This skill checks meaning. Report first. Then fix only what the user chooses.
+Ignore any note from `locate-wiki.py` suggesting an audit; this is the audit.
 
 ## Find the wiki
 
@@ -71,7 +72,9 @@ before you report it.
 ## What I'd do first     <- one to three items
 ```
 
-Leave out empty sections. Then ask which findings to fix.
+Leave out empty sections. Then ask which findings to fix. If the user picks none, still log
+`## [date] audit | <scope>` with a `Wanted:` line, and commit. The log entry is what resets the
+reminder to audit.
 
 ## Fix
 
