@@ -16,7 +16,7 @@ Read-only: nothing is written anywhere.
 
 ## Locate the wiki
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki` prints the wiki covering the current directory
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` prints the wiki covering the current directory
 (exit 0). Exit 3 → it printed several: ask which. Exit 4 → none: ask the user which wiki. Run from inside the wiki → ask which code repo to check. Read that
 wiki's `AGENTS.md` and `ABOUT.md`, use absolute paths into it, and run its scripts as
 `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/<lint.py|drift.py> --wiki <wiki>`.

@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 """Print the root of the wiki that covers the current directory.
 
 Inside a wiki → that wiki. Inside a code repo → every wiki with a component page whose `repo:`
 matches the repo's path or its origin's org/repo. Wikis are looked for under WIKI_HOME
 (default ~/Documents), one level down; folders with `-old` in their name are skipped.
 
-Usage: locate-wiki [dir]
+Usage: python3 scripts/locate-wiki.py [dir]
 Exit:  0 one wiki printed · 3 several printed, one per line · 4 none found
 """
 import os
