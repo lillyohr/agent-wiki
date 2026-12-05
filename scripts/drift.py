@@ -72,7 +72,7 @@ def frontmatter(text):
         for line in text[4:text.find("\n---", 4)].splitlines():
             m = re.match(r"^([A-Za-z]+):\s*(.*)$", line)
             if m:
-                fm[m.group(1)] = m.group(2).strip()
+                fm[m.group(1)] = re.sub(r"\s+#.*$", "", m.group(2)).strip()
     return fm
 
 

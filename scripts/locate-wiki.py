@@ -109,7 +109,7 @@ def main(argv):
             found = REPO_RE.search(page.read_text())
             if not found:
                 continue
-            declared = found.group(1).strip("'\"")
+            declared = re.sub(r"\s+#.*$", "", found.group(1)).strip("'\"")
             as_path = Path(declared).expanduser()
             if (top and as_path.is_absolute() and as_path.resolve() == Path(top).resolve()) \
                     or (origin and declared.lower() == origin):
