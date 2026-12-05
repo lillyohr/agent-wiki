@@ -34,6 +34,7 @@ SOURCE_RE = re.compile(r"^(https?://\S+|user:\d{4}-\d{2}-\d{2})$")
 VOLATILITY_BUDGET = {"timeless": None, "slow": 365, "fast": 90}
 PROCEDURE_BUDGET = 90
 MAX_LINES = 200
+MAX_RULE_LINES = 50
 MAX_INDEX_LINES = 300
 BARE_REF_RE = re.compile(r"(?<![\w/.-])[\w-]+(?:/[\w.-]+)*\.[a-z]{1,5}:\d+")
 
@@ -281,7 +282,10 @@ def main():
                 warnings.append(f"{rel}: only 1 inbound link ({next(iter(inbound[rel]))})")
 
         lines = text.count("\n")
-        if lines > MAX_LINES and ntype != "hub" and "|" not in text:
+        if "standards" in tags and ntype == "note" and lines > MAX_RULE_LINES:
+            warnings.append(f"{rel}: rule is {lines} lines, over {MAX_RULE_LINES} — split it, or move the "
+                            f"explanation to a note on its topic hub")
+        elif lines > MAX_LINES and ntype != "hub" and "|" not in text:
             warnings.append(f"{rel}: {lines} lines — check whether it holds two ideas")
 
     # a documented system nothing references is either unused or unintegrated

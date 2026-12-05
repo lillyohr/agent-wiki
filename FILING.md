@@ -63,11 +63,14 @@ examples. The top of `wiki/_log.md` shows the log format.
   broken. The command can live in the code repo or in the wiki's `checks/` folder. Only rules that
   no command can check are left to judgment. Rules come from three places:
   - the user's corrections during work (cite `user:YYYY-MM-DD`);
-  - guides already in a code repo (link them by URL; don't copy them);
+  - guides already in a code repo: link the guide from its topic hub for reference, and turn only
+    the parts the user wants enforced into rule notes, each citing the guide section;
   - examples the user calls "done right" (the user approves each proposed rule).
 
-  Never write a rule that you inferred from the code alone, or one that a formatter or linter
-  already enforces.
+  Keep each rule short enough to read at once: one sentence for the rule, its scope, what to do in
+  each case, and one line on why. A rule that needs a long explanation is probably two rules, or
+  its explanation belongs in a note on the topic hub. Never write a rule that you inferred from the
+  code alone, or one that a formatter or linter already enforces.
 - **Decisions made before the code exists:** when the code for a decision arrives, check the page
   against it and add `repo` and `sourceCommit`. If the code is deliberately different, rewrite the
   page.

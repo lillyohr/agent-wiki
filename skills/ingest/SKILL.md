@@ -40,11 +40,13 @@ else you can't source goes in as `status: draft`, or as a stub.
 
 5. **If it's a style guide or a "done right" example** (a guide, CONTRIBUTING, or a file or PR the
    user points to):
-   - For a guide in a code repo, link it from the `standards` hub by URL, with what it covers. Don't
-     copy it.
+   - For a guide in a code repo, link it from its topic hub by URL, with what it covers. Don't copy
+     it, and don't link the whole guide from `standards`. Propose the few rules from it that the
+     user wants enforced, each citing the guide section.
    - For an example, propose each rule as `rule — where it applies — evidence (file:line)`. Keep
      only rules that `FILING.md` allows. File only the rules the user approves. Start each from
-     `_templates/rule.md`, cite `user:YYYY-MM-DD`, and link it from the `standards` hub.
+     `_templates/rule.md`, cite `user:YYYY-MM-DD` (and the guide's URL), keep it short, and link
+     it from the `standards` hub and its topic hub.
 
 6. **If it taught nothing new**, file no pages. Log `Read: <url> — covered by <slug>.md`.
 
