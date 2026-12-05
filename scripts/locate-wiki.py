@@ -2,7 +2,7 @@
 
 Inside a wiki → that wiki. Inside a code repo → every registered wiki with a component page whose
 `repo:` matches the repo's path or its origin's org/repo. Wikis are registered in REGISTRY, one
-absolute path per line; new-wiki.sh and /wiki:onboard add them.
+absolute path per line; /wiki:onboard adds them.
 
 Usage: python3 scripts/locate-wiki.py [dir]
        python3 scripts/locate-wiki.py --register <wiki>
@@ -81,7 +81,7 @@ def report(root):
     if wiki < plugin:
         print(f"Note: this wiki is at template {show(wiki)}, behind the plugin's {show(plugin)}; the "
               f"skill may expect rules it doesn't have yet. Tell the user, and offer to run "
-              f"`git -C {root} pull template main`.")
+              f"`git -C {root} pull --no-rebase`.")
     else:
         print(f"Note: this wiki is at template {show(wiki)}, ahead of the plugin's {show(plugin)}. Tell "
               f"the user to update the wiki plugin (`claude plugin update wiki@<marketplace>`).")

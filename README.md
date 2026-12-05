@@ -18,17 +18,16 @@ claude plugin marketplace add <path to this repo>
 claude plugin install wiki@agent-wiki-local
 ```
 
-This repo is a template, and every clone of it is a wiki. Choose one way to start:
+Each clone of this repo is one wiki. To start a wiki, clone the repo, then in the clone:
 
-- **Use this clone as the wiki.** Run `pre-commit install` here. Then open Claude in this folder and
-  run `/wiki:onboard`, which also registers the wiki. Get template updates with `git pull`.
-- **Make a new wiki from this clone.** Run `scripts/new-wiki.sh myproject`. It creates
-  `../agent-wiki-myproject`, installs the pre-commit hook, and registers the wiki. Then open Claude
-  in the new folder and run `/wiki:onboard`. Get template updates with `git pull template main` in
-  the new wiki.
+```sh
+pre-commit install
+```
 
-`new-wiki.sh` copies everything in the clone it runs from. Run it only from a clone that has no
-pages of its own; otherwise each new wiki starts with those pages.
+Then open Claude in the clone and run `/wiki:onboard`. It also registers the wiki, so skills can find
+it from a code repo. For another wiki, make another clone.
+
+Get template updates with `git pull --no-rebase`.
 
 ## Skills
 
@@ -60,7 +59,7 @@ wiki/        pages written by agents, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; they go out of date
 user-docs/   documents for a person to read, written by /wiki:writeup
 skills/      the skills in the wiki plugin
-scripts/     lint.py, drift.py, locate-wiki.py, new-wiki.sh
+scripts/     lint.py, drift.py, locate-wiki.py
 _templates/  page shapes, with finished examples in examples/
 ```
 
