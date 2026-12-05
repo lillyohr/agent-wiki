@@ -15,7 +15,7 @@ Agents edit this file and `ABOUT.md` only after the user agrees to the specific 
 ```
 ABOUT.md       who the user is, what this wiki covers, its repos
 FILING.md      how to write and file pages
-wiki/          _index.md (start here; how to search), _log.md, _tags.md, components/, notes/, hubs/
+wiki/          _index.md (components, hubs, stubs), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work in progress, one dated file each
 user-docs/     documents written for a person by /wiki:writeup; never cited from wiki/
 scripts/       lint.py (runs on commit), drift.py (pages whose cited code changed), locate-wiki.py
@@ -31,6 +31,17 @@ rules a change must follow; `/wiki:check` enforces exactly that list.
 **How the user refers to it.** "The wiki" means `wiki/`. "The testing doc" or "the Haskell notes"
 means that topic's hub. "Check the wiki for X" is a lookup (`/wiki:ask`); "check this against the
 wiki" reviews a change (`/wiki:check`).
+
+## Looking things up
+
+Filenames state their claim, prefixed with the subsystem when it scopes it, so decide what to open
+from the name: `ls wiki/notes/`. Then:
+
+- `_index.md` and the hubs, following links
+- `grep -rl "tags:.*<tag>" wiki/` by tag, `grep -ril "<term>" wiki/` by keyword
+- `grep -rl "](.*/<slug>.md)" wiki/` for backlinks (never stored in frontmatter)
+- `grep "^## \[" wiki/_log.md | tail -5` for recent work
+- `grep -l "^status: open" plans/*.md` for work in progress
 
 ## How far to trust what you read
 

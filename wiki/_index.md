@@ -1,7 +1,7 @@
 ---
 title: Index — entry point and how to find things
 description: >-
-  Start here. The components, hubs and stubs, and how to search by tag, type, and backlink.
+  The components, hubs and stubs. How to look things up is in AGENTS.md.
 type: hub
 tags: [meta, index]
 updatedOn: 2026-09-26
@@ -28,17 +28,3 @@ _None yet. Pages that should exist but aren't written: `grep -rl "^status: stub"
 - [_log](./_log.md) — every operation, newest at the bottom.
 - [_tags](./_tags.md) — the registered tags.
 
-## Finding things
-
-```sh
-grep -rl "tags:.*<tag>" wiki/          # by tag
-grep -ril "<term>" wiki/               # by keyword
-grep -rl "^type: procedure" wiki/      # by type
-grep -rl "](.*/<slug>.md)" wiki/       # backlinks
-grep "^## \[" wiki/_log.md | tail -5   # recent operations
-ls wiki/components/                    # what's known about what
-python3 scripts/drift.py               # which pages the code has outrun
-```
-
-Pages with `status: draft` are unverified, and `status: stub` pages make no claims. Don't treat
-either as settled. In-flight work lives in `../plans/` (`grep -l "^status: open" plans/*.md`), not here.

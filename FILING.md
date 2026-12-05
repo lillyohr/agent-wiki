@@ -122,6 +122,7 @@ a skill.
 
 **Linking:**
 - Between pages: relative links, `[text](../notes/slug.md)`. No `[[wikilinks]]`.
+- Don't store backlinks in frontmatter; a hand-maintained list goes stale. They're found by grep.
 - Every link resolves; a page worth linking is worth creating, as a stub if need be.
 - Pages in `wiki/` never link into `plans/` or `user-docs/`.
 - Code: commit-pinned URLs, `https://github.com/<org>/<repo>/blob/<commit>/<path>#L<line>`. Bare
