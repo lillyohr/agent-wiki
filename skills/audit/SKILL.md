@@ -35,13 +35,18 @@ is the wiki's path, `<wiki>` below.
    page; pasted code instead of a citation; a ticket woven into prose; hedging; past ~200 lines.
    Keep specific details (an edge case, an exact name, a `file:line`) that support a claim.
 
-6. **Missing:** stubs worth filling now, and unnamed concepts — a term used across several pages
+6. **Derivable from code:** pages that mostly restate how the code works, with no why, gotcha,
+   contract or decision an agent couldn't get from reading the code in a minute or two. Propose
+   trimming each to its non-derivable core, or deleting it. A short page that is the entry point to
+   a tricky area, linking its gotchas and contracts, stays.
+
+7. **Missing:** stubs worth filling now, and unnamed concepts — a term used across several pages
    with no page of its own. These are invisible to lint and usually the best finding.
 
-7. **Cross-domain:** notes whose links stay inside one domain that have a structural analogue in
+8. **Cross-domain:** notes whose links stay inside one domain that have a structural analogue in
    another. State what transfers, falsifiably; "both involve feedback loops" is noise.
 
-Large scope → one read-only subagent per hub for steps 3–6; verify every finding
+Large scope → one read-only subagent per hub for steps 3–7; verify every finding
 before reporting it.
 
 ## Report
@@ -52,6 +57,7 @@ before reporting it.
 ## Contradictions        <- a.md says X / b.md says Y — what would settle it
 ## Stale                 <- page — claim — why suspect — what to check
 ## Bloat                 <- page — trim | split — what kind
+## Derivable from code   <- page — what's derivable — trim to <core> | delete
 ## Missing pages         <- concept — used in a.md, b.md; no page
 ## Cross-domain          <- a.md ↔ b.md — what transfers
 ## What I'd do first     <- one to three items
@@ -62,7 +68,8 @@ Omit empty sections, then ask which findings to fix.
 ## Fix
 
 - Contradictions and stale claims → re-check the source, then file per `FILING.md`.
-- Trim → keep the claims, replace pasted code with citations. Split → second claim to a new page,
+- Trim → keep the claims, replace pasted code with citations. Derivable → cut to what the code
+  can't say, or delete the page and repoint its inbound links. Split → second claim to a new page,
   linked both ways and from a hub.
 - Pruning alone never bumps `verifiedOn`.
 - Lint to 0 errors, log one `audit` entry (`Redrawn:` / `New:` / `Deleted:`), commit, report.

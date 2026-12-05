@@ -69,7 +69,9 @@ Read this before writing or changing any page, plan, or `ABOUT.md`. Page shapes 
 `/wiki:work`, `/wiki:ingest`, `/wiki:ask` and `/wiki:audit` run it; so does any agent filing outside
 a skill.
 
-1. **Name the claims.** One line each, atomic, present tense.
+1. **Name the claims.** One line each, atomic, present tense. For each, ask: could an agent get
+   this by reading the cited code in a minute or two? Yes → don't file it. Gotchas and ruled-out
+   hypotheses are the exception: they only look derivable once you know them.
 2. **Find the neighbours.** `_index.md`, hubs, grep. Read every page on the same concept,
    component, or code path; mark each claim as extending, contradicting, or untouched.
 3. **Contradiction pass.** Name every page each claim makes false, and any doc touching the claim
