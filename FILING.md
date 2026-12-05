@@ -126,7 +126,9 @@ write it, link it, log it, then lint and commit.
 - **The title is the claim, as a sentence, not a topic:** "The config is read once at startup, so
   changes need a restart", not "Config".
 - **The filename is the title in kebab-case.** If the claim is about one subsystem, start with that
-  subsystem's name: `config-is-read-once-at-startup.md`.
+  subsystem's domain tag from `wiki/_tags.md`, spelled exactly: `config-is-read-once-at-startup.md`,
+  or `intl-wires-returns-arrive-as-inbound-wires.md` when `intl-wires` is a domain tag. Lint rejects
+  a prefix that `_tags.md` lists as a rejected spelling.
 - **Answer first.** State the claim in the first 1–3 sentences, so that a reader can stop there.
 - **Cite the source right after each claim it backs:** `file:line` or a commit-pinned URL for code,
   a URL for a document, `user:YYYY-MM-DD` for the user's decision. drift can check a cited claim,

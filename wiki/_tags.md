@@ -11,7 +11,9 @@ updatedOn: 2026-09-26
 # Tags
 
 Lowercase kebab-case, one per line as `- <tag>` under any `##` section; lint rejects any tag in use
-that isn't listed. Note rejected aliases inline (`- auth — not: authn, auth-service`).
+that isn't listed. List rejected spellings after `not:` (`- auth — sign-in, not: authn, auth-service`).
+Domain tags are also the filename prefixes for pages about one subsystem, and lint rejects a page
+whose tag or filename prefix uses a rejected spelling.
 
 ## Domains
 

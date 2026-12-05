@@ -86,11 +86,12 @@ def rel_to_wiki(base, target):
 
 
 def load_tag_registry():
-    """Return (all_tags, domain_tags). Domain tags are the subject vocabulary, not types or meta."""
+    """Return (all_tags, domain_tags, aliases). Domain tags are the subject vocabulary, not types or
+    meta. aliases maps each rejected spelling (`- tag — not: a, b`) to its registered tag."""
     path = WIKI / "_tags.md"
     if not path.exists():
-        return None, set()
-    all_tags, domains, section = set(), set(), None
+        return None, set(), {}
+    all_tags, domains, aliases, section = set(), set(), {}, None
     for line in strip_fences(path.read_text()).splitlines():
         if line.startswith("## "):
             section = line[3:].strip().lower()
@@ -99,12 +100,36 @@ def load_tag_registry():
             all_tags.add(m.group(1))
             if section == "domains":
                 domains.add(m.group(1))
-    return all_tags, domains
+            rejected = re.search(r"\bnot:\s*(.+)$", line)
+            if rejected:
+                for alias in re.split(r"[,\s]+", rejected.group(1).strip()):
+                    if re.fullmatch(r"[a-z0-9][a-z0-9-]*", alias):
+                        aliases[alias] = m.group(1)
+    return all_tags, domains, aliases
+
+
+def check_prefix(stem, domains, aliases):
+    """A filename's subsystem prefix must be a registered domain tag, spelled exactly."""
+    for alias in sorted(aliases, key=len, reverse=True):
+        if stem == alias or stem.startswith(alias + "-"):
+            fixed = aliases[alias] + stem[len(alias):]
+            return "error", (f"filename starts with `{alias}`, a rejected spelling of `{aliases[alias]}` — "
+                             f"rename to {fixed}.md")
+    if any(stem == d or stem.startswith(d + "-") for d in domains):
+        return None
+    tokens = stem.split("-")
+    for n in range(1, min(3, len(tokens)) + 1):
+        prefix = "-".join(tokens[:n])
+        for domain in domains:
+            if prefix != domain and difflib.SequenceMatcher(None, prefix, domain).ratio() >= 0.85:
+                return "warn", (f"filename starts with `{prefix}`, close to the domain tag `{domain}` — use "
+                                f"`{domain}-` if the page is about that subsystem")
+    return None
 
 
 def main():
     errors, warnings, info = [], [], []
-    registry, domain_tags = load_tag_registry()
+    registry, domain_tags, aliases = load_tag_registry()
     if registry is None:
         print("ERROR: wiki/_tags.md is missing — the tag registry is required")
         return 1
@@ -183,8 +208,15 @@ def main():
             errors.append(f"{rel}: type `{ntype}` doesn't belong in {folder}/ (allowed: {allowed})")
 
         tags = as_list(fm.get("tags"))
+        if not is_meta:
+            found = check_prefix(path.stem, domain_tags, aliases)
+            if found:
+                (errors if found[0] == "error" else warnings).append(f"{rel}: {found[1]}")
+
         for tag in tags:
-            if tag not in registry:
+            if tag in aliases:
+                errors.append(f"{rel}: tag `{tag}` is a rejected spelling — use `{aliases[tag]}`")
+            elif tag not in registry:
                 hint = difflib.get_close_matches(tag, sorted(registry), n=1)
                 suffix = f" — did you mean `{hint[0]}`?" if hint else ""
                 errors.append(f"{rel}: tag `{tag}` is not registered in _tags.md{suffix}")
