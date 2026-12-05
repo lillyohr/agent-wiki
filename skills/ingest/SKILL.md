@@ -1,13 +1,12 @@
 ---
 name: ingest
-description: Reads a document — a design doc, RFC, postmortem, ticket thread, PR, Notion or Confluence page, pasted text — and files what it teaches, citing it by URL; also extracts standards from a style guide or a "done right" example.
-argument-hint: "<url, file, or pasted text>"
-disable-model-invocation: true
+description: Adds something to the user's wiki — a document (design doc, RFC, postmortem, ticket, PR, Notion or Confluence page, pasted text) or something from the conversation — and files it with its source. Also turns a style guide or a "done right" example into rules. Use when the user says "add this to the wiki", "update the wiki with this", "put this in the wiki", or hands over a document to learn from. Not for looking something up (that's /wiki:ask).
+argument-hint: "<url, file, pasted text, or what to add>"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/ABOUT.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/drift.py*), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/wiki/**), Grep, Glob, AskUserQuestion
 ---
 # ingest
 
-The document: $ARGUMENTS
+What to add: $ARGUMENTS
 
 ## Find the wiki
 
@@ -15,6 +14,11 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it pr
 is the wiki's path. This skill calls it `<wiki>`.
 
 ## Steps
+
+If the user wants to add something from the conversation rather than a document, skip to step 4.
+A decision the user stated is a source: quote it and cite `user:YYYY-MM-DD`. A claim about code
+needs the code as its source: check it in the code, then cite `repo` and `sourceCommit`. Anything
+else you can't source goes in as `status: draft`, or as a stub.
 
 1. **Check whether the wiki already read it.** Run `grep -rl "<url>" wiki/` and
    `grep "Read:.*<url>" wiki/_log.md`. If either finds it, tell the user when it was read and what

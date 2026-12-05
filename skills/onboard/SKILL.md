@@ -21,19 +21,18 @@ If you're in a code repo and no wiki matches, ask the user which wiki the repo b
 
 ## Steps
 
-1. **Explain the wiki** in a few short, plain paragraphs:
-   - Agents write it and read it, so each session starts with what earlier sessions learned. Pages
-     hold what the code can't show: why things are the way they are, gotchas, decisions, and what
-     components expect from each other. Each page holds one idea and belongs to a concept, never
-     to a ticket.
-   - Plans and work in progress go in `plans/`, and they go out of date. What the work taught goes
-     in `wiki/`.
-   - The skills are `/wiki:work <task>` (the main loop), `/wiki:ingest <doc>`, `/wiki:ask`,
-     `/wiki:check`, `/wiki:writeup` and `/wiki:audit`. "Check the wiki for X" looks something up.
-     "Check this against the wiki" reviews a change against the `standards` hub.
-   - Agents change `AGENTS.md` and `ABOUT.md` only with the user's OK.
-   - If `wiki/hubs/standards.md` has no rules yet, say so. Explain how rules get added, from "Where
-     it goes" in `FILING.md`. Don't ask for rules now.
+1. **Explain the wiki** with exactly these lines, and nothing longer:
+
+   > This wiki is where agents keep what they learn about this project, so the next session starts
+   > ahead.
+   >
+   > - Say **"check the wiki for X"** to look something up.
+   > - Say **"add this to the wiki"** or **"update the wiki with this"** to record something.
+   > - Say **"check this against the wiki"** to review a change against the rules.
+   > - Run **`/wiki:work <task>`** for a task that should use and update the wiki as it goes.
+
+   If `wiki/hubs/standards.md` has no rules yet, add one line: "There are no rules yet. They come
+   from your corrections, or from a style guide you hand over." Don't ask for rules now.
 
 2. **Write `ABOUT.md`** in exactly the shape of `_templates/about.md`: a title and three bullets,
    **User**, **Covers** and **Repos**. Write each bullet as a line or two of short phrases. Add no

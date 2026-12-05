@@ -47,14 +47,15 @@ pull template updates.
 | --- | --- |
 | `/wiki:onboard` | Explains the wiki to the user and writes `ABOUT.md`. Run it once per wiki, or when something changes. |
 | `/wiki:work <task>` | Does a task: reads the relevant pages, checks them against the code, does the work, and files what it learned. |
-| `/wiki:ingest <doc>` | Reads a document, such as a design doc, ticket, PR or pasted text, and files what it teaches. Also turns a style guide or a "done right" example into rules. |
+| `/wiki:ingest <doc or note>` | Adds a document (design doc, ticket, PR, pasted text) or something from the conversation to the wiki, with its source. Also turns a style guide or a "done right" example into rules. |
 | `/wiki:ask <question>` | Answers or explains from the wiki, with citations. Files useful answers back with the user's OK. |
 | `/wiki:writeup <request>` | Writes a document for a person to read from start to finish, in `user-docs/`. |
 | `/wiki:check [change]` | Checks a change against the rules on the `standards` hub, known gotchas, and the open plan. Never writes anything. |
 | `/wiki:audit [scope]` | Finds pages that are out of date, contradictory, too long or missing. Reports first, then fixes what the user picks. |
 
-- `/wiki:ask`, `/wiki:check` and `/wiki:writeup` also start on their own when the user says "check
-  the wiki", "check this against the wiki", or "write this up".
+- `/wiki:ask`, `/wiki:ingest`, `/wiki:check` and `/wiki:writeup` also start on their own when the
+  user says "check the wiki for X", "add this to the wiki", "check this against the wiki", or "write
+  this up".
 - Every skill works from a code repo. It finds the registered wiki whose component pages list that
   repo. It also says when the wiki needs a template update.
 - Skills don't ask for permission inside a wiki whose folder is named `agent-wiki-<topic>`, wherever
