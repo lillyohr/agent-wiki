@@ -1,6 +1,6 @@
 ---
 name: ask
-description: Answer a question or explain a topic from the user's wiki, with citations; file durable answers back, and save an explanation to user-docs/ when asked. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
+description: Answer a question or explain a topic from the user's wiki, with citations, and file durable answers back. Use when the user says "check the wiki", "what does the wiki say about X", "is X in the wiki", "explain X from the wiki", or "help me understand X" in a project the wiki covers. Not for reviewing a code change against the wiki (that's /wiki:check).
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, AskUserQuestion
 ---
 
@@ -36,10 +36,8 @@ answering, and use absolute paths.
    per `AGENTS.md` Filing, with `derivedFrom:` the pages it came from. A one-page lookup or
    restatement → don't. Unsure → ask. Anything external gets ingested first, not smuggled in.
 
-5. **Save it** only when the user asks to keep an explanation: `user-docs/<slug>.md` with
-   frontmatter `generated: YYYY-MM-DD`, `from: [../wiki/notes/<slug>.md, …]`, `request: <one line>`.
-   A saved explanation is derived: when the user wants it changed, change the wiki or the request
-   and regenerate it. Nothing in `wiki/` cites it.
+5. **The user wants to keep an explanation** → that's `/wiki:writeup`; never write `user-docs/`
+   from here.
 
-6. **Log** only when you filed or saved something, or found a real gap (`## [date] ask | <question>`,
-   `Wanted:`, `New:` or `Saved:`). Lint to 0 errors if you wrote anything.
+6. **Log** only when you filed something or found a real gap (`## [date] ask | <question>`,
+   `Wanted:`, `New:`). Lint to 0 errors if you wrote anything.

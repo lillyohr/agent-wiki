@@ -28,6 +28,8 @@ git clone --quiet --origin template "$template" "$dest"
 cd "$dest"
 # template updates arrive by merge: wiki history and template history diverge by design
 git config pull.rebase false
+# lint runs before every commit
+git config core.hooksPath scripts/hooks
 python3 scripts/lint.py >/dev/null
 
 if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then

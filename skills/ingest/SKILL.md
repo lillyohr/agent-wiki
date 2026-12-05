@@ -32,7 +32,7 @@ The document: $ARGUMENTS
      restate it.
    - An example → propose each rule as `rule — where it applies — evidence (file:line)`. Drop any a
      formatter or linter already enforces. File only the ones the user approves, as rule notes
-     citing `user:YYYY-MM-DD`, each linked from `standards`.
+     from `_templates/rule.md` citing `user:YYYY-MM-DD`, each linked from `standards`.
 
 6. **Nothing new** → no pages; log `Read: <url> — covered by <slug>.md`.
 

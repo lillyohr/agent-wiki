@@ -33,8 +33,8 @@ Write everything in this repo — pages, plans, `ABOUT.md`, `README.md` — for 
 context reading it cold. Refer to the user as "the user", never "you". Pages are shaped so that
 agent can find one, judge it from its filename, and stop after the direct answer.
 
-`user-docs/` is the exception: explanations written for a person, saved there by `/wiki:ask` when
-the user asks to keep one. Each records the pages it came from and is regenerated, never patched.
+`user-docs/` is the exception: documents written for a person by `/wiki:writeup`, its only writer.
+Each records the pages it came from and is regenerated, never patched.
 
 The wiki is private, not a team artifact. Record what a shared wiki would sanitize out: what's still
 not understood, what gets forgotten every time, blunt assessments of code, embarrassing dead ends.
@@ -65,9 +65,9 @@ teaches about a concept goes on that concept's page, where the next ticket's les
 ABOUT.md       who the user is, what this wiki covers, its repos
 wiki/          _index.md (start here), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work state; not evergreen
-user-docs/     saved explanations for a person; never cited from wiki/
-scripts/       lint.py (0 errors before committing), drift.py (pages whose cited code changed)
-_templates/    one per page type, plus plan.md and about.md
+user-docs/     documents for a person, by /wiki:writeup; never cited from wiki/
+scripts/       lint.py (runs as the pre-commit hook), drift.py (pages whose cited code changed)
+_templates/    one per page type, plus rule.md, plan.md, about.md, writeup.md
 ```
 
 Folders under `wiki/` split pages by type (§ Pages), never by topic. Topics live in tags and hubs.
@@ -163,6 +163,9 @@ applies. Linked pages state a rule ("X must Y") and its reason. `/wiki:check` en
 list; correctness review belongs to `/code-review`.
 
 Where rules come from:
+Each rule is a note from `_templates/rule.md`: the rule, what it applies to, why, and a conforming
+example.
+
 - **The user's corrections during work** ("we always X", "never Y here") → a rule note citing
   `user:YYYY-MM-DD`, linked from `standards`.
 - **Guides already in a code repo** (CONTRIBUTING, a style doc) → linked by URL, not restated.
@@ -199,7 +202,7 @@ The canonical procedure. `/wiki:work`, `/wiki:ingest`, `/wiki:ask` and `/wiki:au
    descriptions; link new pages from a hub or `_index.md`; bump `updatedOn`.
 7. **Log it.** One `_log.md` entry. Open plan → a `## Work log` line and the pages under
    `## Produced`.
-8. **Lint** to 0 errors, then commit.
+8. **Lint** to 0 errors, then commit. The pre-commit hook blocks a commit that fails lint.
 9. **Report** every file changed, one bullet each, redrawn pages first.
 
 **Log entry format** — newest at the bottom; keep the `## [` prefix for grep:

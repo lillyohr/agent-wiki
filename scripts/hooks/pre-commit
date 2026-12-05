@@ -1,0 +1,10 @@
+#!/bin/sh
+root="$(git rev-parse --show-toplevel)"
+out="$(mktemp)"
+trap 'rm -f "$out"' EXIT
+if ! python3 "$root/scripts/lint.py" >"$out" 2>&1; then
+  grep "^ERROR" "$out" >&2
+  tail -1 "$out" >&2
+  echo "pre-commit: lint failed; fix the errors above, then commit again." >&2
+  exit 1
+fi

@@ -28,7 +28,7 @@ and `ABOUT.md`, and use absolute paths.
    (goldens, lockfiles, codegen). Name the modules, components and symbols touched.
 
 2. **Load what applies.**
-   - **Standards:** `wiki/hubs/standards.md`. Keep entries whose scope matches the diff; list the
+   - **Standards:** `wiki/hubs/standards.md`. Keep entries whose "Applies to" matches the diff; list the
      skipped ones in one line. Read each kept page; read external guides at their current version
      (`git -C <repo> show origin/main:<path>`). No rules yet → say so, and that rules come from
      the user's corrections during `/wiki:work` or from `/wiki:ingest` on a guide or a "done right"

@@ -36,8 +36,8 @@ The task: $ARGUMENTS
 
 6. **File after acting** what the work revealed: gotchas hit, claims the code contradicted,
    mechanisms understood, contracts between components. A correction the user gave that should
-   apply to every future change ("we always X", "never Y here") → a rule note citing
-   `user:YYYY-MM-DD`, linked from `standards`. Each page filed goes under the plan's
+   apply to every future change ("we always X", "never Y here") → a rule note from
+   `_templates/rule.md` citing `user:YYYY-MM-DD`, linked from `standards`. Each page filed goes under the plan's
    `## Produced`. Nothing worth re-deriving → file nothing and say so.
 
 7. **Close the plan** when the work ships or is abandoned:

@@ -35,12 +35,17 @@ Don't symlink `skills/*` into `~/.claude/skills/`: unprefixed names collide with
 | --- | --- |
 | `/wiki:work <task>` | The main loop: plan or build, verify the pages it relies on, file what it taught. |
 | `/wiki:ingest <doc>` | Read a document — Notion, Confluence, Jira, a PR, pasted text — and file what it teaches; extract standards from a guide or a "done right" example. |
-| `/wiki:ask <question>` | Answer or explain from the wiki with citations; file durable answers back; save an explanation to `user-docs/` on request. |
+| `/wiki:ask <question>` | Answer or explain from the wiki with citations; file durable answers back. |
+| `/wiki:writeup <request>` | Write a document for a person to read start to finish, into `user-docs/`. |
 | `/wiki:check [scope]` | Check a change against the `standards` hub, recorded gotchas, and the open plan's `## Done when`. Read-only. |
 | `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what the user approves. |
 
-`/wiki:ask` and `/wiki:check` also run when the user says "check the wiki" or "check this against the
-wiki" from a code repo; they find the wiki whose component pages claim that repo.
+`/wiki:ask`, `/wiki:check` and `/wiki:writeup` also run when the user says "check the wiki", "check
+this against the wiki", or "write this up"; from a code repo, `ask` and `check` find the wiki whose
+component pages claim that repo.
+
+Lint runs as a pre-commit hook (`new-wiki.sh` sets `core.hooksPath`), and `.claude/settings.json`
+pre-approves lint, drift and routine git commands.
 
 ## Layout
 
@@ -48,7 +53,7 @@ wiki" from a code repo; they find the wiki whose component pages claim that repo
 ABOUT.md     who the user is, what this wiki covers, its repos; read first by every agent
 wiki/        agent-written pages, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; goes stale fast
-user-docs/   explanations saved for a person to read, regenerable
+user-docs/   documents for a person to read, by /wiki:writeup; regenerable
 AGENTS.md    the conventions; agents change it and ABOUT.md only with the user's OK
 ```
 
