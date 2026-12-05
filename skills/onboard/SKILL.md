@@ -3,7 +3,7 @@ name: onboard
 description: Explains the wiki to the user and writes ABOUT.md — who they are, what the wiki covers, its repos. Run when ABOUT.md is missing, or when the user's role or the wiki's scope changes.
 argument-hint: "[what changed, if re-running]"
 disable-model-invocation: true
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/agent-wiki-*/AGENTS.md), Read(~/Documents/agent-wiki-*/ABOUT.md), Read(~/Documents/agent-wiki-*/FILING.md), Read(~/Documents/agent-wiki-*/wiki/**), Read(~/Documents/agent-wiki-*/plans/**), Read(~/Documents/agent-wiki-*/_templates/**), Bash(python3 */Documents/agent-wiki-*/scripts/lint.py*), Bash(git -C */Documents/agent-wiki-* add *), Bash(git -C */Documents/agent-wiki-* commit *), Write(~/Documents/agent-wiki-*/ABOUT.md), Edit(~/Documents/agent-wiki-*/ABOUT.md), Write(~/Documents/agent-wiki-*/wiki/components/**), Edit(~/Documents/agent-wiki-*/wiki/_index.md), Edit(~/Documents/agent-wiki-*/wiki/_log.md), AskUserQuestion
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(//**/agent-wiki-*/AGENTS.md), Read(//**/agent-wiki-*/ABOUT.md), Read(//**/agent-wiki-*/FILING.md), Read(//**/agent-wiki-*/wiki/**), Read(//**/agent-wiki-*/plans/**), Read(//**/agent-wiki-*/_templates/**), Bash(python3 */agent-wiki-*/scripts/lint.py*), Bash(git -C */agent-wiki-* add *), Bash(git -C */agent-wiki-* commit *), Edit(//**/agent-wiki-*/ABOUT.md), Edit(//**/agent-wiki-*/wiki/components/**), Edit(//**/agent-wiki-*/wiki/_index.md), Edit(//**/agent-wiki-*/wiki/_log.md), AskUserQuestion
 ---
 # onboard
 

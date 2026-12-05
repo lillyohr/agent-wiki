@@ -56,8 +56,8 @@ pull template updates.
   the wiki", "check this against the wiki", or "write this up".
 - Every skill works from a code repo. It finds the registered wiki whose component pages list that
   repo. It also says when the wiki needs a template update.
-- Skills don't ask for permission inside wikis at `~/Documents/agent-wiki-*`. Wikis in other places
-  work the same, but ask first.
+- Skills don't ask for permission inside a wiki whose folder is named `agent-wiki-<topic>`, wherever
+  it lives. A wiki with another folder name works the same, but asks first.
 - Lint runs on every commit, through pre-commit.
 
 ## Layout
