@@ -44,7 +44,7 @@ Run from inside the wiki → ask which code repo to check. Read the "Where it go
 
 4. **Apply.**
    - Each kept rule against each hand-written hunk it covers. Many sources → one read-only
-     subagent per source (`model: "haiku"`) returning `file:line — rule (quoted) — what the code
+     subagent per source returning `file:line — rule (quoted) — what the code
      does`; verify each before reporting.
    - Each gotcha note against the diff.
    - Each `## Done when` criterion: met, missed, or can't judge by reading. Don't run checks; list

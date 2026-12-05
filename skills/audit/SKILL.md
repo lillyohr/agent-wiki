@@ -41,7 +41,7 @@ is the wiki's path, `<wiki>` below.
 7. **Cross-domain:** notes whose links stay inside one domain that have a structural analogue in
    another. State what transfers, falsifiably; "both involve feedback loops" is noise.
 
-Large scope → one read-only subagent per hub (`model: "haiku"`) for steps 3–6; verify every finding
+Large scope → one read-only subagent per hub for steps 3–6; verify every finding
 before reporting it.
 
 ## Report

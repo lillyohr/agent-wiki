@@ -31,7 +31,7 @@ came up. Multi-step work takes every step below.
    Done when you can name the 1–5 pages you'll rely on and the claims you'll act on.
 
 2. **Verify those claims** per `AGENTS.md` Verification. Several `touched` pages → one read-only
-   subagent each (`model: "haiku"`), returning `still-true` / `claim-changed` (with `file:line`) /
+   subagent each, returning `still-true` / `claim-changed` (with `file:line`) /
    `unsure`. Drift exit 2 (a repo can't be read) → fix that first.
 
 3. **Plan.** More than a few steps → `plans/YYYY-MM-DD-<ticket-or-slug>.md` from
