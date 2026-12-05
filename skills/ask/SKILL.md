@@ -4,39 +4,43 @@ description: Answers a question or explains a topic from the user's wiki, with c
 argument-hint: "<question>"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**), Grep, Glob, WebFetch, AskUserQuestion
 ---
-
 # ask
 
 The question: $ARGUMENTS
 
-## Locate the wiki
+## Find the wiki
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
-is the wiki's path, `<wiki>` below.
+is the wiki's path, written `<wiki>` below.
 
 ## Steps
 
-1. **Find the pages.** `_index.md`, hubs, `grep -rlE "^tags:.*[[ ,]<tag>[],]" wiki/`, `grep -ril "<term>" wiki/`.
-   Read them in full.
+1. **Find the pages.** Check `_index.md` and the hubs, then search by tag
+   (`grep -rlE "^tags:.*[[ ,]<tag>[],]" wiki/`) and keyword (`grep -ril "<term>" wiki/`). Read the
+   pages in full.
 
-2. **Check what you'll assert.** `status: draft` → say it's unsettled. Stub → the wiki knows the
-   question, not the answer. Past its staleness budget → say how old. Cites code →
-   drift (above) first.
+2. **Check what you're about to say.**
+   - A `status: draft` page is unsettled; say so.
+   - A stub has no answer yet; say the wiki knows the question but not the answer.
+   - A page past its staleness budget: say how old it is.
+   - A page that cites code: run `python3 <wiki>/scripts/drift.py <slug>…` first.
 
-3. **Answer first, then cite** each claim by path (`wiki/notes/<slug>.md`).
-   - "Explain" or "help me understand" → prose for the reader `ABOUT.md` describes: full
-     sentences, the reasoning spelled out, terms defined at their level. No hedging.
-   - Partly answered → answer that part, then name the gap.
-   - Not answered → say so first, then offer a web search, a document to `/wiki:ingest`, or a stub
-     for the open question. Mark anything that came from you rather than a page.
+3. **Answer first, then cite** each claim by its path (`wiki/notes/<slug>.md`).
+   - If the user asked you to explain something, write prose for the reader `ABOUT.md` describes:
+     full sentences, the reasoning spelled out, terms defined at their level.
+   - If the wiki answers only part of the question, answer that part, then say what's missing.
+   - If the wiki doesn't answer it, say so first. Then offer a web search, a document to run
+     through `/wiki:ingest`, or a stub for the open question. Say which parts came from you rather
+     than from a page.
 
-4. **Offer to file it back** if it's a synthesis, comparison, or new connection you'd otherwise
-   re-derive. Never write without the user's OK. On OK: file per the wiki's `FILING.md`, with
-   `derivedFrom:` the pages it came from, then lint and commit in the wiki. A one-page lookup or
-   restatement → don't offer. Anything external gets ingested first, not smuggled in.
+4. **Offer to file the answer back** if it's a summary, comparison or connection someone would
+   otherwise have to work out again. Don't offer for a lookup that one page already answers. Never
+   write without the user's OK. Once they agree, follow the wiki's `FILING.md`, set `derivedFrom:`
+   to the pages the answer came from, then lint and commit in the wiki. Anything from outside the
+   wiki goes through `/wiki:ingest` first.
 
-5. **The user wants to keep an explanation** → that's `/wiki:writeup`; never write `user-docs/`
-   from here.
+5. **If the user wants to keep an explanation as a document**, that's `/wiki:writeup`. Never write
+   to `user-docs/` from this skill.
 
-6. **Log** only when you filed something (`## [date] ask | <question>`, `Wanted:`, `New:`), as
-   part of the commit in step 4.
+6. **Log** only when you filed something: `## [date] ask | <question>`, with `Wanted:` and `New:`
+   lines, as part of the commit in step 4.

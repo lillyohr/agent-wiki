@@ -19,8 +19,7 @@ claude plugin install wiki@agent-wiki-local
 scripts/new-wiki.sh myproject    # -> ../agent-wiki-myproject, registered so skills can find it
 ```
 
-Then run `/wiki:onboard` in the new folder. Template updates
-arrive with `git pull template main`.
+Then run `/wiki:onboard` in the new folder. Get template updates with `git pull template main`.
 
 ## Skills
 
@@ -32,13 +31,14 @@ arrive with `git pull template main`.
 | `/wiki:ask <question>` | Answer or explain from the wiki with citations; file durable answers back. |
 | `/wiki:writeup <request>` | Write a document for a person to read start to finish, into `user-docs/`. |
 | `/wiki:check [scope]` | Check a change against the `standards` hub, recorded gotchas, and the open plan's `## Done when`. Read-only. |
-| `/wiki:audit [scope]` | Drift, contradictions, stale claims, bloated pages. Reports, then fixes what the user approves. |
+| `/wiki:audit [scope]` | Find stale, contradictory, bloated or missing pages. Reports, then fixes what the user approves. |
 
-`/wiki:ask`, `/wiki:check` and `/wiki:writeup` also run when the user says "check the wiki", "check
-this against the wiki", or "write this up". Every skill works from a code repo too: it finds the wiki whose
-component pages claim that repo, among the wikis registered in `~/.config/agent-wiki/wikis`, and
-notes when the wiki is behind the plugin. Skills pre-approve reads and writes in wikis under
-`~/Documents`; wikis elsewhere work the same but ask for permission.
+- `/wiki:ask`, `/wiki:check` and `/wiki:writeup` also start on their own when the user says "check
+  the wiki", "check this against the wiki", or "write this up".
+- Every skill works from a code repo: it finds the registered wiki (`~/.config/agent-wiki/wikis`)
+  whose component pages list that repo, and says when the wiki needs a template update.
+- Skills skip permission prompts for wikis under `~/Documents`; wikis elsewhere work the same but
+  ask for permission.
 
 Lint runs on every commit through pre-commit.
 

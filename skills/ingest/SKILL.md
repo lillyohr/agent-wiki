@@ -5,42 +5,43 @@ argument-hint: "<url, file, or pasted text>"
 disable-model-invocation: true
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Bash(python3 */Documents/*/scripts/lint.py*), Bash(git -C */Documents/* add *), Bash(git -C */Documents/* commit *), Edit(~/Documents/*/wiki/**), Write(~/Documents/*/wiki/**)
 ---
-
 # ingest
 
 The document: $ARGUMENTS
 
-## Locate the wiki
+## Find the wiki
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py` and follow what it prints. Its first line
-is the wiki's path, `<wiki>` below.
+is the wiki's path, written `<wiki>` below.
 
 ## Steps
 
-1. **Already read?** `grep -rl "<url>" wiki/` and `grep "Read:.*<url>" wiki/_log.md`. A hit → say
-   when and what it yielded; ask before re-reading.
+1. **Check whether it's been read before.** Run `grep -rl "<url>" wiki/` and
+   `grep "Read:.*<url>" wiki/_log.md`. If either finds it, say when and what it taught, and ask
+   before reading it again.
 
-2. **Get the content.** A URL reachable over a connector → use it. Pasted text → ask where it lives;
-   if nowhere, its claims go in as `status: draft`. An LLM conversation is not a source: ingest
-   what it cited, or file its claims as draft or stubs.
+2. **Get the content.** If the URL is reachable through a connector, use it. For pasted text, ask
+   where it lives; if it lives nowhere, file its claims as `status: draft`. A conversation with an
+   AI isn't a source: ingest what it cited instead, or file its claims as drafts or stubs.
 
-3. **Read it all**, in chunks if long. Name anything that didn't survive conversion (tables,
-   diagrams) instead of dropping it silently.
+3. **Read all of it**, in chunks if it's long. Say which parts couldn't be read, like tables or
+   diagrams, instead of skipping them silently.
 
-4. **File it** per `FILING.md`, with the URL in `sources`. Two passes matter most here:
-   - **Contradiction:** a document disagreeing with the code is the usual finding. The code wins;
-     the page says what the document claims instead.
-   - **Cross-component:** design docs often state contracts between components nowhere else. Link
-     both sides.
+4. **File what it teaches** by following `FILING.md`, with the document's URL in `sources`. Two
+   steps matter most here:
+   - **Contradictions:** a document that disagrees with the code is the most common finding. The
+     code wins; the page says what the document claims instead.
+   - **What components expect from each other:** design docs are often the only place this is
+     written down. Link both components' pages.
 
-5. **A guide or a "done right" example** (the user's words, or a style guide, CONTRIBUTING, a
-   file or PR they point at):
-   - A guide that lives in a code repo → link it from `standards` by URL with what it covers; don't
-     restate it.
-   - An example → propose each rule as `rule — where it applies — evidence (file:line)`. Keep only rules
-     `FILING.md` allows. File only the ones the user approves, as rule notes
-     from `_templates/rule.md` citing `user:YYYY-MM-DD`, each linked from `standards`.
+5. **A style guide or a "done right" example** (a guide, CONTRIBUTING, or a file or PR the user
+   points to):
+   - A guide that lives in a code repo: link it from the `standards` hub by URL, with what it
+     covers. Don't restate it.
+   - An example: propose each rule as `rule — where it applies — evidence (file:line)`, keeping only
+     rules `FILING.md` allows. File only the ones the user approves, as rule notes from
+     `_templates/rule.md` citing `user:YYYY-MM-DD`, each linked from the `standards` hub.
 
-6. **Nothing new** → no pages; log `Read: <url> — covered by <slug>.md`.
+6. **If it taught nothing new**, file no pages. Log `Read: <url> — covered by <slug>.md`.
 
-7. **Lint** to 0 errors, commit, report, redrawn pages first.
+7. **Lint** until 0 errors, commit, and report, rewritten pages first.

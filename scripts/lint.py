@@ -2,7 +2,7 @@
 """Structural lint for the wiki: offline, deterministic. Exit 1 only on errors.
 
 Checks what a machine can check: frontmatter completeness, folder/type agreement, the controlled
-tag vocabulary, provenance resolution, link hygiene, and staleness budgets. It does not read for
+tag vocabulary, sources, link hygiene, and staleness budgets. It does not read for
 meaning — contradictions and stale claims are /audit's job.
 """
 import difflib
@@ -198,13 +198,13 @@ def main():
         if folder in NEEDS_PROVENANCE and not is_stub:
             cited, derived = as_list(fm.get("sources")), as_list(fm.get("derivedFrom"))
             if not cited and not derived and not fm.get("repo"):
-                errors.append(f"{rel}: no provenance — needs `sources`, `derivedFrom`, or `repo`")
+                errors.append(f"{rel}: no source — needs `sources`, `derivedFrom`, or `repo`")
             for ref in cited:
                 if not SOURCE_RE.match(ref):
                     errors.append(f"{rel}: source `{ref}` must be a URL or `user:YYYY-MM-DD`")
             for ref in derived:
                 if not (path.parent / ref).resolve().exists():
-                    errors.append(f"{rel}: provenance `{ref}` does not exist")
+                    errors.append(f"{rel}: derivedFrom page `{ref}` does not exist")
         if fm.get("sourceCommit") and not fm.get("repo"):
             errors.append(f"{rel}: `sourceCommit` without `repo`")
 

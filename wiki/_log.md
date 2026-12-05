@@ -10,7 +10,7 @@ updatedOn: 2026-09-26
 
 # Log
 
-Append-only, newest entry at the bottom. One entry per operation. Keep the `## [` prefix exact so
+Add entries at the bottom, newest last, one per operation. Keep the `## [` prefix exactly, so
 `grep "^## \[[0-9]" _log.md | tail -5` lists the latest entries.
 
 Format:
@@ -22,11 +22,11 @@ Ticket: <id, when there is one>
 Read: <url> — taught nothing new; covered by <slug>.md
 New: <slug>.md, <slug>.md
 Extended: <slug>.md
-Redrawn: <slug>.md — what changed and why
+Rewritten: <slug>.md — what changed and why
 Deleted: <slug>.md — why
 ```
 
-Ops: `onboard`, `work`, `ingest`, `ask`, `audit`, `writeup`. Omit any line
-that doesn't apply. `Wanted:` is the intent record — the one thing a page can never tell you.
+Operations: `onboard`, `work`, `ingest`, `ask`, `audit`, `writeup`. Leave out any line that doesn't
+apply. `Wanted:` records why the user asked, which no page can tell you.
 
 ---
