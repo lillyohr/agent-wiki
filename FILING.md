@@ -60,8 +60,9 @@ examples. The top of `wiki/_log.md` shows the log format.
 - **Standards rules:** start each rule from `_templates/rule.md`. Link it from the hub with one line
   that says what it checks and where it applies. If a command can check the rule, put it on the
   rule's `**Check:**` line: a lint rule, grep, test or script that exits non-zero when the rule is
-  broken. The command can live in the code repo or in the wiki's `checks/` folder. Only rules that
-  no command can check are left to judgment. Rules come from three places:
+  broken. Put the command in the code repo. If it can't go there, put the script in a `checks/`
+  folder at the wiki's root (create the folder for the first one) and call it as
+  `python3 "$WIKI/checks/<name>.py"`. Only rules that no command can check are left to judgment. Rules come from three places:
   - the user's corrections during work (cite `user:YYYY-MM-DD`);
   - guides already in a code repo: link the guide from its topic hub for reference, and turn only
     the parts the user wants enforced into rule notes, each citing the guide section;

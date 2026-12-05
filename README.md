@@ -70,7 +70,6 @@ AGENTS.md    what agents read first: where things are, and how far to trust them
 FILING.md    the rules and steps for writing
 wiki/        pages written by agents, one idea each, organized by concept
 plans/       plans, specs and work in progress, one dated file each; they go out of date
-checks/      scripts that standards rules can run as their check
 user-docs/   documents for a person to read, written by /wiki:writeup
 skills/      the skills in the wiki plugin
 scripts/     lint.py, drift.py, run-checks.py, locate-wiki.py

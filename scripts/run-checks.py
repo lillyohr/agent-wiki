@@ -2,18 +2,22 @@
 
 Each rule page linked from wiki/hubs/standards.md may have a line
     **Check:** `<command>`
-naming a command that exits non-zero when the rule is broken. Rules whose Check line has no
-command (or that have no Check line) need judgment; they are listed, not run.
+naming a command that exits non-zero when the rule is broken. Each command runs in the code repo
+with $WIKI set to the wiki's root, so a script kept in the wiki runs as
+`python3 "$WIKI/checks/<name>.py"`. Rules whose Check line has no command (or that have no Check
+line) need judgment; they are listed, not run.
 
 Usage: python3 scripts/run-checks.py [--repo <path>]   # default: the current directory
 Exit:  0 every scripted check passed · 1 a check failed or couldn't run
 """
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-WIKI = Path(__file__).resolve().parent.parent / "wiki"
+ROOT = Path(__file__).resolve().parent.parent
+WIKI = ROOT / "wiki"
 HUB = WIKI / "hubs" / "standards.md"
 LINK_RE = re.compile(r"\]\((\.\./notes/[^)#\s]+\.md)\)")
 CHECK_RE = re.compile(r"^\*\*Check:\*\*\s*`([^`]+)`", re.M)
@@ -52,7 +56,7 @@ def main(argv):
             continue
         try:
             result = subprocess.run(command, shell=True, cwd=repo, capture_output=True, text=True,
-                                    timeout=TIMEOUT_SECONDS)
+                                    timeout=TIMEOUT_SECONDS, env={**os.environ, "WIKI": str(ROOT)})
             ok, output = result.returncode == 0, (result.stdout + result.stderr).strip()
         except subprocess.TimeoutExpired:
             ok, output = False, f"timed out after {TIMEOUT_SECONDS}s"
