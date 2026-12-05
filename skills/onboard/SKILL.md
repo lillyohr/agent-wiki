@@ -35,7 +35,7 @@ code repo → ask the user which wiki this repo belongs to. Every path below is 
 2. **Write `ABOUT.md`** in exactly the shape of `_templates/about.md`: a title and three bullets —
    **User**, **Covers**, **Repos** — each a line or two of fragments, no prose, no other sections.
    Lint fails it past 12 lines. Ask only for what isn't already known: the user's role, what they
-   know well, what they're still learning, how they like answers; what the wiki covers, in one
+   know well, what they're still learning; what the wiki covers, in one
    sentence; its repos (path or `org/repo`, and what each is), or "none yet, planning". Show the
    draft and write it with the user's OK. Detail about a repo goes on its component page in
    `wiki/components/`, linked from `_index.md`, not in `ABOUT.md`. Re-running → update only what
