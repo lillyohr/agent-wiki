@@ -57,7 +57,10 @@ examples. The top of `wiki/_log.md` shows the log format.
   the pages the work produced. Keep shipped plans. Before you close one, move everything worth
   keeping into `wiki/`.
 - **Standards rules:** start each rule from `_templates/rule.md`. Link it from the hub with one line
-  that says what it checks and where it applies. Rules come from three places:
+  that says what it checks and where it applies. If a command can check the rule, put it on the
+  rule's `**Check:**` line: a lint rule, grep, test or script that exits non-zero when the rule is
+  broken. The command can live in the code repo or in the wiki's `checks/` folder. Only rules that
+  no command can check are left to judgment. Rules come from three places:
   - the user's corrections during work (cite `user:YYYY-MM-DD`);
   - guides already in a code repo (link them by URL; don't copy them);
   - examples the user calls "done right" (the user approves each proposed rule).
@@ -125,6 +128,10 @@ write it, link it, log it, then lint and commit.
 - **The filename is the title in kebab-case.** If the claim is about one subsystem, start with that
   subsystem's name: `config-is-read-once-at-startup.md`.
 - **Answer first.** State the claim in the first 1–3 sentences, so that a reader can stop there.
+- **Cite the source right after each claim it backs:** `file:line` or a commit-pinned URL for code,
+  a URL for a document, `user:YYYY-MM-DD` for the user's decision. drift can check a cited claim,
+  and `/wiki:audit` can confirm it in seconds. A claim about code with no citation can only be
+  checked by investigating it again, so add one whenever the claim rests on code.
 - **Put one idea on each page.** If a page needs two titles, split it. If two pages make sense only
   together, merge them. If a page passes about 200 lines, check whether it holds two ideas. Hubs and
   lookup tables can be longer.

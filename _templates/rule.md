@@ -17,6 +17,8 @@ sources: [user:YYYY-MM-DD]     # the user's words, or the approved "done right" 
 
 **Why:** <what breaks or degrades without it>
 
+**Check:** `<command that exits non-zero when the rule is broken>`, or "none: needs judgment".
+
 **Done right:** `<path:line>` or a short description of a conforming example.
 
 > <the user's words, quoted, when the rule came from them>

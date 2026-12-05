@@ -17,8 +17,10 @@ installed plugin is what runs.
 FILING.md      how to write and file pages
 wiki/          _index.md (components, hubs, stubs), _log.md, _tags.md, components/, notes/, hubs/
 plans/         plans, specs and work in progress, one dated file each
+checks/        scripts that standards rules run through their Check line
 user-docs/     documents for a person, written by /wiki:writeup; never cited from wiki/
-scripts/       lint.py (runs on every commit), drift.py (finds pages whose code changed), locate-wiki.py
+scripts/       lint.py (runs on every commit), drift.py (finds pages whose code changed),
+               run-checks.py (runs the standards' scripted checks), locate-wiki.py
 _templates/    page shapes; examples/ has a finished note and component page
 ```
 

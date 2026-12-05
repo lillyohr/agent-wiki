@@ -53,10 +53,16 @@ is the wiki's path. This skill calls it `<wiki>`.
    minutes. Propose to cut each one to the part the code can't show, or to delete it. Keep a short
    page that leads into a difficult area and links its gotchas.
 
-7. **Missing pages:** stubs that are worth filling now, and terms that several pages use but that
+7. **Uncited claims:** claims about code with no `file:line` or code URL after them. drift can't
+   check these, and you can't confirm them quickly. Propose the citation, after you find the code.
+
+8. **Could be scripted:** standards rules whose `**Check:**` says "needs judgment", or that have no
+   Check line, but that a lint rule, grep, test or script could check. Propose the command.
+
+9. **Missing pages:** stubs that are worth filling now, and terms that several pages use but that
    have no page. Lint can't find these, and they're usually the most useful findings.
 
-For a large scope, give each hub to a read-only subagent for steps 3–7. Check each finding yourself
+For a large scope, give each hub to a read-only subagent for steps 3–9. Check each finding yourself
 before you report it.
 
 ## Report
@@ -68,6 +74,8 @@ before you report it.
 ## Out of date           <- page — claim — why it's suspect — what to check
 ## Bloat                 <- page — trim | split — what kind
 ## Restates the code     <- page — what it restates — cut to <what's left> | delete
+## Uncited claims        <- page — claim — the file:line it should cite
+## Could be scripted     <- rule — proposed command
 ## Missing pages         <- term — used in a.md, b.md; no page
 ## What I'd do first     <- one to three items
 ```
@@ -82,6 +90,9 @@ reminder to audit.
 - Trim: keep the claims. Replace pasted code with citations.
 - Restates the code: cut the page to what the code can't show, or delete it and update the pages
   that linked to it.
+- Uncited claims: add the citation and `sourceCommit`, and set `verifiedOn` to today.
+- Could be scripted: write the check with `/wiki:work`, then put its command on the rule's
+  `**Check:**` line.
 - Split: move the second idea to a new page. Link the two pages both ways, and link the new page
   from a hub.
 - Trimming alone never changes `verifiedOn`.
