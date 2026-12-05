@@ -9,7 +9,7 @@ disable-model-invocation: true
 The document: $ARGUMENTS
 
 For the sources that aren't code: design docs, RFCs, postmortems, ticket threads, wiki pages
-elsewhere. Code doesn't come through here — `/survey` handles that, and a commit is already better
+elsewhere. Code doesn't come through here — `/work` handles that, and a commit is already better
 provenance than anything this skill could write.
 
 The document is the ground truth and stays where it lives. Nothing is copied here: notes cite its

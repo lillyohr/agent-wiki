@@ -1,6 +1,6 @@
 # agent-wiki — agent conventions
 
-A field notebook for a codebase: what you learn working inside a system, recorded so the next
+A wiki for agents working in a codebase: what you learn working inside a system, recorded so the next
 session starts ahead. Written for agents to read.
 
 **One wiki per body of work, not per repo.** A single service or project; or, in a monorepo or a
@@ -69,16 +69,18 @@ before acting on it, and never cite it from `wiki/` (lint enforces this).
   `wiki/` as concept pages; the task file is never where knowledge ends up.
 - `grep -l "^status: open" tasks/*.md` is what's in flight.
 
-## Write it for one reader
+## Written for agents, private to the user
 
-This wiki has exactly one reader: the person whose it is. Nothing here is a team artifact and
-nothing is shared — `/writeup` exists for when something has to reach other people.
+This wiki is written for agents working on the user's behalf: organized, titled and styled so an
+agent landing cold can find a page, judge it from its name, and stop after the direct answer. The
+user can read it, but it isn't shaped for them. `user-docs/` is the layer written for the user, and
+`/writeup` is how anything reaches other people.
 
-That is a feature, and it should be used. Record the things a shared wiki can't hold: what you
-still don't understand, the thing you forget every single time, a blunt assessment of code you
-have to work with, a dead end you'd be embarrassed to explain. This is some of the highest-value
-content in a personal work wiki, and it is exactly what gets sanitized out the moment anyone else
-might read it.
+It is also private. Nothing here is a team artifact, and that should be used. Record what a shared
+wiki can't hold: what's still not understood, the thing that gets forgotten every time, a blunt
+assessment of code the user has to work with, a dead end they'd be embarrassed to explain. This is
+some of the highest-value content for the next session, and it is exactly what gets sanitized out
+the moment anyone else might read it.
 
 ## Invariants
 
@@ -240,7 +242,7 @@ recording the conversation preserves a derivative of something that exists in be
 
 ### Filing
 
-Canonical. `/survey`, `/ingest`, `/ask` and `/audit` run it; none of them restate it.
+Canonical. `/work`, `/ingest`, `/ask` and `/audit` run it; none of them restate it.
 
 1. **Name the claims.** One line each, atomic, present tense.
 2. **Find the neighbours.** `_index.md`, `_tags.md`, then `grep -ril "<keyword>" wiki/`. Read
@@ -273,7 +275,7 @@ propose it rather than coining it silently.
 Append-only, newest at the bottom, one entry per operation:
 
 ```markdown
-## [2026-09-26] survey | PROJ-1621 double-credit on retry
+## [2026-09-26] work | PROJ-1621 double-credit on retry
 Wanted: ship the fix; third report of the same symptom
 Ticket: PROJ-1621
 New: settle-is-not-idempotent-under-retry.md

@@ -1,10 +1,10 @@
 ---
-name: survey
+name: work
 description: Do a task in the codebase using the wiki, verify what you lean on, then file what the work taught.
 disable-model-invocation: true
 ---
 
-# survey
+# work
 
 The task: $ARGUMENTS
 

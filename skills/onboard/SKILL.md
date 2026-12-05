@@ -25,10 +25,10 @@ step 9, and each is confirmed first.
 
 ## First run
 
-The reader knows nothing. Assume no context: not what a field notebook is for, not what the
+The reader knows nothing. Assume no context: not what this wiki is for, not what the
 folders mean, not that skills need installing.
 
-1. **Say what this is, in four lines.** A private notebook about a codebase, written by agents and
+1. **Say what this is, in four lines.** A private wiki about a codebase, written by agents and
    read by them. Work gets done, what it taught gets filed as atomic linked pages, and the agent
    does the cross-referencing and verification that makes people abandon wikis. Don't lecture —
    four lines, then move.
@@ -38,7 +38,7 @@ folders mean, not that skills need installing.
    step assumes these work.
 
 3. **Check the skills are installed.** They ship as the `wiki` plugin, installed once for
-   every wiki from the template and invoked namespaced (`/wiki:survey`). Check `claude plugin list`
+   every wiki from the template and invoked namespaced (`/wiki:work`). Check `claude plugin list`
    for `wiki@agent-wiki-local`. Missing → show these commands and ask before running them:
    ```sh
    claude plugin marketplace add "$HOME/Documents/agent-wiki"
@@ -49,7 +49,7 @@ folders mean, not that skills need installing.
 
 4. **Explain the loop, concretely.** Not the full schema — `AGENTS.md` is there for that, and they
    don't need it yet. Just:
-   - `/survey <task>` does the work and files what it taught. `/ingest <doc>` reads a document
+   - `/work <task>` does the work and files what it taught. `/ingest <doc>` reads a document
      into pages. `/ask` queries them. There is no raw layer — the code and the systems that own
      the docs are the sources.
    - They write nothing except `AGENTS.md`. The agent writes everything else.
@@ -91,7 +91,7 @@ folders mean, not that skills need installing.
    documents — Notion, Confluence, Drive, Gmail — get named, so `/ingest` knows what it can reach.
    None → say so; `/ingest` handles URLs and pasted text without any of them.
 
-11. **Give them one next action**, not a menu. Almost always: run `/survey` on the next real
+11. **Give them one next action**, not a menu. Almost always: run `/work` on the next real
    task they have in this codebase, and watch what gets filed. One task end to end teaches more
    than reading the schema.
 

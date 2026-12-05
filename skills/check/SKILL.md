@@ -52,14 +52,14 @@ Use absolute paths into the wiki from here on. Read its `AGENTS.md` sections "St
 
 3. **Verify what you lean on.** `<wiki>/scripts/drift.py <slug> …` on the code-citing pages from
    step 2. A claim from a `touched` or `symbol-gone` page counts only after you've confirmed it in
-   the current code; one you can't confirm goes under **Map out of date** or is dropped.
+   the current code; one you can't confirm goes under **Wiki out of date** or is dropped.
 
 4. **Apply the rules.** Every kept rule against every hand-written hunk it covers.
    - Many sources → fan out: one subagent per source (`model: "haiku"`), given the source path,
      the changed hand-written files, and: *"Apply every rule in this source to every changed hunk.
      Return violations as `file:line — rule (quoted) — what the code does instead`. Read-only."*
      Verify each returned violation against the code yourself before reporting it.
-   - Where the diff makes a wiki claim false, that's **map out of date**: a finding about the wiki,
+   - Where the diff makes a wiki claim false, that's **wiki out of date**: a finding about the wiki,
      not the code.
    Done when each kept rule is a finding or "conforms", and each gotcha page has been checked
    against the diff.
@@ -80,15 +80,15 @@ Wiki: <path> · Standards applied: <n> (skipped: <names, one line>)
 ## Violations
 ## Gotchas hit
 ## Test conventions
-## Map out of date
+## Wiki out of date
 ## Next
 ```
 
 - **Violations** — breaks a `standards` entry.
 - **Gotchas hit** — the change walks into something an `insight` or `mechanism` page records.
 - **Test conventions** — tests missing or shaped against what the standards say.
-- **Map out of date** — `page.md — claim — what the code now does`. Suggest `/wiki:survey` to
-  redraw it.
+- **Wiki out of date** — `page.md — claim — what the code now does`. Suggest `/wiki:work` to
+  rewrite it.
 - **Next** — concrete commands: lint, formatter, the test targets for the touched packages.
 
 ## Rules
@@ -97,5 +97,5 @@ Wiki: <path> · Standards applied: <n> (skipped: <names, one line>)
 - **Every finding cites its standard.** No citation → not this skill's finding. Leave it out, or
   mention once that `/code-review` covers general correctness.
 - Omit empty sections. State findings directly; if evidence is missing, say what would confirm it.
-- **Read-only.** Nothing is written to the code repo or the wiki. Redrawing the map is
-  `/wiki:survey`'s job, run when the user asks.
+- **Read-only.** Nothing is written to the code repo or the wiki. Updating the wiki is
+  `/wiki:work`'s job, run when the user asks.
