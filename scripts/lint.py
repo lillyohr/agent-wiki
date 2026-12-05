@@ -42,6 +42,11 @@ FENCE_RE = re.compile(r"^```.*?^```", re.M | re.S)
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+?)(?:#[^)]*)?\)")
 WIKILINK_RE = re.compile(r"\[\[[^\]]+\]\]")
 HEADING_RE = re.compile(r"^## (.+)$", re.M)
+# Reference-style citations: `[n]` or `[text][label]` after a claim, `[label]: <url>` under ## Sources.
+REF_DEF_RE = re.compile(r"^\[([^\]\s][^\]]*)\]:\s+(\S+)", re.M)
+REF_USE_RE = re.compile(r"\]\[([^\]]+)\]|(?<![\]\w!])\[(\d+)\](?![(\[:])")
+CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
+CODE_URL_RE = re.compile(r"github\.com/[^/]+/[^/]+/(?:blob|tree)/")  # code, covered by drift, not `sources`
 TAG_ENTRY_RE = re.compile(r"^- ([a-z0-9][a-z0-9-]*)")
 TODAY = date.today()
 
@@ -237,6 +242,18 @@ def main():
             for ref in derived:
                 if not (path.parent / ref).resolve().exists():
                     errors.append(f"{rel}: derivedFrom page `{ref}` does not exist")
+        body = CODE_SPAN_RE.sub("", strip_fences(text[text.find("\n---", 4) + 4:]))
+        defined = {label.lower(): url for label, url in REF_DEF_RE.findall(body)}
+        used = {(a or b).lower() for a, b in REF_USE_RE.findall(REF_DEF_RE.sub("", body))}
+        for label in sorted(used - defined.keys()):
+            errors.append(f"{rel}: citation [{label}] has no `[{label}]: <url>` under ## Sources")
+        for label in sorted(defined.keys() - used):
+            warnings.append(f"{rel}: [{label}] is listed under ## Sources but no claim cites it")
+        listed = set(as_list(fm.get("sources")))
+        for label, url in sorted(defined.items()):
+            if url.startswith(("http://", "https://")) and url not in listed \
+                    and not CODE_URL_RE.search(url):
+                errors.append(f"{rel}: source [{label}] {url} is missing from frontmatter `sources`")
         if fm.get("sourceCommit") and not fm.get("repo"):
             errors.append(f"{rel}: `sourceCommit` without `repo`")
 

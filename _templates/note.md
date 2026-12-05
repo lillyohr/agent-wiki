@@ -20,8 +20,13 @@ sources: [<document URL>]     # or user:YYYY-MM-DD for the user's own decision
 <!-- Stub: replace the direct answer and body with what should be added here and what would settle
 it. Title it by the concept or the open question until the claim is known. -->
 
-<Body. Bullets over prose; every sentence states a claim. Link concepts inline where the dependency
-is, instead of re-explaining them.>
+<Body. Bullets over prose; every sentence states a claim. Cite right after each claim: `path:line`
+for code, `user:YYYY-MM-DD` for the user's decision, `[1]` for a document. Link concepts inline
+where the dependency is, instead of re-explaining them.>
+
+## Sources
+
+[1]: <document URL — also listed in frontmatter `sources`. Delete this section if nothing uses it.>
 
 ## Related
 

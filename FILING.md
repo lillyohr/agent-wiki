@@ -135,10 +135,17 @@ write it, link it, log it, then lint and commit.
   or `images-thumbnails-are-cached-by-id.md` when `images` is a domain tag. Lint rejects
   a prefix that `_tags.md` lists as a rejected spelling.
 - **Answer first.** State the claim in the first 1–3 sentences, so that a reader can stop there.
-- **Cite the source right after each claim it backs:** `file:line` or a commit-pinned URL for code,
-  a URL for a document, `user:YYYY-MM-DD` for the user's decision. drift can check a cited claim,
-  and `/wiki:audit` can confirm it in seconds. A claim about code with no citation can only be
-  checked by investigating it again, so add one whenever the claim rests on code.
+- **Cite the source right after each claim it backs,** so that when a source changes, the claims
+  that depend on it are easy to find. drift can check a cited claim, and `/wiki:audit` can confirm
+  it in seconds. A claim about code with no citation can only be checked by investigating it
+  again.
+  - Code: `path/File.ext:line` inline, which is short because `repo` and `sourceCommit` are in the
+    frontmatter.
+  - The user's decision: `user:YYYY-MM-DD` inline.
+  - A document, or code in another repo: a reference such as `[1]` or `[design doc][1]` after the
+    claim, with `[1]: <url>` under a `## Sources` section just before `## Related`. Long URLs stay
+    out of the sentences. List each document URL in frontmatter `sources` too. Lint checks that
+    every reference is defined and listed.
 - **Put one idea on each page.** If a page needs two titles, split it. If two pages make sense only
   together, merge them. If a page passes about 200 lines, check whether it holds two ideas. Hubs and
   lookup tables can be longer.
