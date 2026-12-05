@@ -111,8 +111,8 @@ a skill.
 **Writing:**
 - **Atomic.** If a page needs two titles, split it. Two pages that only make sense together →
   merge. Past ~200 lines, check for two ideas (hubs and lookup tables excepted).
-- **Title states the claim** ("The thumbnail cache is not cleared when an image is replaced"), not
-  the topic ("Thumbnails").
+- **The title is the claim, as a sentence, not a topic:** "The thumbnail cache is not cleared when
+  an image is replaced", not "Thumbnails".
 - **Filename** is the title in kebab-case, prefixed with the subsystem when that scopes it:
   `thumbs-cache-is-not-cleared-on-replace.md`.
 - **Direct answer first:** 1–3 sentences a reader can stop after.

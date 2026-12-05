@@ -11,7 +11,7 @@ updatedOn: 2026-09-26
 # Log
 
 Append-only, newest entry at the bottom. One entry per operation. Keep the `## [` prefix exact so
-`grep "^## \[" _log.md | tail -5` works.
+`grep "^## \[[0-9]" _log.md | tail -5` lists the latest entries.
 
 Format:
 

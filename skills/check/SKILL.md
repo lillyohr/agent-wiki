@@ -37,7 +37,7 @@ Run from inside the wiki → ask which code repo to check. Read the "Where it go
      `FILING.md` "Where it goes" for how rules get added, and continue with gotchas and the plan.
    - **Gotchas:** grep the wiki for each touched module, component and symbol; read the notes that
      bear on the change. Skip stubs.
-   - **Plan:** an open plan (`grep -l "^status: open" plans/*.md`) whose ticket or slug appears in
+   - **Plan:** an open plan (`grep -rl "^status: open" plans/`) whose ticket or slug appears in
      the branch name → its `## Done when`. Several or no match → ask. No open plans → skip.
 
 3. **Verify the pages you lean on** with drift (above) on their slugs. A `touched`/`symbol-gone` claim

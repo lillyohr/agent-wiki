@@ -38,10 +38,10 @@ Filenames state their claim, prefixed with the subsystem when it scopes it, so d
 from the name: `ls wiki/notes/`. Then:
 
 - `_index.md` and the hubs, following links
-- `grep -rl "tags:.*<tag>" wiki/` by tag, `grep -ril "<term>" wiki/` by keyword
+- `grep -rlE "^tags:.*[[ ,]<tag>[],]" wiki/` by tag, `grep -ril "<term>" wiki/` by keyword
 - `grep -rl "](.*/<slug>.md)" wiki/` for backlinks (never stored in frontmatter)
-- `grep "^## \[" wiki/_log.md | tail -5` for recent work
-- `grep -l "^status: open" plans/*.md` for work in progress
+- `grep "^## \[[0-9]" wiki/_log.md | tail -5` for recent work
+- `grep -rl "^status: open" plans/` for work in progress
 
 ## How far to trust what you read
 

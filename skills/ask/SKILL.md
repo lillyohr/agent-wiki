@@ -16,7 +16,7 @@ is the wiki's path, `<wiki>` below.
 
 ## Steps
 
-1. **Find the pages.** `_index.md`, hubs, `grep -rl "tags:.*<tag>" wiki/`, `grep -ril "<term>" wiki/`.
+1. **Find the pages.** `_index.md`, hubs, `grep -rlE "^tags:.*[[ ,]<tag>[],]" wiki/`, `grep -ril "<term>" wiki/`.
    Read them in full.
 
 2. **Check what you'll assert.** `status: draft` → say it's unsettled. Stub → the wiki knows the
