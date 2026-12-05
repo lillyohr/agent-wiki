@@ -3,7 +3,7 @@ name: check
 description: Checks a code change against the wiki — the standards hub (style, testing conventions, checklists), recorded gotchas on the touched code, and the open plan's acceptance criteria. Use when the user says "check this against the wiki", "does this conform", "check my changes with the wiki", or wants a standards pass before opening a PR. Read-only. Not for looking something up (that's /wiki:ask) and not a correctness review (that's /code-review).
 argument-hint: "[path | commit range | PR number]"
 disallowed-tools: Write, Edit, NotebookEdit
-allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Grep, Glob, Agent, AskUserQuestion, Bash(git status*), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git merge-base *), Bash(git rev-parse *), Bash(git remote get-url *), Bash(git -C * show *), Bash(git -C * diff *), Bash(git -C * log *), Bash(gh pr diff *), Bash(gh pr view *)
+allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/locate-wiki.py*), Read(~/Documents/*/AGENTS.md), Read(~/Documents/*/ABOUT.md), Read(~/Documents/*/FILING.md), Read(~/Documents/*/wiki/**), Read(~/Documents/*/plans/**), Read(~/Documents/*/_templates/**), Bash(python3 */Documents/*/scripts/drift.py*), Grep, Glob, Agent, AskUserQuestion, Bash(git status*), Bash(git diff *), Bash(git log *), Bash(git show *), Bash(git merge-base *), Bash(git rev-parse *), Bash(git symbolic-ref *), Bash(git -C * symbolic-ref *), Bash(git remote get-url *), Bash(git -C * show *), Bash(git -C * diff *), Bash(git -C * log *), Bash(gh pr diff *), Bash(gh pr view *)
 ---
 
 # check
@@ -25,14 +25,15 @@ Run from inside the wiki → ask which code repo to check. Read the "Where it go
 
 ## Steps
 
-1. **Scope the change.** `git diff --stat $(git merge-base HEAD origin/main)` (or `origin/master`),
+1. **Scope the change.** `git diff --stat $(git merge-base HEAD <base>)`, where `<base>` is
+   `git symbolic-ref --short refs/remotes/origin/HEAD` (none → `origin/main` or `origin/master`),
    the full diff, and `git status`. Read changed hand-written files in full; mark generated ones
    (goldens, lockfiles, codegen). Name the modules, components and symbols touched.
 
 2. **Load what applies.**
    - **Standards:** `wiki/hubs/standards.md`. Keep entries whose "Applies to" matches the diff; list the
      skipped ones in one line. Read each kept page; read external guides at their current version
-     (`git -C <repo> show origin/main:<path>`). No rules yet → say so, point the user to
+     (`git -C <repo> show <base>:<path>`). No rules yet → say so, point the user to
      `FILING.md` "Where it goes" for how rules get added, and continue with gotchas and the plan.
    - **Gotchas:** grep the wiki for each touched module, component and symbol; read the notes that
      bear on the change. Skip stubs.

@@ -6,7 +6,7 @@ so one wiki can span several repos, which is what makes one-wiki-per-body-of-wor
 Pages without a `repo` are skipped.
 
 Usage: drift.py [slug ...]   # no slugs = full sweep, prints only non-fresh notes
-Env:   DRIFT_BASE (default: origin/main, falling back to origin/master) — never fetched here;
+Env:   DRIFT_BASE (default: the remote's default branch, origin/HEAD) — never fetched here;
                   run `git fetch` yourself first.
        DRIFT_ROOT (default ~/repos) — where a bare `repo: org/name` is looked up.
        DRIFT_EXTS — regex alternation of file extensions to treat as code, e.g. "py|ts|go|rs".
@@ -117,6 +117,9 @@ class Repo:
         return r.stdout
 
     def _default_base(self):
+        head = self.git("symbolic-ref", "--short", "-q", "refs/remotes/origin/HEAD", check=False).strip()
+        if head:
+            return head
         for ref in ("origin/main", "origin/master"):
             if self.git("rev-parse", "--verify", "-q", ref, check=False).strip():
                 return ref

@@ -1,11 +1,12 @@
 #!/bin/sh
 # Start a new wiki from this template.
 #
-#   scripts/new-wiki.sh <name>        -> ~/Documents/agent-wiki-<name>
+#   scripts/new-wiki.sh <name>        -> agent-wiki-<name>, next to this template
 #   scripts/new-wiki.sh <path>        -> exactly that path (anything containing a /)
 #
 # Clones the template, names the template remote `template` (so `git pull template main`
-# brings in later template fixes), and leaves the new wiki ready for /wiki:onboard.
+# brings in later template fixes), registers it so skills can find it from code repos, and leaves
+# it ready for /wiki:onboard.
 set -eu
 
 if [ $# -ne 1 ]; then
@@ -16,7 +17,7 @@ fi
 template="$(cd "$(dirname "$0")/.." && pwd)"
 case "$1" in
   */*) dest="$1" ;;
-  *)   dest="$HOME/Documents/agent-wiki-$1" ;;
+  *)   dest="$(dirname "$template")/agent-wiki-$1" ;;
 esac
 
 if [ -e "$dest" ]; then
@@ -36,8 +37,9 @@ else
   echo "         then run: pre-commit install" >&2
 fi
 python3 scripts/lint.py >/dev/null
+python3 scripts/locate-wiki.py --register "$(pwd)" >/dev/null
 
-if ! claude plugin list 2>/dev/null | grep -q "wiki@agent-wiki-local"; then
+if ! claude plugin list 2>/dev/null | grep -Eq "(^|[^[:alnum:]-])wiki@"; then
   echo "warning: the wiki plugin isn't installed. Install it with:" >&2
   echo "  claude plugin marketplace add \"$template\"" >&2
   echo "  claude plugin install wiki@agent-wiki-local" >&2

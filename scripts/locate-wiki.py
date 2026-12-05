@@ -1,12 +1,13 @@
 """Print the root of the wiki that covers the current directory.
 
-Inside a wiki → that wiki. Inside a code repo → every wiki with a component page whose `repo:`
-matches the repo's path or its origin's org/repo. Wikis are looked for under WIKI_HOME
-(default ~/Documents), one level down; folders with `-old` in their name are skipped.
+Inside a wiki → that wiki. Inside a code repo → every registered wiki with a component page whose
+`repo:` matches the repo's path or its origin's org/repo. Wikis are registered in REGISTRY, one
+absolute path per line; new-wiki.sh and /wiki:onboard add them.
 
 Usage: python3 scripts/locate-wiki.py [dir]
-Exit:  0 one wiki: its path, how to work in it, and a note when its template version differs
-       3 several: their paths, then what to ask · 4 none: what to ask
+       python3 scripts/locate-wiki.py --register <wiki>
+Exit:  0 one wiki: its path, how to work in it, and any notes · 3 several: their paths, then what
+       to ask · 4 none: what to ask
 """
 import json
 import os
@@ -15,9 +16,44 @@ import subprocess
 import sys
 from pathlib import Path
 
-WIKI_HOME = Path(os.environ.get("WIKI_HOME", "~/Documents")).expanduser()
+CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
+REGISTRY = CONFIG_HOME / "agent-wiki" / "wikis"
 REPO_RE = re.compile(r"^repo:\s*(.+?)\s*$", re.M)
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
+
+
+def is_wiki(path):
+    return all((path / name).is_file() for name in ("AGENTS.md", "FILING.md", "wiki/_index.md"))
+
+
+def registered():
+    if not REGISTRY.exists():
+        return []
+    paths = [Path(line.strip()) for line in REGISTRY.read_text().splitlines() if line.strip()]
+    return [p for p in paths if is_wiki(p)]
+
+
+def register(path):
+    root = Path(path).expanduser().resolve()
+    if not is_wiki(root):
+        print(f"{root} is not a wiki (it needs AGENTS.md, FILING.md and wiki/_index.md).")
+        return 4
+    current = [p.resolve() for p in registered()]
+    if root not in current:
+        REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+        REGISTRY.write_text("".join(f"{p}\n" for p in [*current, root]))
+    print(f"Registered {root} in {REGISTRY}.")
+    return 0
+
+
+def git(cwd, *args):
+    result = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def org_repo(url):
+    match = re.search(r"[:/]([^/:]+/[^/]+?)(?:\.git)?/?$", url)
+    return match.group(1).lower() if match else ""
 
 
 def template_version(root):
@@ -35,6 +71,9 @@ def report(root):
           f"on). Wiki paths in the skill (wiki/, plans/, FILING.md, _templates/) are relative to "
           f"{root}: run its scripts as `python3 {root}/scripts/<name>.py` and commit with "
           f"`git -C {root}`.")
+    if root.resolve() not in [p.resolve() for p in registered()]:
+        print(f"Note: this wiki isn't registered, so skills can't find it from a code repo. Offer to "
+              f"run `python3 {PLUGIN_ROOT}/scripts/locate-wiki.py --register {root}`.")
     wiki, plugin = template_version(root), template_version(PLUGIN_ROOT)
     if root.resolve() == PLUGIN_ROOT or not wiki or not plugin or wiki == plugin:
         return 0
@@ -45,25 +84,14 @@ def report(root):
               f"`git -C {root} pull template main`.")
     else:
         print(f"Note: this wiki is at template {show(wiki)}, ahead of the plugin's {show(plugin)}. Tell "
-              f"the user to run `claude plugin update wiki@agent-wiki-local`.")
+              f"the user to update the wiki plugin (`claude plugin update wiki@<marketplace>`).")
     return 0
 
 
-def is_wiki(path):
-    return all((path / name).is_file() for name in ("AGENTS.md", "FILING.md", "wiki/_index.md"))
-
-
-def git(cwd, *args):
-    result = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
-    return result.stdout.strip() if result.returncode == 0 else ""
-
-
-def org_repo(url):
-    match = re.search(r"[:/]([^/:]+/[^/]+?)(?:\.git)?/?$", url)
-    return match.group(1).lower() if match else ""
-
-
 def main(argv):
+    if argv[:1] == ["--register"]:
+        return register(argv[1]) if len(argv) > 1 else 4
+
     start = Path(argv[0] if argv else ".").expanduser().resolve()
     for path in (start, *start.parents):
         if is_wiki(path):
@@ -72,14 +100,11 @@ def main(argv):
     top = git(start, "rev-parse", "--show-toplevel")
     origin = org_repo(git(start, "remote", "get-url", "origin"))
     if not top and not origin:
-        print(f"{start} is not inside a wiki or a git repo. Ask the user which wiki to use "
-              f"(wikis live under {WIKI_HOME}).")
+        print(f"{start} is not inside a wiki or a git repo. Ask the user which wiki to use.")
         return 4
 
     matches = []
-    for root in sorted(WIKI_HOME.iterdir()):
-        if not root.is_dir() or "-old" in root.name or not is_wiki(root):
-            continue
+    for root in registered():
         for page in (root / "wiki" / "components").glob("*.md"):
             found = REPO_RE.search(page.read_text())
             if not found:
@@ -93,16 +118,18 @@ def main(argv):
 
     if len(matches) == 1:
         return report(matches[0])
-    for root in matches:
-        print(root)
-    if len(matches) > 1:
+    if matches:
+        for root in matches:
+            print(root)
         print("Several wikis cover this repo. Ask the user which one to use.")
         return 3
-    if not matches:
-        print(f"No wiki has a component page for {top or origin}. Ask the user which wiki to use "
-              f"(wikis live under {WIKI_HOME}); if it's one of theirs, offer to add the component "
-              f"page.")
-        return 4
+    if not registered():
+        print(f"No wikis are registered in {REGISTRY}. Ask the user for the wiki's path, then run "
+              f"`python3 {PLUGIN_ROOT}/scripts/locate-wiki.py --register <path>`.")
+    else:
+        print(f"No registered wiki has a component page for {top or origin}. Ask the user which wiki "
+              f"to use; if it's one of theirs, offer to add the component page.")
+    return 4
 
 
 if __name__ == "__main__":

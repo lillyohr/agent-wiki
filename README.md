@@ -12,11 +12,11 @@ code, the gotcha that cost a day, the contracts between components that no singl
 ```sh
 # once
 brew install pre-commit
-claude plugin marketplace add "$HOME/Documents/agent-wiki"
+claude plugin marketplace add <path to this repo>
 claude plugin install wiki@agent-wiki-local
 
 # per wiki
-~/Documents/agent-wiki/scripts/new-wiki.sh myproject   # -> ~/Documents/agent-wiki-myproject
+scripts/new-wiki.sh myproject    # -> ../agent-wiki-myproject, registered so skills can find it
 ```
 
 Then run `/wiki:onboard` in the new folder. Template updates
@@ -36,7 +36,9 @@ arrive with `git pull template main`.
 
 `/wiki:ask`, `/wiki:check` and `/wiki:writeup` also run when the user says "check the wiki", "check
 this against the wiki", or "write this up". Every skill works from a code repo too: it finds the wiki whose
-component pages claim that repo, and notes when the wiki is behind the plugin.
+component pages claim that repo, among the wikis registered in `~/.config/agent-wiki/wikis`, and
+notes when the wiki is behind the plugin. Skills pre-approve reads and writes in wikis under
+`~/Documents`; wikis elsewhere work the same but ask for permission.
 
 Lint runs on every commit through pre-commit.
 

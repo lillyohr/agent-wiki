@@ -42,5 +42,8 @@ No match from a code repo → ask the user which wiki this repo belongs to.
    `wiki/components/`, linked from `_index.md`, not in `ABOUT.md`. Re-running → update only what
    changed.
 
-3. **Log** `## [date] onboard | <what was set up or changed>`, lint to 0 errors, commit with
+3. **Register the wiki** if `locate-wiki.py` said it isn't: run the `--register` command it
+   printed, so skills can find this wiki from a code repo.
+
+4. **Log** `## [date] onboard | <what was set up or changed>`, lint to 0 errors, commit with
    `git -C <wiki>`.
