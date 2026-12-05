@@ -19,16 +19,14 @@ _None yet. One page per service, module, external dependency, or team, in `compo
 
 - [standards](./hubs/standards.md) — the rules a change must follow; what `/wiki:check` enforces.
 
-Other hubs appear when a topic has two or more pages, or the user names a topic doc.
-
 ## Stubs (`status: stub`)
 
 _None yet. Pages that should exist but aren't written: `grep -rl "^status: stub" wiki/`._
 
 ## History
 
-- [_log](./_log.md) — append-only record of every operation, newest at the bottom.
-- [_tags](./_tags.md) — the controlled tag vocabulary. Every tag in use must be registered there.
+- [_log](./_log.md) — every operation, newest at the bottom.
+- [_tags](./_tags.md) — the registered tags.
 
 ## Finding things
 

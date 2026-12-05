@@ -10,12 +10,8 @@ updatedOn: 2026-09-26
 
 # Tags
 
-Lowercase kebab-case. Lint parses lines matching `^- <tag>` under any `##` section and errors on any
-tag in use that isn't listed.
-
-A monorepo drifts `auth` / `authn` / `auth-service` across three sessions as readily as unrelated
-subjects do, and tag search quietly stops working. Note rejected aliases inline with `not:` so the
-next agent picks the registered one.
+Lowercase kebab-case, one per line as `- <tag>` under any `##` section; lint rejects any tag in use
+that isn't listed. Note rejected aliases inline (`- auth — not: authn, auth-service`).
 
 ## Domains
 
