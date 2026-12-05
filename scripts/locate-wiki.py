@@ -11,6 +11,7 @@ Exit:  0 one wiki: its path, how to work in it, and any notes · 3 several: thei
 """
 import json
 import os
+from datetime import date
 import re
 import subprocess
 import sys
@@ -20,6 +21,28 @@ CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
 REGISTRY = CONFIG_HOME / "agent-wiki" / "wikis"
 REPO_RE = re.compile(r"^repo:\s*(.+?)\s*$", re.M)
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
+LOG_ENTRY_RE = re.compile(r"^## \[(\d{4}-\d{2}-\d{2})\] (\w+)", re.M)
+AUDIT_AFTER_OPERATIONS = 20
+AUDIT_AFTER_DAYS = 14
+
+
+def audit_due(root):
+    """Suggest an audit once both enough work and enough time have passed since the last one."""
+    try:
+        entries = LOG_ENTRY_RE.findall((root / "wiki" / "_log.md").read_text())
+    except OSError:
+        return None
+    if not entries:
+        return None
+    audits = [i for i, (_, op) in enumerate(entries) if op == "audit"]
+    since = audits[-1] if audits else 0
+    operations = len(entries) - since - (1 if audits else 0)
+    days = (date.today() - date.fromisoformat(entries[since][0])).days
+    if operations >= AUDIT_AFTER_OPERATIONS and days >= AUDIT_AFTER_DAYS:
+        last = f"the last audit ({entries[since][0]})" if audits else f"the first log entry ({entries[0][0]})"
+        return (f"Note: {operations} operations and {days} days since {last}. Suggest /wiki:audit to "
+                f"the user, once per session.")
+    return None
 
 
 def is_wiki(path):
@@ -73,6 +96,9 @@ def report(root):
     if root.resolve() not in [p.resolve() for p in registered()]:
         print(f"Note: this wiki isn't registered, so skills can't find it from a code repo. Offer to "
               f"run `python3 {PLUGIN_ROOT}/scripts/locate-wiki.py --register {root}`.")
+    due = audit_due(root)
+    if due:
+        print(due)
     wiki, plugin = template_version(root), template_version(PLUGIN_ROOT)
     if root.resolve() == PLUGIN_ROOT or not wiki or not plugin or wiki == plugin:
         return 0

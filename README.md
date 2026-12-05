@@ -57,7 +57,8 @@ pull template updates.
   user says "check the wiki for X", "add this to the wiki", "check this against the wiki", or "write
   this up".
 - Every skill works from a code repo. It finds the registered wiki whose component pages list that
-  repo. It also says when the wiki needs a template update.
+  repo. It also says when the wiki needs a template update, or an audit (after 20 operations and 14
+  days since the last one).
 - Skills don't ask for permission inside a wiki whose folder is named `agent-wiki-<topic>`, wherever
   it lives. A wiki with another folder name works the same, but asks first.
 - Lint runs on every commit, through pre-commit.
