@@ -1,5 +1,5 @@
 ---
-title: <the work, short — "PROJ-123 stale thumbnails after re-upload">
+title: <the work, short — "PROJ-123 reload config without a restart">
 status: open                  # open | shipped | abandoned
 started: YYYY-MM-DD
 ticket: <PROJ-123, or omit>

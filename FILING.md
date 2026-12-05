@@ -111,10 +111,10 @@ a skill.
 **Writing:**
 - **Atomic.** If a page needs two titles, split it. Two pages that only make sense together →
   merge. Past ~200 lines, check for two ideas (hubs and lookup tables excepted).
-- **The title is the claim, as a sentence, not a topic:** "The thumbnail cache is not cleared when
-  an image is replaced", not "Thumbnails".
+- **The title is the claim, as a sentence, not a topic:** "The config is read once at startup, so
+  changes need a restart", not "Config".
 - **Filename** is the title in kebab-case, prefixed with the subsystem when that scopes it:
-  `thumbs-cache-is-not-cleared-on-replace.md`.
+  `config-is-read-once-at-startup.md`.
 - **Direct answer first:** 1–3 sentences a reader can stop after.
 - **Self-contained:** readable cold from grep; link concepts inline rather than re-explaining them.
 - **Last section is `## Related`:** `[slug](../notes/slug.md) — why to follow it`.

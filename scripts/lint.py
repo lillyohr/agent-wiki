@@ -51,7 +51,8 @@ def strip_fences(text):
 
 
 def frontmatter(text):
-    """Parse the leading --- block. Inline lists only; folded scalars keep their marker."""
+    """Parse the leading --- block. Inline lists only; folded scalars keep their marker; a ` # `
+    comment after a value is dropped (a `#` with no space before it, as in a URL anchor, is kept)."""
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
@@ -61,7 +62,7 @@ def frontmatter(text):
     for line in text[4:end].splitlines():
         m = re.match(r"^([A-Za-z]+):\s*(.*)$", line)
         if m:
-            fm[m.group(1)] = m.group(2).strip()
+            fm[m.group(1)] = re.sub(r"\s+#.*$", "", m.group(2)).strip()
     return fm
 
 
