@@ -1,6 +1,6 @@
 ---
 title: <how to do X — imperative, e.g. "Deploy to staging">
-description: <when you would need this>
+description: <the situation that calls for this procedure>
 type: procedure
 tags: [<registered tags only>]
 updatedOn: YYYY-MM-DD
@@ -18,7 +18,7 @@ repo: <path or org/repo>
 1. <step> — `<command>`
 2. <step>
 
-**Verify:** what you should see if it worked. Required — a procedure with no success criterion
+**Verify:** what a successful run shows. Required — a procedure with no success criterion
 can't be verified by running it, and `verifiedOn` here means executed, not reviewed.
 
 **If it fails:** the first thing to check, and who or what to fall back to.

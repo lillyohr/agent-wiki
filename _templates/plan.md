@@ -25,7 +25,7 @@ constraint the implementer couldn't infer. Delete if the work has none.>
 
 ## Work log
 
-- YYYY-MM-DD — did X — outcome. Dead ends too: one you don't record is one you'll walk into again.
+- YYYY-MM-DD — did X — outcome. Record dead ends too, so the next agent doesn't repeat them.
 
 ## Produced
 
