@@ -11,7 +11,7 @@ updatedOn: 2026-09-26
 
 ## Systems
 
-_None yet. One page per repo, service, module or external dependency, in `systems/`._
+_None yet. One page per repo, service, module, or external provider, in `systems/`._
 
 ## Hubs
 

@@ -28,8 +28,8 @@ _templates/    page shapes; examples/ has a finished note and system page
 - `note`: any claim, such as how something works, a gotcha, a decision, a wrong hypothesis, or a
   lookup table. Lives in `notes/`.
 - `procedure`: how to do something. Lives in `notes/`.
-- `system`: a repo, service, module or external dependency that other parts rely on, with one page
-  per repo the wiki spans. Lives in `systems/`.
+- `system`: a repo, service, module, or external provider or dependency that other parts rely on.
+  There's one page per repo the wiki spans, plus one per provider. Lives in `systems/`.
 - `hub`: a list of links into one topic. Lives in `hubs/`.
 
 Each page holds one idea and belongs to a concept, never to a ticket. `wiki/hubs/standards.md` lists
